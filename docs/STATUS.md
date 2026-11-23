@@ -20,7 +20,7 @@
 - 계획: `docs/case-facts.md` + `tests/fixtures/cpsc-*.json` — 고른 이유: ROADMAP M0 첫 `[ ]` (INBOX 처리할 줄 없음)
 - 한 것: RecallNumber 26067·23201·21702 를 API 로 받아 원문 그대로 저장, 응답 필드 이름과 함께 사례 표 작성. 발견: 세 건 모두 `Products[0].Model` 이 빈 문자열 — 모델(PL02·PL01)은 `Name`·`Description` 글에만 있음 → M1-01 `judge` 는 글에서 찾아야 함. 공지 주소 연도(/2026/)와 `RecallDate`(2025-11-06)가 다름
 - 커밋: 아래 git log 참조
-- 검사: 1층 해당 없음(문서·데이터) / 2층 통과(`python3 -c "import json;print(json.load(open('tests/fixtures/cpsc-26067.json'))[0]['Products'][0]['NumberOfUnits'])"` → `About 833,000`; `grep -c "26067\|23201\|21702" docs/case-facts.md` → `9`; check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 못 함(보이는 화면 없음)
+- 검사: 1층 해당 없음(문서·데이터) / 2층 통과(`python3 -c "import json;print(json.load(open('tests/fixtures/cpsc-26067.json'))[0]['Products'][0]['NumberOfUnits'])"` → `About 833,000`; `grep -c "26067\|23201\|21702" docs/case-facts.md` → `9`, jev SUPPORTED 0.92 (첫 인용 `About 833,000` 단독은 NOT_SUPPORTED 0.13 — 값만 있고 무슨 검사인지 없어서); check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 못 함(보이는 화면 없음)
 - 플레이어 눈: 해당 없음
 - 점검한 규칙: Verification, DataDriven, GitCommit
 - 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 없음
