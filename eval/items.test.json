@@ -1,0 +1,485 @@
+{
+  "set": "test",
+  "built_on": "2026-11-23",
+  "source": "us-cpsc",
+  "range": [
+    "2018-01-01",
+    "2026-11-19"
+  ],
+  "items": [
+    {
+      "id": "test-recall-01",
+      "kind": "recall",
+      "input": {
+        "brand": "COMMOWNER",
+        "product": "electric pressure washer",
+        "model": "HD14P-Z"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26692"
+      },
+      "basis": {
+        "recall_number": "26692",
+        "recall_date": "2026-08-13",
+        "title": "COMMOWNER Pressure Washers Recalled Due to Serious Risk of Injury or Death from Shock and Electrocution Hazards; Imported by AZ Home Concept",
+        "url": "https://www.cpsc.gov/Recalls/2026/COMMOWNER-Pressure-Washers-Recalled-Due-to-Serious-Risk-of-Injury-or-Death-from-Shock-and-Electrocution-Hazards-Imported-by-AZ-Home-Concept",
+        "note": "모델 HD14P-Z 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-recall-02",
+      "kind": "recall",
+      "input": {
+        "brand": "Mangohood Direct",
+        "product": "kids kitchen standing tower",
+        "model": "LT003"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26655"
+      },
+      "basis": {
+        "recall_number": "26655",
+        "recall_date": "2026-07-30",
+        "title": "Mangohood Direct Kids Kitchen Standing Towers Recalled Due to Risk of Serious Injury and Death from Entrapment and Fall Hazards; Imported by Hangzhou Xinyanchuangxin",
+        "url": "https://www.cpsc.gov/Recalls/2026/Mangohood-Direct-Kids-Kitchen-Standing-Towers-Recalled-Due-to-Risk-of-Serious-Injury-and-Death-from-Entrapment-and-Fall-Hazards-Imported-by-Hangzhou-Xinyanchuangxin",
+        "note": "모델 LT003 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-recall-03",
+      "kind": "recall",
+      "input": {
+        "brand": "Acer",
+        "product": "folding electric scooter",
+        "model": "AES015"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26453"
+      },
+      "basis": {
+        "recall_number": "26453",
+        "recall_date": "2026-04-30",
+        "title": "Acer America Corporation Recalls Two-Wheeled Folding Electric Due to Risk of Injury from Fall Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2026/Acer-America-Corporation-Recalls-Two-Wheeled-Folding-Electric-Scooters-Due-to-Risk-of-Injury-from-Fall-Hazard",
+        "note": "모델 AES015 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-recall-04",
+      "kind": "recall",
+      "input": {
+        "brand": "INIU",
+        "product": "power bank",
+        "model": "BI-B41"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26135"
+      },
+      "basis": {
+        "recall_number": "26135",
+        "recall_date": "2025-12-05",
+        "title": "INIU Recalls Power Banks Due to Fire and Burn Hazards; Sold on Amazon",
+        "url": "https://www.cpsc.gov/Recalls/2026/INIU-Recalls-Power-Banks-Due-to-Fire-and-Burn-Hazards-Sold-on-Amazon",
+        "note": "모델 BI-B41 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-recall-05",
+      "kind": "recall",
+      "input": {
+        "brand": "NordicTrack",
+        "product": "rowing machine",
+        "model": "NTRW19147"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26025"
+      },
+      "basis": {
+        "recall_number": "26025",
+        "recall_date": "2025-10-16",
+        "title": "iFIT Recalls NordicTrack Rowing Machines Due to Fire Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2026/iFIT-Recalls-NordicTrack-Rowing-Machines-Due-to-Fire-Hazard",
+        "note": "모델 NTRW19147 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-recall-06",
+      "kind": "recall",
+      "input": {
+        "brand": "Remington",
+        "product": "hair dryer",
+        "model": "D3190DCDN"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "25430"
+      },
+      "basis": {
+        "recall_number": "25430",
+        "recall_date": "2025-08-14",
+        "title": "Empower Brands Recalls Remington Hair Dryers Due to Risk of Serious Injury or Death from Electrocution and Shock Hazards",
+        "url": "https://www.cpsc.gov/Recalls/2025/Empower-Brands-Recalls-Remington-Hair-Dryers-Due-to-Risk-of-Serious-Injury-or-Death-from-Electrocution-and-Shock-Hazards",
+        "note": "모델 D3190DCDN 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-recall-07",
+      "kind": "recall",
+      "input": {
+        "brand": "Xentrawave",
+        "product": "adult portable bed rail",
+        "model": "XT016"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "27099"
+      },
+      "basis": {
+        "recall_number": "27099",
+        "recall_date": "2026-11-19",
+        "title": "Xentrawave Recalls Adult Portable Bed Rails Due to Risk of Serious Injury or Death from Entrapment and Asphyxiation; Violate Mandatory Standard for Adult Portable Bed Rails; One Death Reported",
+        "url": "https://cpsc.gov/Recalls/2027/Xentrawave-Recalls-Adult-Portable-Bed-Rails-Due-to-Risk-of-Serious-Injury-or-Death-from-Entrapment-and-Asphyxiation-Violate-Mandatory-Standard-for-Adult-Portable-Bed-Rails-One-Death-Reported",
+        "note": "모델 XT016 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-recall-08",
+      "kind": "recall",
+      "input": {
+        "brand": "Cummins Onan",
+        "product": "portable generator",
+        "model": "P5000iDF"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "27087"
+      },
+      "basis": {
+        "recall_number": "27087",
+        "recall_date": "2026-11-12",
+        "title": "Cummins Recalls Portable Generators Due to Risk of Serious Injury from Fire and Burn Hazards",
+        "url": "https://cpsc.gov/Recalls/2027/Cummins-Recalls-Portable-Generators-Due-to-Risk-of-Serious-Injury-from-Fire-and-Burn-Hazards",
+        "note": "모델 P5000iDF 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-recall-09",
+      "kind": "recall",
+      "input": {
+        "brand": "ANNQUAN",
+        "product": "power strip",
+        "model": "EX-D112-05"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26161"
+      },
+      "basis": {
+        "recall_number": "26161",
+        "recall_date": "2025-12-18",
+        "title": "ANNQUAN Brand Power Strips Recalled Due to Risk of Serious Injury or Death from Fire; Sold on Amazon by Hefei Juyuan Sporting Development",
+        "url": "https://www.cpsc.gov/Recalls/2026/ANNQUAN-Brand-Power-Strips-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-Sold-on-Amazon-by-Hefei-Juyuan-Sporting-Development",
+        "note": "모델 EX-D112-05 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-recall-10",
+      "kind": "recall",
+      "input": {
+        "brand": "Triumph",
+        "product": "closed course competition motorcycle",
+        "model": "TF450"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26763"
+      },
+      "basis": {
+        "recall_number": "26763",
+        "recall_date": "2026-09-10",
+        "title": "Triumph Motorcycles Recalls Closed Course Competition Motorcycles Due to Risk of Serious Injury or Death from Crash Hazard",
+        "url": "https://cpsc.gov/Recalls/2026/Triumph-Motorcycles-Recalls-Closed-Course-Competition-Motorcycles-Due-to-Risk-of-Serious-Injury-or-Death-from-Crash-Hazard",
+        "note": "모델 TF450 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-none-11",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Bose",
+        "product": "headphones",
+        "model": "QC45"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Bose%20QC45",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 QC45 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 4건",
+        "brand_records": 4,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-none-12",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Logitech",
+        "product": "wireless mouse",
+        "model": "MX Master 3S"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Logitech%20MX%20Master%203S",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 MX Master 3S 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-none-13",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "GoPro",
+        "product": "action camera",
+        "model": "CHDHX-121"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=GoPro%20CHDHX-121",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 CHDHX-121 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-none-14",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Samsung",
+        "product": "wireless earbuds",
+        "model": "SM-R510"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Samsung%20SM-R510",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 SM-R510 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 2건",
+        "brand_records": 2,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-none-15",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Nikon",
+        "product": "camera",
+        "model": "Z6II"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Nikon%20Z6II",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 Z6II 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-none-16",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Honda",
+        "product": "snow blower",
+        "model": "HS720AS"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Honda%20HS720AS",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 HS720AS 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 19건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 19,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-none-17",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Milwaukee",
+        "product": "impact wrench",
+        "model": "2767-20"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Milwaukee%202767-20",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 2767-20 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 4건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 4,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-none-18",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Grizzly",
+        "product": "table saw",
+        "model": "G0690"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Grizzly%20G0690",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 G0690 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 4건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 4,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-none-19",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Char-Broil",
+        "product": "gas grill",
+        "model": "463376017"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Char-Broil%20463376017",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 463376017 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 2건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 2,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-none-20",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Acer",
+        "product": "laptop",
+        "model": "AN515-57"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Acer%20AN515-57",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 AN515-57 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 189건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 189,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test-hold-21",
+      "kind": "hold",
+      "input": {
+        "brand": "Dreo",
+        "product": "space heater",
+        "model": ""
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "AMBIGUOUS_MODEL"
+      },
+      "basis": {
+        "note": "모델명 없음, 브랜드 기록은 있음",
+        "brand_records": 1
+      }
+    },
+    {
+      "id": "test-hold-22",
+      "kind": "hold",
+      "input": {
+        "brand": "BLACK+DECKER",
+        "product": "garment steamer",
+        "model": "HGS011"
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "CONFLICT"
+      },
+      "basis": {
+        "note": "같은 모델이 리콜 2건에 걸림",
+        "recall_numbers": [
+          "23034",
+          "24181"
+        ]
+      }
+    },
+    {
+      "id": "test-hold-23",
+      "kind": "hold",
+      "input": {
+        "brand": "Milwaukee",
+        "product": "impact wrench",
+        "model": "2767-20",
+        "sourceDown": true
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "NO_DATA"
+      },
+      "basis": {
+        "note": "출처가 응답하지 않는 경우(평가 때 실패 응답을 넣어 준다)"
+      }
+    }
+  ]
+}

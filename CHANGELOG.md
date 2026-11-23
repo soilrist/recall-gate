@@ -4,6 +4,7 @@
 
 ## [Unreleased]
 ### Added
+- 측정용 정답 셋 `eval/`(조정용·평가용 각 23개)와 채점 기준 `RUBRIC.md`
 - 처음부터 점검 스크립트 `scripts/fresh_check.sh` (새 사본에서 시험·브라우저·서버 200)
 - 데모 가게 `shop/` — 상품 3개·장바구니·동의 카드·판정·결제 잠금 (`Proceed anyway`/`Cancel order`)
 - 사례 26067 표를 실제 조회로 채움 (`scripts/case_table.mjs`, 7/10 일치)

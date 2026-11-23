@@ -1,0 +1,485 @@
+{
+  "set": "dev",
+  "built_on": "2026-11-23",
+  "source": "us-cpsc",
+  "range": [
+    "2018-01-01",
+    "2026-11-19"
+  ],
+  "items": [
+    {
+      "id": "dev-recall-01",
+      "kind": "recall",
+      "input": {
+        "brand": "DREO",
+        "product": "space heater",
+        "model": "DR-HSH015"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "27054"
+      },
+      "basis": {
+        "recall_number": "27054",
+        "recall_date": "2026-10-29",
+        "title": "DREO Recalls DR-HSH015 Space Heaters Due to Fire and Burn Hazards",
+        "url": "https://cpsc.gov/Recalls/2027/DREO-Recalls-DR-HSH015-Space-Heaters-Due-to-Fire-and-Burn-Hazards",
+        "note": "모델 DR-HSH015 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-recall-02",
+      "kind": "recall",
+      "input": {
+        "brand": "SUGIFT",
+        "product": "electric pressure washer",
+        "model": "LTBBHG006"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26699"
+      },
+      "basis": {
+        "recall_number": "26699",
+        "recall_date": "2026-08-13",
+        "title": "SUGIFT Recalls SUGIFT Pressure Washers Due to Serious Risk of Injury or Death from Shock and Electrocution Hazards",
+        "url": "https://www.cpsc.gov/Recalls/2026/SUGIFT-Recalls-SUGIFT-Pressure-Washers-Due-to-Serious-Risk-of-Injury-or-Death-From-Shock-and-Electrocution-Hazards",
+        "note": "모델 LTBBHG006 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-recall-03",
+      "kind": "recall",
+      "input": {
+        "brand": "BenQ",
+        "product": "portable projector",
+        "model": "GV31"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26647"
+      },
+      "basis": {
+        "recall_number": "26647",
+        "recall_date": "2026-07-30",
+        "title": "BenQ America Recalls GV31 Portable Projectors Due to Risk of Serious Injury or Death from Fire and Burn Hazards",
+        "url": "https://www.cpsc.gov/Recalls/2026/BenQ-America-Recalls-GV31-Portable-Projectors-Due-to-Risk-of-Serious-Injury-or-Death-from-Fire-and-Burn-Hazards",
+        "note": "모델 GV31 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-recall-04",
+      "kind": "recall",
+      "input": {
+        "brand": "Misco Sports",
+        "product": "light-up racket set",
+        "model": "MT2287"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26514"
+      },
+      "basis": {
+        "recall_number": "26514",
+        "recall_date": "2026-05-28",
+        "title": "Missry Associates Recalls Misco Sports Light-Up Racket Sets Due to Risk of Serious Injury or Death from Battery Ingestion; Violate Mandatory Standard for Toys",
+        "url": "https://www.cpsc.gov/Recalls/2026/Missry-Associates-Recalls-Misco-Sports-Light-Up-Racket-Sets-Due-to-Risk-of-Serious-Injury-or-Death-from-Battery-Ingestion-Violate-Mandatory-Standard-for-Toys",
+        "note": "모델 MT2287 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-recall-05",
+      "kind": "recall",
+      "input": {
+        "brand": "Scotch",
+        "product": "thermal laminator",
+        "model": "TL909-50"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26050"
+      },
+      "basis": {
+        "recall_number": "26050",
+        "recall_date": "2025-10-23",
+        "title": "3M Company Recalls Thermal Laminators Due to Overheating",
+        "url": "https://www.cpsc.gov/Recalls/2026/3M-Company-Recalls-Thermal-Laminators-Due-to-Overheating",
+        "note": "모델 TL909-50 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-recall-06",
+      "kind": "recall",
+      "input": {
+        "brand": "Anker",
+        "product": "power bank",
+        "model": "A1263"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "25338"
+      },
+      "basis": {
+        "recall_number": "25338",
+        "recall_date": "2025-06-12",
+        "title": "More than One Million Anker Power Banks Recalled Due to Fire and Burn Hazards; Manufactured by Anker Innovations",
+        "url": "https://www.cpsc.gov/Recalls/2025/More-than-One-Million-Anker-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Manufactured-by-Anker-Innovations",
+        "note": "모델 A1263 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-recall-07",
+      "kind": "recall",
+      "input": {
+        "brand": "Frigidaire",
+        "product": "minifridge",
+        "model": "EFMIS121"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26199"
+      },
+      "basis": {
+        "recall_number": "26199",
+        "recall_date": "2026-01-15",
+        "title": "Curtis International Expands Recall of Frigidaire-brand Minifridges Due to Fire and Burn Hazards",
+        "url": "https://www.cpsc.gov/Recalls/2026/Curtis-International-Expands-Recall-of-Frigidaire-brand-Minifridges-Due-to-Fire-and-Burn-Hazards",
+        "note": "모델 EFMIS121 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-recall-08",
+      "kind": "recall",
+      "input": {
+        "brand": "Ororo",
+        "product": "rechargeable battery pack",
+        "model": "PD10K-Pro"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "27097"
+      },
+      "basis": {
+        "recall_number": "27097",
+        "recall_date": "2026-11-19",
+        "title": "Ororo Recalls Rechargeable Lithium-Ion Battery Packs Due to Risk of Serious Injury from Fire and Burn Hazards",
+        "url": "https://cpsc.gov/Recalls/2027/Ororo-Recalls-Rechargeable-Lithium-Ion-Battery-Packs-Due-to-Risk-of-Serious-Injury-from-Fire-and-Burn-Hazards",
+        "note": "모델 PD10K-Pro 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-recall-09",
+      "kind": "recall",
+      "input": {
+        "brand": "SUNS",
+        "product": "solenoid interlock switch",
+        "model": "SS6291"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26531"
+      },
+      "basis": {
+        "recall_number": "26531",
+        "recall_date": "2026-06-04",
+        "title": "SUNS International Recalls Residential Elevator Interlock Switches Due to Fall and Crushing Hazard; Risk of Death or Serious Injury",
+        "url": "https://www.cpsc.gov/Recalls/2026/SUNS-International-Recalls-Residential-Elevator-Interlock-Switches-Due-to-Fall-and-Crushing-Hazard-Risk-of-Death-or-Serious-Injury",
+        "note": "모델 SS6291 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-recall-10",
+      "kind": "recall",
+      "input": {
+        "brand": "Grizzly",
+        "product": "heavy-duty planer",
+        "model": "G0815"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26134"
+      },
+      "basis": {
+        "recall_number": "26134",
+        "recall_date": "2025-12-04",
+        "title": "Grizzly Industrial Recalls Heavy-Duty Planers Due to Impact and Laceration Hazards",
+        "url": "https://www.cpsc.gov/Recalls/2026/Grizzly-Industrial-Recalls-Heavy-Duty-Planers-Due-to-Impact-and-Laceration-Hazards",
+        "note": "모델 G0815 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-none-11",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Dyson",
+        "product": "cordless vacuum",
+        "model": "SV10"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Dyson%20SV10",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 SV10 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-none-12",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Ninja",
+        "product": "air fryer",
+        "model": "AF101"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Ninja%20AF101",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 AF101 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 1건",
+        "brand_records": 1,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-none-13",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Sony",
+        "product": "wireless headphones",
+        "model": "WH-1000XM5"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Sony%20WH-1000XM5",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 WH-1000XM5 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-none-14",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Cuisinart",
+        "product": "coffee maker",
+        "model": "DCC-3200"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Cuisinart%20DCC-3200",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 DCC-3200 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 4건",
+        "brand_records": 4,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-none-15",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Keurig",
+        "product": "coffee maker",
+        "model": "K-Elite"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Keurig%20K-Elite",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 K-Elite 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-none-16",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Anker",
+        "product": "power bank",
+        "model": "A1257"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Anker%20A1257",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 A1257 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 8건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 8,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-none-17",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Milwaukee",
+        "product": "hammer drill",
+        "model": "2904-20"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Milwaukee%202904-20",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 2904-20 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 4건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 4,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-none-18",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Grizzly",
+        "product": "bandsaw",
+        "model": "G0555"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Grizzly%20G0555",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 G0555 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 4건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 4,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-none-19",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Honda",
+        "product": "portable generator",
+        "model": "EU3000iS"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Honda%20EU3000iS",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 EU3000iS 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 19건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 19,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-none-20",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Fitbit",
+        "product": "fitness tracker",
+        "model": "FB421"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Fitbit%20FB421",
+        "live_result_count": 0,
+        "checked_on": "2026-11-23",
+        "note": "모델 FB421 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 1건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 1,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "dev-hold-21",
+      "kind": "hold",
+      "input": {
+        "brand": "Peloton",
+        "product": "bike",
+        "model": ""
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "AMBIGUOUS_MODEL"
+      },
+      "basis": {
+        "note": "모델명 없음, 브랜드 기록은 있음",
+        "brand_records": 5
+      }
+    },
+    {
+      "id": "dev-hold-22",
+      "kind": "hold",
+      "input": {
+        "brand": "Honda",
+        "product": "portable generator",
+        "model": "EU2200i"
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "CONFLICT"
+      },
+      "basis": {
+        "note": "같은 모델이 리콜 2건에 걸림",
+        "recall_numbers": [
+          "19088",
+          "20090"
+        ]
+      }
+    },
+    {
+      "id": "dev-hold-23",
+      "kind": "hold",
+      "input": {
+        "brand": "Toyota",
+        "product": "Camry",
+        "model": "2019",
+        "outOfScope": true
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "NO_DATA"
+      },
+      "basis": {
+        "note": "자동차는 CPSC 가 다루지 않음(NHTSA 몫)"
+      }
+    }
+  ]
+}

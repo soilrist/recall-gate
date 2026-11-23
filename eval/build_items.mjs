@@ -1,0 +1,160 @@
+// 정답 셋 만들기 (DESIGN §6.2). 판정 코드(site/recall-core.js)를 부르지 않는다 — 정답은 CPSC 원문 기록에서만 정한다.
+// 쓰는 법: node eval/build_items.mjs  → eval/items.dev.json · eval/items.test.json 을 쓴다 (네트워크 필요).
+import { writeFileSync } from 'node:fs';
+
+const API = 'https://www.saferproducts.gov/RestWebServices/Recall?format=json';
+const FROM = '2018-01-01';
+const TO = '2026-11-19'; // 원문을 훑은 날짜 범위의 끝
+const TODAY = new Date().toISOString().slice(0, 10); // 실제로 확인한 날
+
+// ---- 씨앗: 사람이 고른 입력. 정답은 아래에서 원문으로 확인한 것만 쓴다 ----
+// recall: [세트, 리콜번호, 브랜드, 제품, 모델]
+const RECALL = [
+  ['dev', '27054', 'DREO', 'space heater', 'DR-HSH015'],
+  ['dev', '26699', 'SUGIFT', 'electric pressure washer', 'LTBBHG006'],
+  ['dev', '26647', 'BenQ', 'portable projector', 'GV31'],
+  ['dev', '26514', 'Misco Sports', 'light-up racket set', 'MT2287'],
+  ['dev', '26050', 'Scotch', 'thermal laminator', 'TL909-50'],
+  ['dev', '25338', 'Anker', 'power bank', 'A1263'],
+  ['dev', '26199', 'Frigidaire', 'minifridge', 'EFMIS121'],
+  ['dev', '27097', 'Ororo', 'rechargeable battery pack', 'PD10K-Pro'],
+  ['dev', '26531', 'SUNS', 'solenoid interlock switch', 'SS6291'],
+  ['dev', '26134', 'Grizzly', 'heavy-duty planer', 'G0815'],
+  ['test', '26692', 'COMMOWNER', 'electric pressure washer', 'HD14P-Z'],
+  ['test', '26655', 'Mangohood Direct', 'kids kitchen standing tower', 'LT003'],
+  ['test', '26453', 'Acer', 'folding electric scooter', 'AES015'],
+  ['test', '26135', 'INIU', 'power bank', 'BI-B41'],
+  ['test', '26025', 'NordicTrack', 'rowing machine', 'NTRW19147'],
+  ['test', '25430', 'Remington', 'hair dryer', 'D3190DCDN'],
+  ['test', '27099', 'Xentrawave', 'adult portable bed rail', 'XT016'],
+  ['test', '27087', 'Cummins Onan', 'portable generator', 'P5000iDF'],
+  ['test', '26161', 'ANNQUAN', 'power strip', 'EX-D112-05'],
+  ['test', '26763', 'Triumph', 'closed course competition motorcycle', 'TF450'],
+];
+// none: [세트, 어려움(같은 브랜드의 다른 모델)?, 브랜드, 제품, 모델]
+const NONE = [
+  ['dev', false, 'Dyson', 'cordless vacuum', 'SV10'],
+  ['dev', false, 'Ninja', 'air fryer', 'AF101'],
+  ['dev', false, 'Sony', 'wireless headphones', 'WH-1000XM5'],
+  ['dev', false, 'Cuisinart', 'coffee maker', 'DCC-3200'],
+  ['dev', false, 'Keurig', 'coffee maker', 'K-Elite'],
+  ['dev', true, 'Anker', 'power bank', 'A1257'],
+  ['dev', true, 'Milwaukee', 'hammer drill', '2904-20'],
+  ['dev', true, 'Grizzly', 'bandsaw', 'G0555'],
+  ['dev', true, 'Honda', 'portable generator', 'EU3000iS'],
+  ['dev', true, 'Fitbit', 'fitness tracker', 'FB421'],
+  ['test', false, 'Bose', 'headphones', 'QC45'],
+  ['test', false, 'Logitech', 'wireless mouse', 'MX Master 3S'],
+  ['test', false, 'GoPro', 'action camera', 'CHDHX-121'],
+  ['test', false, 'Samsung', 'wireless earbuds', 'SM-R510'],
+  ['test', false, 'Nikon', 'camera', 'Z6II'],
+  ['test', true, 'Honda', 'snow blower', 'HS720AS'],
+  ['test', true, 'Milwaukee', 'impact wrench', '2767-20'],
+  ['test', true, 'Grizzly', 'table saw', 'G0690'],
+  ['test', true, 'Char-Broil', 'gas grill', '463376017'],
+  ['test', true, 'Acer', 'laptop', 'AN515-57'],
+];
+// hold: [세트, 이유, 입력, 근거 메모, (충돌이면) 모델 토큰]
+const HOLD = [
+  ['dev', 'AMBIGUOUS_MODEL', { brand: 'Peloton', product: 'bike', model: '' }, '모델명 없음, 브랜드 기록은 있음'],
+  ['dev', 'CONFLICT', { brand: 'Honda', product: 'portable generator', model: 'EU2200i' }, '같은 모델이 리콜 2건에 걸림', 'EU2200i'],
+  ['dev', 'NO_DATA', { brand: 'Toyota', product: 'Camry', model: '2019', outOfScope: true }, '자동차는 CPSC 가 다루지 않음(NHTSA 몫)'],
+  ['test', 'AMBIGUOUS_MODEL', { brand: 'Dreo', product: 'space heater', model: '' }, '모델명 없음, 브랜드 기록은 있음'],
+  ['test', 'CONFLICT', { brand: 'BLACK+DECKER', product: 'garment steamer', model: 'HGS011' }, '같은 모델이 리콜 2건에 걸림', 'HGS011'],
+  ['test', 'NO_DATA', { brand: 'Milwaukee', product: 'impact wrench', model: '2767-20', sourceDown: true }, '출처가 응답하지 않는 경우(평가 때 실패 응답을 넣어 준다)'],
+];
+
+// ---- 원문 모으기 ----
+async function getJson(url) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(60000) });
+  if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`);
+  return res.json();
+}
+const byNumber = new Map();
+for (let y = 2018; y <= 2026; y++) {
+  const end = y === 2026 ? TO : `${y}-12-31`;
+  const list = await getJson(`${API}&RecallDateStart=${y}-01-01&RecallDateEnd=${end}`);
+  for (const r of list) byNumber.set(r.RecallNumber, r);
+}
+const records = [...byNumber.values()];
+console.error(`원문 ${records.length}건 (${FROM} ~ ${TO})`);
+
+const tokenOf = (s) => String(s).toLowerCase().replace(/-/g, '').split(/[^a-z0-9]+/).filter(Boolean).join('');
+function textWords(r) {
+  const parts = [r.Title, r.Description, ...(r.Products ?? []).flatMap((p) => [p.Name, p.Description, p.Model])];
+  const w = String(parts.join(' ')).toLowerCase().replace(/-/g, '').split(/[^a-z0-9]+/).filter(Boolean);
+  const set = new Set(w);
+  for (let i = 0; i + 1 < w.length; i++) set.add(w[i] + w[i + 1]);
+  return set;
+}
+const wordSets = new Map(records.map((r) => [r.RecallNumber, textWords(r)]));
+const hitsOf = (model) => {
+  const t = tokenOf(model);
+  return records.filter((r) => wordSets.get(r.RecallNumber).has(t)).map((r) => r.RecallNumber);
+};
+const brandHits = (brand) => {
+  const b = brand.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  return records.filter((r) => {
+    const t = [r.Title, ...(r.Products ?? []).map((p) => p.Name), ...(r.Manufacturers ?? []).map((m) => m.Name)].join(' ').toLowerCase().replace(/[^a-z0-9]+/g, '');
+    return t.includes(b);
+  }).map((r) => r.RecallNumber);
+};
+const liveCount = async (name) => (await getJson(`${API}&ProductName=${encodeURIComponent(name)}`)).length;
+
+const problems = [];
+const items = { dev: [], test: [] };
+const seq = { dev: 0, test: 0 };
+const nextId = (set, kind) => `${set}-${kind}-${String(++seq[set]).padStart(2, '0')}`;
+
+for (const [set, num, brand, product, model] of RECALL) {
+  const r = byNumber.get(num);
+  const hits = hitsOf(model);
+  if (!r) { problems.push(`리콜 ${num}: 원문 없음`); continue; }
+  if (hits.length !== 1 || hits[0] !== num) { problems.push(`리콜 ${num} ${model}: 모델이 걸린 기록 ${JSON.stringify(hits)} (1건이고 ${num} 이어야 함)`); continue; }
+  items[set].push({
+    id: nextId(set, 'recall'), kind: 'recall', input: { brand, product, model },
+    expected: { verdict: 'RECALL_FOUND', recall_number: num },
+    basis: { recall_number: num, recall_date: String(r.RecallDate).slice(0, 10), title: r.Title, url: r.URL,
+      note: `모델 ${model} 이(가) ${FROM}~${TO} 기록 중 이 한 건에만 낱말로 나옴`, records_scanned: records.length },
+  });
+}
+for (const [set, hard, brand, product, model] of NONE) {
+  const hits = hitsOf(model);
+  const bh = brandHits(brand);
+  const q1 = `${brand} ${model}`;
+  const live = await liveCount(q1);
+  if (hits.length) { problems.push(`없음 ${brand} ${model}: 기록 ${JSON.stringify(hits)} 에 나옴`); continue; }
+  if (live) { problems.push(`없음 ${brand} ${model}: 실시간 조회 ${live}건`); continue; }
+  if (hard && !bh.length) { problems.push(`어려움 ${brand}: 브랜드 기록이 없음(어려운 쪽이 아님)`); continue; }
+  items[set].push({
+    id: nextId(set, 'none'), kind: 'none', hard, input: { brand, product, model },
+    expected: { verdict: 'NO_MATCH' },
+    basis: { query_url: `${API}&ProductName=${encodeURIComponent(q1)}`, live_result_count: live, checked_on: TODAY,
+      note: `모델 ${model} 은(는) ${FROM}~${TO} 기록 ${records.length}건 어디에도 없음. 브랜드 기록 ${bh.length}건${hard ? '(같은 브랜드의 다른 모델이 리콜됨)' : ''}`,
+      brand_records: bh.length, records_scanned: records.length },
+  });
+}
+for (const [set, reason, input, note, token] of HOLD) {
+  const basis = { note };
+  if (reason === 'CONFLICT') {
+    const hits = hitsOf(token);
+    if (hits.length < 2) { problems.push(`충돌 ${token}: 기록 ${hits.length}건뿐`); continue; }
+    basis.recall_numbers = hits;
+  }
+  if (reason === 'AMBIGUOUS_MODEL') {
+    const bh = brandHits(input.brand);
+    if (!bh.length) { problems.push(`모호 ${input.brand}: 브랜드 기록 없음`); continue; }
+    basis.brand_records = bh.length;
+  }
+  items[set].push({ id: nextId(set, 'hold'), kind: 'hold', input, expected: { verdict: 'HOLD', reason_code: reason }, basis });
+}
+
+if (problems.length) {
+  console.error('정답 셋을 쓰지 않았다 — 씨앗을 고쳐야 한다:\n- ' + problems.join('\n- '));
+  process.exit(1);
+}
+for (const set of ['dev', 'test']) {
+  const doc = { set, built_on: TODAY, source: 'us-cpsc', range: [FROM, TO], items: items[set] };
+  writeFileSync(new URL(`./items.${set}.json`, import.meta.url), JSON.stringify(doc, null, 2) + '\n');
+}
+console.log('BUILT dev', items.dev.length, 'test', items.test.length);
