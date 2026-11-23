@@ -1,0 +1,18 @@
+{
+  "brand": "Demo Shop",
+  "networks": [
+    {
+      "name": "shop_assistant",
+      "front_man": "shop_frontman",
+      "hocon": "./shop_assistant.network.json",
+      "description": "Demo shop assistant that asks the Recall Gate network before checkout.",
+      "tags": ["demo", "shopping"],
+      "sample_queries": ["Is it safe to check out my cart?"]
+    }
+  ],
+  "llm_router": { "base_url": "https://api.openai.com/v1", "mock": false, "byok_router": "https://api.openai.com/v1" },
+  "allowed_peers": ["http://127.0.0.1:8081"],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Only the Recall Gate origin listed in allowed_peers." },
+  "linking": { "protocol": "nsdeploy-link/v1", "exports": [], "imports": ["recall_gate"], "link_updates": { "mode": "browser-local" } },
+  "deployment": { "mode": "static", "self_contained_runtime": false, "browser_mock": false, "direct_byok": true, "public_mcp_facade": false }
+}

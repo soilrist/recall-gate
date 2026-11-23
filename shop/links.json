@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "shop_assistant": {
+      "recall_gate": "http://127.0.0.1:8081/recall_gate"
+    }
+  }
+}

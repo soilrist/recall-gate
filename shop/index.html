@@ -1,5 +1,38 @@
 <!doctype html>
-<html lang="ko">
-<head><meta charset="utf-8"><title>데모 가게</title></head>
-<body><h1>데모 가게</h1><p>(M3 에서 채움)</p></body>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Shop</title>
+<style>
+  :root { color: #14213d; background: #fff; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { margin: 0 auto; max-width: 40rem; padding: 1rem; overflow-wrap: anywhere; }
+  h1 { margin: 0 0 .25rem; font-size: 1.5rem; } h2 { font-size: 1.15rem; }
+  .note { font-size: .85rem; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .5rem 0; border-top: 1px solid #d1d5db; }
+  button { padding: .55rem 1rem; font: inherit; font-weight: 600; color: #fff; background: #14213d; border: 0; border-radius: 4px; cursor: pointer; }
+  button.ghost { color: #14213d; background: #fff; border: 2px solid #14213d; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+  .panel { margin-top: 1rem; padding: 1rem; border: 2px solid #14213d; border-radius: 4px; }
+  .panel.recall { border-color: #b91c1c; border-left-width: 8px; } .panel.nomatch { border-color: #6b7280; border-left-width: 8px; } .panel.hold { border-color: #b45309; border-left-width: 8px; }
+  .verdict { margin: 0; font-size: 1.3rem; text-transform: uppercase; }
+  .recall .verdict { color: #b91c1c; } .nomatch .verdict { color: #4b5563; } .hold .verdict { color: #92400e; }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+</style>
+</head>
+<body>
+<h1>Demo Shop</h1>
+<p class="note">A made-up shop for testing. No real payment, account or personal details. Nothing is sold.</p>
+<h2>Products</h2>
+<ul id="products"></ul>
+<h2>Cart</h2>
+<ul id="cart"><li>Your cart is empty.</li></ul>
+<button id="checkout" type="button" disabled>Checkout</button>
+<div id="gate" aria-live="polite"></div>
+<button id="pay" type="button" disabled>Pay (demo)</button>
+<p id="paid" role="status" hidden></p>
+<script type="module" src="shop.js"></script>
+</body>
 </html>
