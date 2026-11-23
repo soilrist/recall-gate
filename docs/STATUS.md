@@ -20,7 +20,7 @@
 - 계획: `README.md` 새로 + 임시 폴더 사본 통 점검 — 고른 이유: ROADMAP M0 첫 `[ ]` (INBOX 처리할 줄 없음)
 - 한 것: README 순서(시험 → 서버 → 두 주소 확인)를 `git archive` 사본에서 그대로 실행. 처음 쓴 `node --test tests/` 는 Node 23.11 에서 "Cannot find module .../tests" 로 실패 → README 를 `npm test` 로 고침. 점검 중 서버 종료 확인을 못 해 프로세스가 남았다가 직접 종료함
 - 커밋: 아래 git log 참조
-- 검사: 1층 통과(사본에서 `npm test` 종료 코드 `npm_rc=0`) / 2층 통과(사본에서 서버 띄운 뒤 `200`·`200`, 종료 뒤 `after=000`; check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`; jev evidence 는 위 출력 참조) / 3층 못 함(보이는 화면 없음)
+- 검사: 1층 통과(사본이 아닌 원본에서 재실행한 `npm test` 출력 `# pass 2` `# fail 0`, jev SUPPORTED 0.77; 사본에서는 `npm_rc=0` 이나 이 한 줄 인용은 jev NOT_SUPPORTED 라 근거로 안 씀) / 2층 통과(사본에서 서버 띄운 뒤 `200`·`200`, 종료 뒤 `after=000`, 인용 `200 200` jev SUPPORTED 0.85; check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 못 함(보이는 화면 없음)
 - 플레이어 눈: 처음 하는 사람 — README 3단계만으로 실행됨. 폴더 붙인 시험 명령 함정은 README 에 적음
 - 점검한 규칙: Autonomy, Verification, FolderStructure
 - 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 없음
