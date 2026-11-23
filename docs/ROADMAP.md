@@ -7,17 +7,68 @@
 > 콘텐츠 종류(DESIGN §5)마다 마일스톤이 하나씩은 있어야 한다 (`conventions/Reference.md` §1). 보이는 조각의 합격 기준엔 "레퍼런스 시트 대조 통과"가 들어간다.
 > **마일스톤마다 마지막 두 조각**: `M<n>-처음 하는 사람 통 플레이` (새 세이브·기본 지급품·목표 기기 입력으로 이 마일스톤 기능을 처음부터 지나가는 테스트 — `conventions/PlayerEye.md`) 와 `[!] 사람: 🎮 M<n> 5분 해 보기 — 계속 / 고쳐`. 사람이 안 해 본 마일스톤이 2개 쌓이면 감독이 루프를 멈춘다 (DIRECTOR.md).
 
-## M0 — 뼈대 (합격: 빈 화면에서 캐릭터 대신 네모가 입력대로 움직인다) 〔예시 — 엔진별 구체 방법은 `docs/engines/<엔진>.md`〕
-- [ ] M0-01 폴더 구조·모듈 뼈대(Unity=asmdef, Unreal=모듈, Godot=오토로드) — 합격: 검사기 통과, 컴파일 0 에러
-- [ ] M0-02 Boot → Title → Game 화면 흐름 — 합격: 실행 시 Game 화면까지 자동 진입
-- [ ] M0-03 입력 바인딩(Unity=Input Action, Unreal=Enhanced Input, Godot=Input Map) + 이동 — 합격: 2층 검사(`docs/checks/<엔진>.md`)로 키 입력 시 위치 변화 확인
-- [ ] M0-04 카메라 따라가기 — 합격: 캡처에서 네모가 화면 중앙
-- [ ] M0-05 검사 파이프라인 — 합격: 1층 통과, 2층 테스트 1개 통과(엔진별 테스트 도구는 `docs/checks/<엔진>.md`), `DataIntegrityTests` 뼈대
+> **이 대회만의 바꿈(기획, 2026-11-23):** 마일스톤 끝의 `[!] 사람: 🎮` 줄은 `[!] 감독: M<n> 검수` 로 대신한다. "레퍼런스 시트 대조" 는 `docs/DESIGN.md` §7·§8 대조로 읽는다. 공통 합격: 구현 조각은 `node --test tests/ 2>&1 | grep -E "^# fail"` → `# fail 0`. 런타임(`site/runtime/`)은 고치지 않는다. 키·실명·이메일은 어떤 파일에도 넣지 않는다. 스펙·런타임은 커밋 `e4a8727d5c6807233b8976f28494bbdac7bc1c6e` 것만.
+> **일정:** 마감 2027-01-12 01:00 KST. M0 11/27 · M1 12/7 · M2 12/18 · M3 **12/28** 까지(남는 2주는 영상·제출 여유).
 
-## M1 — 핵심 30초 루프 (합격: 〔사람〕)
-- [ ] M1-01 〔kickoff 가 DESIGN 3.1 을 조각으로 채움〕
-- [ ] M1-98 처음 하는 사람 통 플레이 — 합격: 새 세이브로 시작해 30초 루프를 설명 없이 한 바퀴 도는 2층 테스트 통과 + 플레이어 눈 다섯 칸
-- [!] 사람: 🎮 M1 을 목표 기기에서 5분 해 보기 — 계속 / 고쳐 (손맛·재미는 사람만 판정한다)
+## M0 — 뼈대·데이터 확인 (합격: 새로 받은 저장소에서 테스트가 통과하고, 로컬 주소에서 빈 사이트와 런타임이 뜨고, 출처·사례 사실이 문서로 확정)
+- [ ] M0-01 `.gitignore` 정리(`node_modules/` `test-results/` `playwright-report/` `제출본/footage/` `.env*`) + `LICENSE`(MIT, 저작자 `soilrist`, 2026) — 합격: `git check-ignore -q .env; echo $?` → `0`, `git check-ignore -q site/index.html; echo $?` → `1`, `head -1 LICENSE` → `MIT License`
+- [ ] M0-02 런타임·템플릿 가져오기 — 스펙 저장소를 커밋 `e4a8727d…` 로 받아 `skills/agentify-website/runtime/` 를 `site/runtime/` 에 그대로 복사, `site/runtime/SOURCE.txt`(저장소·커밋·Apache-2.0) 작성, 스펙 글은 `docs/spec/worldwide_agentic_web_mvp_spec.md` 로 사본 — 합격: `grep -c e4a8727d5c6807233b8976f28494bbdac7bc1c6e site/runtime/SOURCE.txt` → `1`, `ls site/runtime/index.js site/runtime/LICENSE.txt` 오류 없음, `node --version` 이 v22 이상
+- [ ] M0-03 빈 사이트 + 테스트 뼈대 — `site/index.html`(영어 한 줄 소개만), `package.json`(`"type":"module"`, 스크립트 `test`), 템플릿의 `tests/` 를 가져와 통과시키기 — 합격: `node --test tests/ 2>&1 | grep -E "^# (pass|fail)"` → `# fail 0` 이고 pass 1 이상, `python3 -m http.server 8081 -d site & sleep 1; curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8081/` → `200`
+- [ ] M0-04 출처 확인 ① `us-cpsc` — `ProductName`·`RecallNumber`·날짜 범위·빈 결과·`Origin` 헤더를 붙인 호출 5가지를 실제로 하고 명령·HTTP 코드·`access-control-allow-origin` 값·첫 200바이트를 `docs/source-check.md` 에 적는다 — 합격: `grep -c "access-control-allow-origin" docs/source-check.md` ≥ 1, `grep -c "HTTP 200" docs/source-check.md` ≥ 4
+- [ ] M0-05 이용 조건 확인 — DESIGN §5.6 의 조건 문서를 실제로 읽고 문구(재배포·출처 표시·보증 금지)를 인용해 §5.6 "확인" 칸을 채운다. 못 읽은 건 "확인 못 함 + 이유" — 합격: `sed -n '/^### 5.6/,/^## 6/p' docs/DESIGN.md | grep -c "확인 필요 — M0-05"` → `0`
+- [ ] M0-06 사례 사실 → `docs/case-facts.md` — 리콜 26067 을 `RecallNumber=26067` 로 받아 DESIGN §5.4 표의 "원문" 칸을 응답 필드 이름과 함께 옮기고, 23201·21702 의 모델 표기·날짜·대수도 원문으로 적는다. 받은 JSON 은 `tests/fixtures/cpsc-26067.json` 등으로 저장 — 합격: `python3 -c "import json;print(json.load(open('tests/fixtures/cpsc-26067.json'))[0]['Products'][0]['NumberOfUnits'])"` → `About 833,000`, `grep -c "26067\|23201\|21702" docs/case-facts.md` ≥ 3
+- [ ] M0-07 런타임 읽기 — `site/runtime/README.md`·`actions.js`·`remote.js`·`sandbox.js` 를 읽고 ① `boot()` 쓰는 법 ② site action 선언법 ③ 실행 한도 기본값 ④ **피어로 불렸을 때 site action·coded tool 이 호출자 브라우저에서 도는지** 를 `docs/runtime-notes.md` 에 파일·줄 번호와 함께 적고, DESIGN §6.1 "런타임 실행 한도" 와 §9 "피어 호출 때 판정 코드를 싣는 방법" 을 채운다. 답이 "둘 다 안 됨" 이면 INBOX 🔴 `질문` — 합격: `grep -c "미정 — M0-07\|M0-07 에서 런타임 기본값" docs/DESIGN.md` → `0`
+- [ ] M0-08 두 출처 로컬 세우기 — `scripts/serve.sh`(`site` 는 `127.0.0.1:8081`, `shop` 은 `127.0.0.1:8082`, 둘 다 CORS 헤더 `*`), `shop/index.html` 빈 쪽 — 합격: `curl -s -D- -o /dev/null -H "Origin: http://127.0.0.1:8082" http://127.0.0.1:8081/index.html | grep -i access-control-allow-origin` 한 줄 나옴
+- [ ] M0-98 처음 하는 사람 통 점검 — 임시 폴더에 새로 받은 사본에서 README 순서 그대로 실행. 막힌 곳은 README 를 고친다 — 합격: `node --test tests/` 종료 코드 0, `bash scripts/serve.sh` 뒤 두 주소 모두 200 (출력 마지막 줄을 STATUS 에 인용)
+- [!] 감독: M0 검수 — `docs/source-check.md`·`docs/case-facts.md` 가 실제 응답과 맞는지, M0-07 의 피어 답 — 기다리는 마일스톤: M1
+- [!] 감독: 요강 문구 확인 — 영상에 실제 브랜드 이름이 든 리콜 공지 글이 보여도 되는지(DESIGN §11-3) — https://cognizant-agenticweb.devpost.com/rules — 기다리는 마일스톤: M3
+
+## M1 — 핵심 동작 (합격: 키 없이 사례 한 건의 판정 카드가 뜨고, 로컬 두 출처 사이에서 가게가 우리 네트워크를 불러 결제를 멈춘다)
+- [ ] M1-01 `site/recall-core.js` `judge(input, records)` — DESIGN §4.2 판정 3종·보류 이유 3종, 저장한 응답(`tests/fixtures/`)만으로 테스트 — 합격: 테스트 이름에 `RECALL_FOUND` `NO_MATCH` `AMBIGUOUS_MODEL` `CONFLICT` `NO_DATA` 다섯이 다 보이고 `# fail 0`
+- [ ] M1-02 `checkRecall(input)` — CPSC 조회(시간 초과 §6.1) + `judge` + `evidence[]`·`query_url`·`checked_at`. fetch 는 주입해 테스트 — 합격: 시간 초과·HTTP 500·빈 배열 세 경우 테스트가 각각 `HOLD/NO_DATA`·`HOLD/NO_DATA`·`NO_MATCH`(브랜드·모델 있음) 를 확인, `# fail 0`
+- [ ] M1-03 실제 호출 한 번 — `node scripts/try.mjs "Peloton" "Bike+" "PL02"` — 합격: 출력에 `RECALL_FOUND` `26067` `About 833,000` 과 `cpsc.gov/Recalls/2026/` 주소가 보인다(출력을 STATUS 에 인용)
+- [ ] M1-04 조회 칸 + 판정 카드(`site/index.html`, LLM 없음) — 근거는 `recall_number` 와 `url` 이 있을 때만 그리고 없으면 "—", 고정 문구 포함 — 합격: 브라우저 테스트가 PL02 입력 뒤 카드에 `26067` 과 원문 링크 `href` 를 확인, `captures/card-recall.png` 를 **열어 보고** §7·§8 대조(판정 낱말·색·링크·시각이 보임, 360px 가로 스크롤 없음)
+- [ ] M1-05 보류 3종 화면 — "Peloton bike"(모델 없음) / 두 건에 걸리는 입력 / 출처 끊김(테스트에서 fetch 막기) — 합격: `captures/hold-ambiguous.png` `hold-conflict.png` `hold-nodata.png` 를 열어 보고 각 카드에 `On hold` 와 이유 문장·"what to do next" 한 줄이 있다
+- [ ] M1-06 네트워크·매니페스트 — `site/recall_gate.network.json`(에이전트 3개, §4.1), `agent-manifest.json`, `links.json`, `.well-known/nsdeploy.json`, `site-actions.js`(`check_recall`·`get_recall`) — 합격: 런타임 검증 함수로 네트워크를 읽는 테스트가 통과하고, front agent 이름을 일부러 틀리게 한 사본은 거부된다(`# fail 0`)
+- [ ] M1-07 런타임 붙이기 `site/site.js` — 키 없으면 "Assistant needs your LLM API key" + 조회 칸 안내, 런타임이 못 떠도 조회 칸은 동작 — 합격: 브라우저 테스트 2개(키 없음 문구 / `runtime/index.js` 를 막아도 M1-04 통과), `captures/assistant-nokey.png` 열어 봄
+- [ ] M1-08 에이전트 경로(키 없이 검사) — 템플릿의 `tests/scripted_model.mjs` 로 "front → recall_finder → `website_check_recall` → plain_summarizer" 한 바퀴 — 합격: 테스트가 tool 호출 인자(`brand`·`model`)와 결과의 `verdict` 를 확인, `# fail 0`
+- [ ] M1-09 요약 숫자 대조 — LLM 요약 속 숫자·날짜가 카드 값과 다르면 요약을 숨기고 카드만 — 합격: 틀린 대수(`900,000`)를 말하는 가짜 모델로 테스트 → 요약 숨김, 카드의 `About 833,000` 은 그대로
+- [ ] M1-10 사례 표 채우기 — `node scripts/case_table.mjs` 가 26067 을 실제로 조회해 `docs/case-facts.md` 의 "우리 앱 값"·"판정" 칸과 `site/data/case-26067.json` 을 쓴다 — 합격: 표 8줄 전부 `일치`, 아니면 다른 줄을 STATUS 에 적고 🟡
+- [ ] M1-11 데모 가게 `shop/` — 상품 3개·장바구니·Checkout, 가게 자신의 2-에이전트 네트워크와 `links.json`(→ `http://127.0.0.1:8081/recall_gate`), 동의 카드 → 판정 → 결제 버튼 잠금 + `Proceed anyway`/`Cancel order` — 합격: 스펙 저장소 `tests/linking/` 방식(가짜 라우터)의 브라우저 테스트가 "동의 전에는 8081 로 요청 0건 → 승인 뒤 매니페스트 요청 → 결과에 `RECALL_FOUND`" 를 확인, `captures/shop-gate.png` 열어 봄
+- [ ] M1-12 보내기 피어 확정 — DESIGN §5.5 후보의 `agent-manifest.json` 을 `curl -H "Origin: …"` 로 받아 200·CORS·네트워크 이름을 `docs/source-check.md` 에 적고, 되는 첫 번째를 `site/links.json` 에 넣는다. 둘 다 안 되면 §5.5·§11 에 그렇게 적는다 — 합격: `docs/source-check.md` 에 후보마다 HTTP 코드 줄이 있고 §5.5 에 "확정:" 한 줄
+- [ ] M1-98 처음 하는 사람 통 점검 — 새 사본에서 README 대로 두 출처를 띄우고 흐름 3.1·3.3 을 브라우저 테스트로 처음부터 — 합격: `npx playwright test | tail -3` 에 `passed` 있고 `failed` 없음
+- [!] 감독: M1 검수 — 캡처 6장과 `docs/case-facts.md` 표를 원문 쪽과 눈으로 대조 — 기다리는 마일스톤: M2
+- [!] 감독: GitHub 공개 저장소 만들기 + Pages 켜기(Actions 배포, `site/`) + 데모 가게용 **두 번째 출처** 하나(다른 계정/조직의 Pages 또는 다른 정적 호스팅) → 주소 셋을 DESIGN §9 에 적기 — https://github.com/new — 기다리는 마일스톤: M2, M3
+
+## M2 — 완성·스펙 적합 검사·측정 (합격: 공개 주소에서 스펙 §6 검사 7개가 통과하고 측정표가 사이트에 있다)
+- [ ] M2-01 `scripts/check_spec.mjs` — 스펙 §6 검사 7개를 로컬 두 출처에서 하나씩(2-에이전트+매니페스트 / 브라우저 실행 / 근거 능력 1개 / 승인 후 피어 로드 / 키가 피어 출처 요청에 없음 / private context 차단 / 잘못된 네트워크·순환·한도 초과·거부된 출처가 보이는 오류로 멈춤) — 합격: `node scripts/check_spec.mjs | tail -1` → `SPEC OK 7/7`, 항목마다 근거 한 줄
+- [ ] M2-02 키 새는지 검사 — 가짜 키 `sk-TEST-…` 를 넣고 한 바퀴 돈 뒤 모든 요청 URL·본문·트레이스·localStorage 밖 저장을 훑는다 — 합격: 라우터 출처 밖 요청에서 가짜 키 0건, `Remove key` 뒤 localStorage 에 0건
+- [ ] M2-03 정답 셋 만들기 — `eval/items.dev.json`·`eval/items.test.json`(§6.2 크기), 항목마다 정답과 근거(리콜 번호 또는 "기록 없음을 확인한 조회 주소·날짜"). 판정 코드를 쓰지 않는 별도 스크립트 `eval/build_items.mjs` + 원문 확인. `eval/RUBRIC.md`(채점 기준) — 합격: `node eval/count.mjs` → `dev 10/10/3 test 10/10/3`
+- [ ] M2-04 봉인 — `shasum -a 256 eval/RUBRIC.md eval/items.test.json > eval/SEAL.txt`, `eval/run.mjs` 는 해시가 다르면 멈춘다 — 합격: RUBRIC 을 한 글자 바꾼 사본으로 실행 → 종료 코드 1 + `SEAL MISMATCH`
+- [ ] M2-05 규칙 측정 — 조정용으로 `judge` 를 다듬고(§6.1 값이 바뀌면 근거와 함께 고침), 그 뒤 **한 번만** 평가용 실행 → DESIGN §6.3 과 `site/data/eval.json` 에 적중·놓침·잘못 잡음·보류 수와 놓친 항목 이름 — 합격: `node eval/run.mjs --set test | tail -1` 이 `EVAL test` 로 시작, `grep -c "아직 없음 | M2-05" docs/DESIGN.md` → `0`. 목표(§6.2)에 못 미쳐도 숫자 그대로 적는다
+- [!] M2-06 (키 대기) LLM 단독 비교 — 같은 평가용 입력을 도구 없이 LLM 에 물어 판정·근거 번호 맞춤 비율을 잰다. 키는 환경변수로만, 응답 원문은 `eval/llm-alone.jsonl` — 합격: §6.3 "LLM 단독 비교" 줄에 모델 이름·날짜·수치
+- [ ] M2-07 `site/eval.html` — 사례 표(§5.4) + 측정표 + 정답 셋 만든 법 + 한계("목표" 와 "측정값" 을 다른 표로) — 합격: `captures/eval.png` 열어 봄, 쪽 안의 모든 숫자가 `site/data/*.json` 에서 온다(하드코딩 grep 0건)
+- [ ] M2-08 `site/integrate.html` — 호출 주소·`links.json` 3줄·돌려주는 JSON·판정 3종 뜻·HOLD 처리 — 합격: 쪽의 예시 `links.json` 을 그대로 쓴 가게 사본으로 M1-11 테스트 통과
+- [ ] M2-09 스펙 0.3 도구로도 한 번 — 현재 main 의 `tests/linking/` 검사를 우리 두 출처에 돌려 보고 차이를 `docs/runtime-notes.md` 에 — 합격: 결과 마지막 줄 인용. 실패 항목이 0.2 스펙 문구와 관계 있으면 🟡
+- [ ] M2-10 다듬기 — §7·§8 대조(모바일 360px, 키보드만으로 조회, 색 말고 낱말로도 구분, 오류 문구), 보내기 피어(§5.5) 동의 카드 흐름 — 합격: `captures/` 의 데스크톱·모바일 6장을 열어 보고 체크리스트 통과
+- [!] M2-11 (주소 대기) 공개 주소 검사 — `curl -s -D- -H "Origin: https://example.org" <데모 주소>/agent-manifest.json` 이 200 + `access-control-allow-origin`, `recall_gate.network.json` 도 같음, `node scripts/check_spec.mjs --base <데모 주소> --shop <가게 주소>` → `SPEC OK 7/7`
+- [ ] M2-98 처음 하는 사람 통 점검 — 새 사본·새 브라우저 프로필로 흐름 3.1~3.4 전부 — 합격: 브라우저 테스트 `failed` 없음 + `SPEC OK 7/7`
+- [!] 감독: LLM 키를 환경변수로 넣어 M2-06 풀기 + 실제 키로 BYOK 채팅 한 번(브라우저에서 눈으로) — 기다리는 마일스톤: M3
+- [!] 감독: M2 검수 — 측정표 숫자를 `eval/` 출력과 대조, 공개 주소에서 사례 한 건 직접 조회 — 기다리는 마일스톤: M3
+
+## M3 — 제출본 (합격: `제출본/` 만 보고 사람이 30분 안에 제출할 수 있다)
+- [ ] M3-01 영어 `README.md` — 무엇·왜·데모 주소·부르는 법 3줄·판정 규칙·한계·데이터 출처와 조건·런타임 출처·로컬 실행 — 합격: README 의 명령을 새 사본에서 그대로 실행해 통과, 실명·이메일 0건
+- [ ] M3-02 `제출본/devpost-description.md`(영어) — 심사 4항목 순서(기술 구현·디자인·잠재 영향·아이디어)로, 숫자는 §6.3 측정값만·목표는 "target" 이라고 표시, 따르는 스펙 커밋 해시 한 줄 — 합격: 글의 모든 숫자가 `site/data/eval.json`·`docs/case-facts.md` 에 있다(대조 스크립트 0건 불일치)
+- [ ] M3-03 스크린샷 — `제출본/screenshots/` 4장(판정 카드 · 가게 결제 멈춤 · 보류 · 측정표), 가로 1280 이상 — 합격: 4장을 열어 보고 키·개인정보·남의 로고 0
+- [ ] M3-04 `제출본/video-script.md`(영어 대본 + 한국어 뜻) — 주인공은 리콜 26067 한 건. 순서: 문제 한 문장 → 조회 → 가게가 불러 결제 멈춤 → 보류 3종 → 측정표 → 부르는 주소. 장면마다 화면·말·초 — 합격: 초 합계 ≤ 110, 영어 낱말 수 ≤ 260
+- [ ] M3-05 `제출본/rules-checklist.md` — 요강 항목마다 충족 근거(공개 URL·영문 설명·스크린샷·영상 2분 미만·AI 생성 영상 아님·상표·음악 없음·스펙 버전) — 합격: 항목마다 파일 경로나 주소, "확인 필요" 0건
+- [ ] M3-06 공개 전 점검 — 키·토큰·이메일·전화·실명 훑기 — 합격: `git grep -nE "sk-[A-Za-z0-9]{20}|@gmail|@naver|010-[0-9]{4}"` 0줄(테스트용 가짜 키 표기는 `sk-TEST` 만), 사이트의 바깥 링크 전부 200
+- [ ] M3-07 `제출본/SUBMIT.md`(한국어, 사람용 순서표) — 단계마다 주소·붙여 넣을 파일 경로·걸리는 시간 — 합격: 단계마다 URL 또는 경로가 있고 "알아서" 같은 말 0건
+- [ ] M3-08 (선택) 등재 PR 글 — 스펙 저장소 `docs/agentic_websites.md` 에 넣을 한 줄을 `제출본/listing-pr.md` 로 — 합격: 기존 표 형식과 칸 수가 같다
+- [!] 감독: 최종 검수 + (선택) 등재 PR 올리기 — https://github.com/cognizant-ai-labs/agentic-web — 기다리는 마일스톤: M3
+- [!] 사람: 영상 녹화(브라우저 화면 + 본인 영어 목소리, 2분 미만, 음악 없음) → 유튜브 **공개** 업로드 — https://studio.youtube.com · 대본 `제출본/video-script.md` — 2027-01-08 까지
+- [!] 사람: Devpost 가입·대회 등록·제출 — https://cognizant-agenticweb.devpost.com/ · 순서표 `제출본/SUBMIT.md` — **2027-01-11(월) 밤까지**(마감 1/12 01:00 KST)
 
 ## 나중에 (순서 안 정함)
-- 
+- `us-nhtsa`(자동차)·`us-openfda`(식품·의약품) 출처 붙이기
+- 한국 리콜 출처(키 필요 — 서버 없이 못 함)

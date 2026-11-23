@@ -4,11 +4,13 @@
 > **규칙은 `docs/conventions/` 에만 적는다.** 이 파일·스킬·에이전트·PROMPT 와 내용이 다르면 **컨벤션 문서가 이긴다.**
 
 ## 프로젝트
-- 대회: Open Agentic Web · 마감 1/12 01:00 (한국시간, 요강으로 확인 필요) · 유형: 데모형
+- 대회: Cognizant Open Agentic Web (Devpost) · 마감 2027-01-12(화) 01:00 (한국시간, 요강 확인함 — `판정.md`) · 유형: 데모형 (정적 웹사이트 「Recall Gate」)
 - 위: 총감독 = `~/Git Project/ai-contests` 의 Code 탭 세션 · 팀장 = 그 폴더의 `.claude/agents/lead-p12.md`
 - 제출·계정·폼·결제는 사람이 한다. 루프·감독은 `제출본/` 파일까지만 만든다.
-- 엔진: 없음 (문서+코드) — 검사 모듈은 `docs/checks/docs.md` (DRAFT). `tools/check_conventions.py` 는 엔진 폴더가 없어 이름·폴더 검사를 '못 함' 으로 내는 게 정상
-- 그림·모델·소리 만드는 도구: 없음 — 일꾼이 실제로 쓸 수 있는 것만 적는다 (전역 스킬·MCP 는 일꾼 눈에 안 보임 — 설치 규칙 7-2)
+- 엔진: 없음 (웹앱 — 빌드 없는 정적 HTML+ES 모듈, Node 22 테스트) — 검사 모듈은 `docs/checks/docs.md` (DRAFT), 실행 명령과 기대 출력은 `docs/DESIGN.md` §9. `tools/check_conventions.py` 는 엔진 폴더가 없어 이름·폴더 검사를 '못 함' 으로 내는 게 정상
+- 따르는 스펙: `cognizant-ai-labs/agentic-web` 커밋 `e4a8727d5c6807233b8976f28494bbdac7bc1c6e` (제출 시작 시점). 런타임 `site/runtime/` 은 그 커밋 사본 — 고치지 않는다
+- 비밀키·실명·이메일은 어떤 파일에도 넣지 않는다. 저장소 만들기·공개·Pages 는 감독, Devpost·영상은 사람
+- 그림·모델·소리 만드는 도구: 없음 (그림·로고·음악을 쓰지 않는다 — DESIGN §7)
 - 설계서 `docs/DESIGN.md` · 진행 `docs/STATUS.md` · 순서 `docs/ROADMAP.md`
 - 사람의 지시: `docs/feedback/INBOX.md` (맨 위가 최우선)
 
