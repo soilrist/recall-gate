@@ -6,6 +6,7 @@
 ### Added
 - 리콜 판정 규칙 `judge` (조회 화면은 아직 없음)
 - 조회 `checkRecall` — 8초 시간 초과, 오류는 보류로
+- 에이전트 네트워크(3개)·매니페스트·`check_recall`/`get_recall` action (런타임 검증 통과)
 - 판정 보류 카드 3종(모델 없음·두 건에 걸림·출처 끊김)에 이유와 "What to do next" 한 줄
 ### Changed
 ### Fixed

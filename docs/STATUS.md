@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M1 조회 한 번 끝까지 — 5/n 조각 (M1-05 완료)
+- 마일스톤: M1 조회 한 번 끝까지 — 6/n 조각 (M1-06 완료)
 - 브랜치: develop
-- 다음 조각: M1-06
+- 다음 조각: M1-07
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 1개(피어 호출 2안, INBOX 확인)
@@ -15,6 +15,16 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0016 · 2026-11-23 · 조각 M1-06
+- 계획: `site/recall_gate.network.json`·`agent-manifest.json`·`links.json`·`.well-known/nsdeploy.json`·`site-actions.js`·`tests/network.test.mjs` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §4.1. 형식은 시작 커밋 `skills/agentify-website/templates/` 를 받아 따름
+- 한 것: 에이전트 3개(gate_frontman → recall_finder·plain_summarizer, "판정 바꾸지 마라·결과에 없는 숫자 쓰지 마라" 프롬프트), 매니페스트(peer_policy closed, agentTools 2개), links·nsdeploy, action `check_recall`(recall-core 감싸기)·`get_recall`(번호로 한 건). 시험 5개: 런타임 `validateNetwork` 오류 0, 하위 에이전트 이름을 틀리게 한 사본 거부, 빈 네트워크 거부, 매니페스트↔등록 action 일치, get_recall
+- 커밋: 8b59956
+- 검사: 1층 통과(`npm test` 마지막 줄들 `# pass 21` `# fail 0`, jev SUPPORTED) / 2층 통과(check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 해당 없음(화면 변화 없음, 실제 LLM 경로는 M1-07·08)
+- 플레이어 눈: 보이는 것 없음
+- 점검한 규칙: Autonomy, Verification, CodingStyle
+- 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 없음. 메모: 모델 이름 `gpt-4.1-mini` 는 템플릿 기본값
+- 다음: M1-07 런타임 붙이기
 
 ## #0015 · 2026-11-23 · 조각 M1-05
 - 계획: `site/card.js`·`site/index.html`·`tests/card.browser.mjs` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §4.2·§7
