@@ -1,0 +1,26 @@
+{
+  "network": "recall_gate",
+  "links_version": 1,
+  "example_network": "shop_assistant",
+  "call_code": [
+    "const origin = '{ORIGIN}';",
+    "const manifest = await (await fetch(`${origin}/agent-manifest.json`)).json();",
+    "// check manifest.linking.exports contains recall_gate, after your user agreed",
+    "const core = await import(`${origin}/recall-core.js`);",
+    "const result = await core.checkRecall({ brand, product, model });"
+  ],
+  "fields": [
+    ["verdict", "RECALL_FOUND, NO_MATCH or HOLD."],
+    ["reason_code", "Why: for example MODEL_IN_ONE_RECORD, NO_RECORD, AMBIGUOUS_MODEL, CONFLICT, NO_DATA."],
+    ["reason", "One plain sentence for a person."],
+    ["evidence[]", "Up to a few official records: recall_number, recall_date, title, units, remedy, hazard, url. Copied from the source, not written by a model."],
+    ["source", "Where the records came from (CPSC)."],
+    ["query_url", "The exact address that was asked."],
+    ["checked_at", "When it was asked. Read it: a record may appear later."]
+  ],
+  "verdicts": [
+    ["RECALL_FOUND", "The model appears in exactly one official recall record.", "Block or warn. Show the record and its link. A person decides."],
+    ["NO_MATCH", "The source answered, brand and model were given, and no record matched.", "Say \"no matching record found as of <time>\". Do not say \"safe\"."],
+    ["HOLD", "Not enough to decide: model missing or too short, the model fits several records, or the source did not answer.", "Ask a person. Show reason_code and reason."]
+  ]
+}
