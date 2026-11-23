@@ -176,7 +176,7 @@ CPSC 리콜 번호 **26067** — Peloton Original Series Bike+ (모델 PL02), 20
   - `node --test tests/ 2>&1 | grep -E "^# (pass|fail)"` → `# fail 0`
   - `node scripts/check_spec.mjs` → `SPEC OK 7/7` (스펙 §6 상호운용 검사 7개를 하나씩)
   - `node eval/run.mjs --set dev` → `EVAL dev …` 한 줄(적중·놓침 수)
-  - `python3 -m http.server 8081 -d site` (가게는 `-d shop` 8082, 주소는 `127.0.0.1` — 출처가 달라진다)
+  - `bash scripts/serve.sh` (site 8081 + shop 8082 를 한 번에, 둘 다 CORS `*`, 주소는 `127.0.0.1` — 출처가 달라진다)
 - 폴더: `site/`(공개되는 사이트 — `runtime/` `data/` 포함) · `shop/`(데모 가게) · `tests/` · `scripts/` · `eval/` · `captures/`(화면 캡처) · `제출본/`. (`build/` `logs/` `temp/` 이름은 .gitignore 에 걸리니 쓰지 않는다.)
 - 배포: GitHub Pages(Actions 로 `site/` 를 올림). 공개 저장소 주소 **미정**, 데모 주소 **미정**, 데모 가게 주소(다른 출처여야 함) **미정** — 감독이 만들고 여기에 적는다.
 - 비밀·개인정보: API 키·토큰·실명·이메일·전화번호를 저장소·사이트·캡처에 넣지 않는다. 조회 입력은 어디에도 저장하지 않는다(브라우저 → CPSC 로만 간다). 분석·추적 스크립트 없음.

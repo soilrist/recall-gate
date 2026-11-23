@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 뼈대·데이터 확인 — 7/9 조각
+- 마일스톤: M0 뼈대·데이터 확인 — 8/9 조각
 - 브랜치: develop
-- 다음 조각: M0-08
+- 다음 조각: M0-98
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 1개(피어 호출 2안, INBOX 확인)
@@ -15,6 +15,16 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0009 · 2026-11-23 · 조각 M0-08
+- 계획: `scripts/serve.sh`·`scripts/serve.py`·`shop/index.html` 새로 — 고른 이유: ROADMAP M0 첫 `[ ]` (INBOX 처리할 줄 없음)
+- 한 것: 파이썬 표준 서버로 site(8081)·shop(8082)을 한 번에 띄우고 응답마다 `Access-Control-Allow-Origin: *` 를 붙임. shop 은 빈 쪽(M3 에서 채움). DESIGN §9 명령을 serve.sh 로 바꿈
+- 커밋: 아래 git log 참조
+- 검사: 1층 해당 없음(빌드·단위 시험 없는 스크립트) / 2층 통과(`curl -s -D- -o /dev/null -H "Origin: http://127.0.0.1:8082" http://127.0.0.1:8081/index.html | grep -i access-control-allow-origin` → `Access-Control-Allow-Origin: *`, jev SUPPORTED 0.93; shop 8082 도 같은 헤더 확인, 서버 종료 뒤 연결 거부 rc=7; check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 못 함(보이는 화면 없음)
+- 플레이어 눈: 해당 없음
+- 점검한 규칙: Autonomy, FolderStructure, Verification
+- 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 없음
+- 다음: M0-98
 
 ## #0008 · 2026-11-23 · 조각 M0-07
 - 계획: `docs/runtime-notes.md` 새로 + DESIGN §6.1·§4.5·§9·§11 채움 — 고른 이유: ROADMAP M0 첫 `[ ]` (INBOX 처리할 줄 없음)
