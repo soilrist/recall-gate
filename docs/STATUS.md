@@ -5,18 +5,31 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 〔이름〕 — 〔n/m 조각〕
+- 마일스톤: M0 뼈대·데이터 확인 — 1/9 조각
 - 브랜치: develop
-- 다음 조각: 〔ID〕
+- 다음 조각: M0-02
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
-- 사람 답 기다리는 것: 🔴 〔n〕개 / 🟡 가정 〔n〕개 / 안 채운 숫자 〔check_conventions R12 수〕개 (0 이어야 정상)
-- 사람이 직접 해 본 마지막 마일스톤: 〔없음 / M1 (날짜)〕 — 감독이 적는다
+- 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 0개
+- 사람이 직접 해 본 마지막 마일스톤: 없음
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
 
-## #0001 · YYYY-MM-DD HH:MM · 조각 M0-01
+## #0001 · 2026-11-23 · 조각 M0-01
+- 계획: `.gitignore`·`LICENSE` / 저장소 루트 — 고른 이유: ROADMAP M0 첫 `[ ]` (INBOX 처리할 줄 없음)
+- 한 것: `.gitignore` 에 node_modules/·test-results/·playwright-report/·제출본/footage/·.env·.env.* 추가, MIT LICENSE(soilrist, 2026) 작성
+- 커밋: 0e56355
+- 검사: 1층 통과(`git check-ignore -q .env; echo $? → 0` / `git check-ignore -q site/index.html; echo $? → 1` / `head -1 LICENSE → MIT License`, jev SUPPORTED 0.85) / 2층 못 함(코드 없음) / 3층 못 함(화면 없음)
+- 플레이어 눈: 해당 없음
+- 점검한 규칙: GitCommit, Autonomy
+- 가정한 것(🟡): 없음
+- 물은 것(🔴): 없음
+- INBOX 처리: 없음
+- 다음: M0-02
+
+<!-- 양식 예시(지우지 말 것) -->
+## 예시 · YYYY-MM-DD HH:MM · 조각 M0-01
 - 계획: 폴더 구조 + asmdef 4개 / Assets/_Project/Scripts/* — 고른 이유: ROADMAP M0 첫 `[ ]`
 - 한 것: 
 - 커밋: 〔해시〕
