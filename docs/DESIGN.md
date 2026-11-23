@@ -128,9 +128,9 @@ CPSC 리콜 번호 **26067** — Peloton Original Series Bike+ (모델 PL02), 20
 
 | 출처 | 조건 문서 | 우리가 지킬 것 | 확인 |
 |---|---|---|---|
-| `us-cpsc` | https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information | 원문 링크 표시, 조회 시각 표시, CPSC 가 보증한다는 표현 금지 | 문구 확인 필요 — M0-05 |
-| `us-nhtsa` | https://www.nhtsa.gov/nhtsa-datasets-and-apis | (안 씀) | 확인 필요 |
-| `us-openfda` | https://open.fda.gov/terms/ · https://open.fda.gov/license/ (응답 `meta` 에 적힌 주소) | (안 씀) | 확인 필요 |
+| `us-cpsc` | https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information | 원문 링크 표시, 조회 시각 표시, CPSC 가 보증한다는 표현 금지 (조건 문서에 이 셋을 요구하는 문구는 없다 — 우리가 스스로 지키는 보수적 약속) | 확인함 2026-11-23 (WebFetch 요약): 페이지에 이용 조건·출처 표시·재배포·보증 문구 없음. 가장 가까운 문장 "The API provides machine readable access to publicly available recall information visible on cpsc.gov." · "The information is publicly available to consumers and businesses as well as software and application developers." (공개 정보, 개발자 사용 허용). 사이트 전체 약관은 못 읽음 — 확인 못 함 |
+| `us-nhtsa` | https://www.nhtsa.gov/nhtsa-datasets-and-apis | (안 씀) | 확인 못 함 2026-11-23 — 안 씀. 조건 문서가 `403 Access Denied` (curl·WebFetch 둘 다) |
+| `us-openfda` | https://open.fda.gov/terms/ · https://open.fda.gov/license/ (응답 `meta` 에 적힌 주소) | (안 씀) | 확인함 2026-11-23 (안 씀): 약관 "Unless otherwise noted, the content, data, documentation, code, and related materials on openFDA is public domain and made available with a Creative Commons CC0 1.0 Universal dedication." · 출처 표시 "While not required … we ask that proper credit be given" (예: "Data provided by the U.S. Food and Drug Administration (https://open.fda.gov)") · "FDA makes no warranties about the work" · 라이선스 문서 "you should not imply endorsement by the author or the affirmer" · 기기 데이터의 GMDN 용어는 별도 라이선스(AI 학습 등 금지) — 쓰게 되면 그 필드는 빼고 "Data provided by the U.S. Food and Drug Administration" 표시 |
 | 런타임 | 스펙 저장소 LICENSE (Apache-2.0) | `site/runtime/LICENSE.txt` 유지, `SOURCE.txt` 에 출처 | 확인함 |
 
 ## 6. 숫자
