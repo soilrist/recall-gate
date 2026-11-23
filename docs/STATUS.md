@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M1 조회 한 번 끝까지 — 2/n 조각 (M1-02 완료)
+- 마일스톤: M1 조회 한 번 끝까지 — 3/n 조각 (M1-03 완료)
 - 브랜치: develop
-- 다음 조각: M1-03
+- 다음 조각: M1-04
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 1개(피어 호출 2안, INBOX 확인)
@@ -15,6 +15,15 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0013 · 2026-11-23 · 조각 M1-03
+- 계획: `scripts/try.mjs` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §4.2
+- 한 것: `checkRecall` 을 실제 CPSC 에 한 번 부르는 스크립트. 인자 3개(브랜드·제품·모델), 판정 JSON 출력
+- 커밋: 아래 git log 참조
+- 검사: 1층 통과(`node scripts/try.mjs "Peloton" "Bike+" "PL02"` 출력 `"verdict": "RECALL_FOUND"` `"recall_number": "26067"` `"units": "About 833,000"` `"url": "https://www.cpsc.gov/Recalls/2026/Peloton-Recalls-Original-Series-Bike-Exercise-Bikes-Due-to-Fall-and-Injury-Hazards"`, jev SUPPORTED; `npm test` → `# pass 16` `# fail 0`) / 2층 통과(check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 못 함(보이는 화면 없음)
+- 점검한 규칙: Autonomy, Verification, CodingStyle
+- 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 없음
+- 다음: M1-04 조회 칸 + 판정 카드
 
 ## #0012 · 2026-11-23 · 조각 M1-02
 - 계획: `site/recall-core.js` `checkRecall`·`buildQueryUrl` + 테스트 — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §4.2·§6.1
