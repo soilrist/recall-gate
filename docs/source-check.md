@@ -1,0 +1,19 @@
+# 출처 확인 ① `us-cpsc` (M0-04, 2026-11-23 직접 호출)
+
+모든 호출에 `-H 'Origin: http://127.0.0.1:8081'` 를 붙였다(브라우저 CORS 흉내). 기본 주소 `B=https://www.saferproducts.gov/RestWebServices/Recall`
+
+| # | 호출 | 결과 | 첫 200바이트 |
+|---|---|---|---|
+| 1 | `curl "$B?format=json&ProductName=Peloton"` | HTTP 200, 0.44초, 7,698바이트, `access-control-allow-origin: *` | `[{"RecallID":10467,"RecallNumber":"26067","RecallDate":"2025-11-06T00:00:00","Description":"This recall involves Peloton Original Series Bike+ units, with model number PL02 and serial numbers beginnin` |
+| 2 | `curl "$B?format=json&RecallNumber=26067"` | HTTP 200, 0.63초, 2,593바이트, `access-control-allow-origin: *` | 위와 같은 `RecallID 10467` 한 건 |
+| 3 | `curl "$B?format=json&RecallDateStart=2026-10-01&RecallDateEnd=2026-10-31"` | HTTP 200, 0.53초, 130,376바이트, `access-control-allow-origin: *` | `[{"RecallID":11041,"RecallNumber":"27055","RecallDate":"2026-10-29T00:00:00","Description":"This recall involves Bodum 8-cup and 12-cup Bistro, Brazil, Caffettiera, Chambord, Crema, Java, Jesper, and ` |
+| 4 | `curl "$B?format=json&ProductName=zzzznotaproduct"` (빈 결과) | HTTP 200, 0.43초, 2바이트, `access-control-allow-origin: *` | `[]` |
+| 5 | `curl "$B?format=json&RecallNumber=23201"` | HTTP 200, 0.36초, 2,560바이트, `access-control-allow-origin: *` | `[{"RecallID":9621,"RecallNumber":"23201","RecallDate":"2023-05-11T00:00:00","Description":"This recall involves Peloton Bikes with model number PL01. The Peloton Bike measures 4 ft. long x 2 ft. wide,` |
+
+## 읽은 것
+- 모든 응답에 `access-control-allow-origin: *`, `access-control-allow-headers: Content-Type`, `access-control-allow-methods: POST, GET, PUT, DELETE, OPTIONS` → 브라우저에서 직접 `fetch` 가능(다른 출처 허용).
+- 결과가 없으면 오류가 아니라 HTTP 200 + `[]` → 화면은 "결과 없음" 을 따로 처리해야 한다.
+- 날짜 범위 조회는 한 달에 130KB 까지 커진다 → 데모는 `RecallNumber`·`ProductName` 위주, 날짜 범위는 좁게.
+- 사용한 필드 이름: `RecallID`, `RecallNumber`, `RecallDate`, `Description` (나머지는 M0-06 에서 정리).
+- 대안(DESIGN §5.3): 브라우저에서 막히면 `site/data/cpsc-snapshot.json` 사본 — 지금은 막히지 않아 필요 없음.
+- 사전요청 `curl -X OPTIONS` (Origin + Access-Control-Request-Method: GET) → `HTTP/2 405`. 헤더를 안 붙인 단순 GET 은 사전요청이 필요 없으므로 문제 없다. **`fetch` 에 사용자 정의 헤더(`Authorization` 등)를 붙이지 않는다.**

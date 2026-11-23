@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M0 뼈대·데이터 확인 — 3/9 조각
+- 마일스톤: M0 뼈대·데이터 확인 — 4/9 조각
 - 브랜치: develop
-- 다음 조각: M0-04
+- 다음 조각: M0-05
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 0개
@@ -15,6 +15,18 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0004 · 2026-11-23 · 조각 M0-04
+- 계획: `docs/source-check.md` — 고른 이유: ROADMAP M0 첫 `[ ]` (INBOX 처리할 줄 없음)
+- 한 것: `us-cpsc` 를 Origin 헤더 붙여 5가지 호출(ProductName·RecallNumber 2건·날짜 범위·빈 결과), 전부 HTTP 200 + `access-control-allow-origin: *`. 빈 결과는 `[]`, 날짜 범위 한 달은 130KB. OPTIONS 사전요청은 405 → 사용자 정의 헤더 금지로 기록
+- 커밋: 아래 git log 참조
+- 검사: 1층 해당 없음(문서 조각) / 2층 통과(`grep -c access-control-allow-origin docs/source-check.md` → `6`, `grep -c "HTTP 200"` → `6`, jev SUPPORTED 0.81; check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 못 함(보이는 화면 없음)
+- 플레이어 눈: 해당 없음
+- 점검한 규칙: Verification, Autonomy, GitCommit
+- 가정한 것(🟡): 없음
+- 물은 것(🔴): 없음
+- INBOX 처리: 없음
+- 다음: M0-05
 
 ## #0003 · 2026-11-23 · 조각 M0-03
 - 계획: `site/index.html`·`package.json`·`tests/smoke.test.mjs` — 고른 이유: ROADMAP M0 첫 `[ ]` (INBOX 처리할 줄 없음)
