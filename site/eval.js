@@ -1,0 +1,44 @@
+// Every number on eval.html comes from data/*.json — nothing is typed into the page.
+const get = async (p) => (await fetch(p)).json();
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+const table = (head, rows) => {
+  const t = el('table'); const h = el('tr');
+  for (const c of head) h.append(el('th', c));
+  t.append(h);
+  for (const r of rows) { const tr = el('tr'); for (const c of r) tr.append(el('td', c)); t.append(tr); }
+  return t;
+};
+const CASE_EN = { '리콜 번호': 'Recall number', '날짜': 'Date', '대수': 'Units', '제품 이름': 'Notice title', '대상(모델·일련번호)': 'Model / serial', '위험': 'Hazard', '신고': 'Incident reports', '조치': 'Remedy', '판매': 'Sales period and price', '원문 주소': 'Notice URL' };
+const MEASURE = [
+  ['hit', 'Recall exists: found'], ['missed', 'Recall exists: missed'], ['wrong_recall', 'Recall exists: wrong record'], ['hold_on_recall', 'Recall exists: answered HOLD'],
+  ['correct_none', 'No recall: NO_MATCH'], ['false_alarm', 'No recall: wrongly RECALL_FOUND'], ['hold_on_none', 'No recall: answered HOLD'],
+  ['correct_hold', 'Should HOLD: held'], ['hold_wrong_reason', 'Should HOLD: wrong reason'], ['hold_missed', 'Should HOLD: not held'],
+];
+
+const [ev, cs, tg] = await Promise.all([get('data/eval.json'), get('data/case-26067.json'), get('data/targets.json')]);
+
+const caseBox = document.getElementById('case');
+const matched = cs.rows.filter((r) => r.verdict === '일치').length;
+caseBox.append(
+  el('p', `Checked ${cs.checked_at} against the live CPSC API. ${matched} of ${cs.rows.length} rows match the official notice; the rest are shown as "not extracted" because the card does not show that field.`),
+  table(['Field', 'Value our app shows', 'Result'], cs.rows.map((r) => [
+    CASE_EN[r.label] ?? r.label,
+    r.app_value ?? 'not shown on the card',
+    r.verdict === '일치' ? 'match' : 'not extracted',
+  ])),
+);
+
+const mBox = document.getElementById('measured');
+mBox.append(
+  el('p', `Test set: ${ev.items} items, run once on ${ev.measured_at}. Source: ${ev.source}.`),
+  table(['Outcome', 'Count', 'Items'], MEASURE.map(([k, label]) => [label, String(ev.counts[k]), (ev.names[k] ?? []).join(', ') || '—'])),
+);
+
+const tBox = document.getElementById('targets');
+tBox.append(
+  el('p', tg.note),
+  table(['Goal', 'Target', 'Measured', 'Met?'], tg.rows.map((r) => {
+    const v = ev.counts[r.count_key];
+    return [r.label, r.target, String(v), v <= r.limit ? 'met' : 'NOT met'];
+  })),
+);

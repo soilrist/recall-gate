@@ -1,0 +1,7 @@
+{
+  "note": "Targets set before measuring (DESIGN 6.2). They are goals, not results.",
+  "rows": [
+    { "label": "Missed recalls", "target": "0", "count_key": "missed", "pass_if": "max", "limit": 0 },
+    { "label": "No-recall items wrongly flagged RECALL_FOUND", "target": "at most 1", "count_key": "false_alarm", "pass_if": "max", "limit": 1 }
+  ]
+}

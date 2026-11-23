@@ -47,7 +47,7 @@
 - [x] M2-04 봉인 — `shasum -a 256 eval/RUBRIC.md eval/items.test.json > eval/SEAL.txt`, `eval/run.mjs` 는 해시가 다르면 멈춘다 — 합격: RUBRIC 을 한 글자 바꾼 사본으로 실행 → 종료 코드 1 + `SEAL MISMATCH`
 - [x] M2-05 규칙 측정 — 조정용으로 `judge` 를 다듬고(§6.1 값이 바뀌면 근거와 함께 고침), 그 뒤 **한 번만** 평가용 실행 → DESIGN §6.3 과 `site/data/eval.json` 에 적중·놓침·잘못 잡음·보류 수와 놓친 항목 이름 — 합격: `node eval/run.mjs --set test | tail -1` 이 `EVAL test` 로 시작, `grep -c "아직 없음 | M2-05" docs/DESIGN.md` → `0`. 목표(§6.2)에 못 미쳐도 숫자 그대로 적는다
 - [!] M2-06 (키 대기) LLM 단독 비교 — 같은 평가용 입력을 도구 없이 LLM 에 물어 판정·근거 번호 맞춤 비율을 잰다. 키는 환경변수로만, 응답 원문은 `eval/llm-alone.jsonl` — 합격: §6.3 "LLM 단독 비교" 줄에 모델 이름·날짜·수치
-- [ ] M2-07 `site/eval.html` — 사례 표(§5.4) + 측정표 + 정답 셋 만든 법 + 한계("목표" 와 "측정값" 을 다른 표로) — 합격: `captures/eval.png` 열어 봄, 쪽 안의 모든 숫자가 `site/data/*.json` 에서 온다(하드코딩 grep 0건)
+- [x] M2-07 `site/eval.html` — 사례 표(§5.4) + 측정표 + 정답 셋 만든 법 + 한계("목표" 와 "측정값" 을 다른 표로) — 합격: `captures/eval.png` 열어 봄, 쪽 안의 모든 숫자가 `site/data/*.json` 에서 온다(하드코딩 grep 0건)
 - [ ] M2-08 `site/integrate.html` — 호출 주소·`links.json` 3줄·돌려주는 JSON·판정 3종 뜻·HOLD 처리 — 합격: 쪽의 예시 `links.json` 을 그대로 쓴 가게 사본으로 M1-11 테스트 통과
 - [ ] M2-09 스펙 0.3 도구로도 한 번 — 현재 main 의 `tests/linking/` 검사를 우리 두 출처에 돌려 보고 차이를 `docs/runtime-notes.md` 에 — 합격: 결과 마지막 줄 인용. 실패 항목이 0.2 스펙 문구와 관계 있으면 🟡
 - [ ] M2-10 다듬기 — §7·§8 대조(모바일 360px, 키보드만으로 조회, 색 말고 낱말로도 구분, 오류 문구), 보내기 피어(§5.5) 동의 카드 흐름 — 합격: `captures/` 의 데스크톱·모바일 6장을 열어 보고 체크리스트 통과

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recall Gate — measurements</title>
+<style>
+  :root { color: #14213d; background: #fff; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { margin: 0 auto; max-width: 48rem; padding: 1rem; overflow-wrap: anywhere; }
+  h1 { font-size: 1.5rem; margin: 0 0 .25rem; } h2 { font-size: 1.2rem; margin-top: 2rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; display: block; overflow-x: auto; }
+  th, td { text-align: left; vertical-align: top; padding: .35rem .5rem; border-bottom: 1px solid #d1d5db; }
+  th, td { overflow-wrap: normal; } td:nth-child(2) { overflow-wrap: anywhere; }
+  th { background: #f3f4f6; }
+  :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+  .warn { border-left: 8px solid #b45309; padding: .5rem .8rem; background: #fffbeb; }
+</style>
+</head>
+<body>
+<h1>How well does Recall Gate work?</h1>
+<p><a href="index.html">← Back to the lookup</a></p>
+<p class="warn">Targets and measured values are in separate tables. A target is a goal we set before measuring; it is not a result.</p>
+
+<h2>Case: one real recall, checked line by line</h2>
+<p>Official notice: <a href="https://www.cpsc.gov/Recalls/2026/Peloton-Recalls-Original-Series-Bike-Exercise-Bikes-Due-to-Fall-and-Injury-Hazards">Peloton Original Series Bike+ recall (CPSC)</a>.</p>
+<div id="case"></div>
+
+<h2>Measured: the held-out test set</h2>
+<div id="measured"></div>
+
+<h2>Targets (goals, not results)</h2>
+<div id="targets"></div>
+
+<h2>How the answer key was made</h2>
+<ul>
+  <li>Answers come only from the official CPSC records, never from our own decision code.</li>
+  <li>The set is split into a tuning half and a test half. We tuned only on the tuning half.</li>
+  <li>The grading rules and the test items were hashed before the first test run; the run stops if the hash changes.</li>
+  <li>The test set was run once. We did not re-run it after seeing the result.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+  <li>The set is small, so a single item moves the result a lot. Treat it as a sanity check, not a guarantee.</li>
+  <li>We only look at US CPSC recalls. A product can be unsafe without a CPSC recall.</li>
+  <li>The misses were not fixed after measuring. One is a model name our matcher splits badly; one is a gap in our test runner, not in the rule.</li>
+  <li>A comparison against an LLM answering alone has not been run yet.</li>
+</ul>
+<script type="module" src="eval.js"></script>
+</body>
+</html>
