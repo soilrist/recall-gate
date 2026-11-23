@@ -4,6 +4,7 @@
 
 ## [Unreleased]
 ### Added
+- 사례 26067 표를 실제 조회로 채움 (`scripts/case_table.mjs`, 7/10 일치)
 - 리콜 판정 규칙 `judge` (조회 화면은 아직 없음)
 - 조회 `checkRecall` — 8초 시간 초과, 오류는 보류로
 - 에이전트 네트워크(3개)·매니페스트·`check_recall`/`get_recall` action (런타임 검증 통과)

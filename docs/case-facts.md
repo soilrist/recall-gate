@@ -8,16 +8,16 @@
 
 | 항목 | 응답 필드 | 원문 값 | 우리 앱 값 (M1-10) | 판정 |
 |---|---|---|---|---|
-| 리콜 번호 | `RecallNumber` | `"26067"` | M1-10 에서 채움 | |
-| 날짜 | `RecallDate` | `"2025-11-06T00:00:00"` | 〃 | |
-| 대수 | `Products[0].NumberOfUnits` | `"About 833,000"` | 〃 | |
-| 제품 이름 | `Products[0].Name` | `"Peloton Original Series Bike+ Model PL02"` | 〃 | |
-| 대상(모델·일련번호) | `Description` | 모델 번호 PL02, 일련번호가 글자 "T" 로 시작 (아래 주의 참조) | 〃 | |
-| 위험 | `Hazards[0].Name` | "The bike's seat post assembly can break during use, posing fall and injury hazards to the user." | 〃 | |
-| 신고 | `Injuries[0].Name` | "three reports of the seat post breaking and detaching … including two reports of injuries due to a fall." | 〃 | |
-| 조치 | `RemedyOptions[0].Option` / `Remedies[0].Name` | `Repair` — 사용 중지, 무료 수리(직접 다는 안장 기둥 무료 제공) | 〃 | |
-| 판매 | `Retailers[0].Name` | 2020년 1월 ~ 2025년 4월, 약 $2,495 | 〃 | |
-| 원문 주소 | `URL` | https://www.cpsc.gov/Recalls/2026/Peloton-Recalls-Original-Series-Bike-Exercise-Bikes-Due-to-Fall-and-Injury-Hazards | 〃 | |
+| 리콜 번호 | `RecallNumber` | `"26067"` | `26067` | 일치 |
+| 날짜 | `RecallDate` | `"2025-11-06T00:00:00"` | `2025-11-06` | 일치 |
+| 대수 | `Products[0].NumberOfUnits` | `"About 833,000"` | `About 833,000` | 일치 |
+| 제품 이름 | `Products[0].Name` | `"Peloton Original Series Bike+ Model PL02"` | `Peloton Recalls Original Series Bike+ Exercise Bikes Due to Fall and Injury Hazards` | 일치 |
+| 대상(모델·일련번호) | `Description` | 모델 번호 PL02, 일련번호가 글자 "T" 로 시작 (아래 주의 참조) | 카드에 없음(앱이 뽑지 않음) | 불일치 |
+| 위험 | `Hazards[0].Name` | "The bike's seat post assembly can break during use, posing fall and injury hazards to the user." | `The bike's seat post assembly can break during use, posing fall and injury hazards to the user.` | 일치 |
+| 신고 | `Injuries[0].Name` | "three reports of the seat post breaking and detaching … including two reports of injuries due to a fall." | 카드에 없음(앱이 뽑지 않음) | 불일치 |
+| 조치 | `RemedyOptions[0].Option` / `Remedies[0].Name` | `Repair` — 사용 중지, 무료 수리(직접 다는 안장 기둥 무료 제공) | `Consumers should immediately stop using the recalled exercise bikes and contact Peloton for a free repair. Peloton is offering consumers a free seat post that can be self-installed.` | 일치 |
+| 판매 | `Retailers[0].Name` | 2020년 1월 ~ 2025년 4월, 약 $2,495 | 카드에 없음(앱이 뽑지 않음) | 불일치 |
+| 원문 주소 | `URL` | https://www.cpsc.gov/Recalls/2026/Peloton-Recalls-Original-Series-Bike-Exercise-Bikes-Due-to-Fall-and-Injury-Hazards | `https://www.cpsc.gov/Recalls/2026/Peloton-Recalls-Original-Series-Bike-Exercise-Bikes-Due-to-Fall-and-Injury-Hazards` | 일치 |
 
 **주의 (판정 규칙에 영향):** `Products[0].Model` 은 **빈 문자열**이다. 모델 `PL02` 는 `Products[0].Name` 과 `Description` 글 속에만 있다. → `judge` 는 모델을 `Model` 필드가 아니라 `Name`·`Description` 글에서 찾아야 한다 (M1-01).
 `RecallDate` 는 2025-11-06 인데 공지 주소는 `/Recalls/2026/` 이다(주소 연도 ≠ 날짜 연도) — 날짜는 항상 `RecallDate` 로.

@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-11-23T16:40:14.630Z",
+  "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Peloton",
+  "rows": [
+    {
+      "label": "리콜 번호",
+      "app_value": "26067",
+      "verdict": "일치"
+    },
+    {
+      "label": "날짜",
+      "app_value": "2025-11-06",
+      "verdict": "일치"
+    },
+    {
+      "label": "대수",
+      "app_value": "About 833,000",
+      "verdict": "일치"
+    },
+    {
+      "label": "제품 이름",
+      "app_value": "Peloton Recalls Original Series Bike+ Exercise Bikes Due to Fall and Injury Hazards",
+      "verdict": "일치"
+    },
+    {
+      "label": "대상(모델·일련번호)",
+      "app_value": null,
+      "verdict": "불일치"
+    },
+    {
+      "label": "위험",
+      "app_value": "The bike's seat post assembly can break during use, posing fall and injury hazards to the user.",
+      "verdict": "일치"
+    },
+    {
+      "label": "신고",
+      "app_value": null,
+      "verdict": "불일치"
+    },
+    {
+      "label": "조치",
+      "app_value": "Consumers should immediately stop using the recalled exercise bikes and contact Peloton for a free repair. Peloton is offering consumers a free seat post that can be self-installed.",
+      "verdict": "일치"
+    },
+    {
+      "label": "판매",
+      "app_value": null,
+      "verdict": "불일치"
+    },
+    {
+      "label": "원문 주소",
+      "app_value": "https://www.cpsc.gov/Recalls/2026/Peloton-Recalls-Original-Series-Bike-Exercise-Bikes-Due-to-Fall-and-Injury-Hazards",
+      "verdict": "일치"
+    }
+  ]
+}

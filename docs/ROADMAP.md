@@ -33,7 +33,7 @@
 - [x] M1-07 런타임 붙이기 `site/site.js` — 키 없으면 "Assistant needs your LLM API key" + 조회 칸 안내, 런타임이 못 떠도 조회 칸은 동작 — 합격: 브라우저 테스트 2개(키 없음 문구 / `runtime/index.js` 를 막아도 M1-04 통과), `captures/assistant-nokey.png` 열어 봄
 - [x] M1-08 에이전트 경로(키 없이 검사) — 템플릿의 `tests/scripted_model.mjs` 로 "front → recall_finder → `website_check_recall` → plain_summarizer" 한 바퀴 — 합격: 테스트가 tool 호출 인자(`brand`·`model`)와 결과의 `verdict` 를 확인, `# fail 0`
 - [x] M1-09 요약 숫자 대조 — LLM 요약 속 숫자·날짜가 카드 값과 다르면 요약을 숨기고 카드만 — 합격: 틀린 대수(`900,000`)를 말하는 가짜 모델로 테스트 → 요약 숨김, 카드의 `About 833,000` 은 그대로
-- [ ] M1-10 사례 표 채우기 — `node scripts/case_table.mjs` 가 26067 을 실제로 조회해 `docs/case-facts.md` 의 "우리 앱 값"·"판정" 칸과 `site/data/case-26067.json` 을 쓴다 — 합격: 표 8줄 전부 `일치`, 아니면 다른 줄을 STATUS 에 적고 🟡
+- [x] M1-10 사례 표 채우기 (7/10 일치, 3줄 불일치 → STATUS #0020) — `node scripts/case_table.mjs` 가 26067 을 실제로 조회해 `docs/case-facts.md` 의 "우리 앱 값"·"판정" 칸과 `site/data/case-26067.json` 을 쓴다 — 합격: 표 8줄 전부 `일치`, 아니면 다른 줄을 STATUS 에 적고 🟡
 - [ ] M1-11 데모 가게 `shop/` — 상품 3개·장바구니·Checkout, 가게 자신의 2-에이전트 네트워크와 `links.json`(→ `http://127.0.0.1:8081/recall_gate`), 동의 카드 → 판정 → 결제 버튼 잠금 + `Proceed anyway`/`Cancel order` — 합격: 스펙 저장소 `tests/linking/` 방식(가짜 라우터)의 브라우저 테스트가 "동의 전에는 8081 로 요청 0건 → 승인 뒤 매니페스트 요청 → 결과에 `RECALL_FOUND`" 를 확인, `captures/shop-gate.png` 열어 봄
 - [ ] M1-12 보내기 피어 확정 — DESIGN §5.5 후보의 `agent-manifest.json` 을 `curl -H "Origin: …"` 로 받아 200·CORS·네트워크 이름을 `docs/source-check.md` 에 적고, 되는 첫 번째를 `site/links.json` 에 넣는다. 둘 다 안 되면 §5.5·§11 에 그렇게 적는다 — 합격: `docs/source-check.md` 에 후보마다 HTTP 코드 줄이 있고 §5.5 에 "확정:" 한 줄
 - [ ] M1-98 처음 하는 사람 통 점검 — 새 사본에서 README 대로 두 출처를 띄우고 흐름 3.1·3.3 을 브라우저 테스트로 처음부터 — 합격: `npx playwright test | tail -3` 에 `passed` 있고 `failed` 없음
