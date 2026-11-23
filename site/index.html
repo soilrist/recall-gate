@@ -4,9 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Recall Gate</title>
+<style>
+  :root { color: #14213d; background: #fff; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { margin: 0 auto; max-width: 40rem; padding: 1rem; overflow-wrap: anywhere; }
+  h1 { margin: 0 0 .25rem; font-size: 1.5rem; }
+  label { display: block; margin: .6rem 0 .2rem; font-weight: 600; }
+  input { box-sizing: border-box; width: 100%; padding: .55rem; font: inherit; border: 1px solid #14213d; border-radius: 4px; }
+  button { margin-top: .8rem; padding: .6rem 1.2rem; font: inherit; font-weight: 600; color: #fff; background: #14213d; border: 0; border-radius: 4px; cursor: pointer; }
+  button:disabled { opacity: .6; }
+  :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+  .card { margin-top: 1.2rem; padding: 1rem; border: 2px solid; border-left-width: 8px; border-radius: 4px; }
+  .card.recall { border-color: #b91c1c; }
+  .card.nomatch { border-color: #6b7280; }
+  .card.hold { border-color: #b45309; }
+  .verdict { margin: 0; font-size: 1.3rem; }
+  .recall .verdict { color: #b91c1c; } .nomatch .verdict { color: #4b5563; } .hold .verdict { color: #92400e; }
+  .evidence { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .8rem; margin: .8rem 0; padding: .6rem 0; border-top: 1px solid #d1d5db; }
+  .evidence dt { font-weight: 600; } .evidence dd { margin: 0; }
+  .meta, .disclaimer { font-size: .85rem; } .disclaimer { font-weight: 600; }
+</style>
 </head>
 <body>
 <h1>Recall Gate</h1>
 <p>Check a product against the official US CPSC recall list before you pay.</p>
+<form id="lookup">
+  <label for="brand">Brand</label><input id="brand" name="brand" maxlength="80" autocomplete="off" placeholder="Peloton">
+  <label for="product">Product</label><input id="product" name="product" maxlength="80" autocomplete="off" placeholder="Bike+">
+  <label for="model">Model</label><input id="model" name="model" maxlength="80" autocomplete="off" placeholder="PL02">
+  <button id="check" type="submit">Check</button>
+</form>
+<div id="result"></div>
+<script type="module" src="app.js"></script>
 </body>
 </html>

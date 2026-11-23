@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M1 조회 한 번 끝까지 — 3/n 조각 (M1-03 완료)
+- 마일스톤: M1 조회 한 번 끝까지 — 4/n 조각 (M1-04 완료)
 - 브랜치: develop
-- 다음 조각: M1-04
+- 다음 조각: M1-05
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 1개(피어 호출 2안, INBOX 확인)
@@ -15,6 +15,16 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0014 · 2026-11-23 · 조각 M1-04
+- 계획: `site/index.html`·`site/card.js`·`site/app.js`·`tests/card.browser.mjs` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §3.1·§7·§8
+- 한 것: 조회 칸 3개 + Check(Enter 로도 됨) + 판정 카드. 근거는 recall_number·url 둘 다 있을 때만 그리고 없는 칸은 "—", 고정 문구·조회 시각·주소 포함. dev 의존 playwright 추가(DESIGN §9)
+- 커밋: 아래 git log 참조
+- 검사: 1층 통과(`node tests/card.browser.mjs` 출력 `BROWSER OK recall=26067 href=https://www.cpsc.gov/Recalls/2026/Peloton-Recalls-Original-Series-Bike-Exercise-Bikes-Due-to-Fall-and-Injury-Hazards overflow=0`, jev SUPPORTED; `npm test` → `# pass 16` `# fail 0`) / 2층 통과(check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 통과(`captures/card-recall.png` 를 열어 봄: 360px 폭, RECALL FOUND 빨강+▲ 낱말, 번호 26067·날짜·대수·조치·Official notice 링크·조회 시각·주소·고정 문구 보임, 가로 스크롤 없음)
+- 플레이어 눈: 처음 하는 사람 — 칸 이름·예시 글자(placeholder)로 뭘 넣을지 보임 / 손 — Enter·탭만으로 조회, 버튼 큼 / 카메라 — 카드가 한 화면 안에 들어옴 / 장르 상식 — 관공서 공지 느낌, 낱말+아이콘+색 / 갇힘 — 조회 중 버튼만 잠기고 끝나면 풀림. 단 CPSC 는 테스트에서 고정 파일로 대신했고 실제 호출 화면은 안 봄(M1-03 이 실제 호출은 확인)
+- 점검한 규칙: Autonomy, Verification, PlayerEye, CodingStyle
+- 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 없음
+- 다음: M1-05 보류 3종 화면
 
 ## #0013 · 2026-11-23 · 조각 M1-03
 - 계획: `scripts/try.mjs` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §4.2
