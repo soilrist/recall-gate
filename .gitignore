@@ -99,3 +99,13 @@ __pycache__/
 /_Source/raw/
 # 레퍼런스 게임 캡처(남의 저작물) — 글로 풀어 쓴 docs/reference/*.md 만 깃에
 /_Source/reference/
+
+# ─────────────────────────────────────────────
+# 웹앱 (Recall Gate)
+# ─────────────────────────────────────────────
+node_modules/
+test-results/
+playwright-report/
+제출본/footage/
+.env
+.env.*
