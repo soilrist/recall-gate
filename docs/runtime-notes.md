@@ -38,3 +38,11 @@
 - **피어의 site action**: 호출자 쪽에서는 피어 출처의 "다리 페이지"(iframe/팝업)를 통해 **피어 출처에서** 실행된다 (action-transport.js:136-170). 호출자 브라우저에서 도는 게 아니다. 읽기(`read`·`bridge`)는 확인 없이, 쓰기는 피어 출처 창에서 승인 (:166). 피어가 내놓으려면 `availability` 가 `local-only` 가 아니고 `callerOrigins` 에 호출자가 있어야 한다 (:195). **그러나 모델 도구 `website_*` 는 `local-only` 만** (runner.js:200, :348) → 피어 action 은 도구가 아니라 CRUSE "제안"으로만 나온다. 피어 에이전트가 스스로 부를 수 없다.
 - **REST 도구(toolbox)**: 호스트가 `fetch` 하지만 URL 이 HOCON 에 고정이라 모델이 질의어를 못 넣는다 (runner.js:585-596). 조회에 못 쓴다.
 - **정리**: 피어로 불린 Recall Gate 는 (a) 순수 판정만 코드 도구로 싣거나 (b) 호출자가 `recall-core.js` 를 자기 site action 으로 등록 (DESIGN §4.5 2안 — 호출자 자기 네트워크 `agentTools` 에 `local-only` 로 올리면 `website_*` 도구가 되어 조회 + 판정이 호출자 브라우저에서 돈다). 조회가 필요하므로 **2안 채택**. (a) 는 보조(판정 규칙을 호출자가 그대로 쓰게 하는 용도)로만 둔다.
+
+## ⑤ 스펙 0.3 도구로 돌려 본 결과 (M2-09, 2026-11-24)
+- 대상: 현재 main `3ea4b3f4…`(2026-11-23) 의 `tests/linking/linking.test.mjs`(Node). 우리 가게 `shop/`·Recall Gate `site/` 를 그 도구의 사이트 자리(`LINKING_GUESTHOUSE`·`LINKING_PIZZA`·`LINKING_TOURS`)에 꽂아 실행. 명령: `LINKING_GUESTHOUSE=shop LINKING_PIZZA=site LINKING_TOURS=site node --test tests/linking/linking.test.mjs`
+- 결과: `ℹ tests 63` / `ℹ pass 2` / `ℹ fail 61`. 통과 2건은 L8 의 "테스트용 사이트" 검사(우리 사이트 아님).
+- 실패 이유 (글자 그대로 센 것): `has no actions.bridge, so other sites cannot call it.` 34건 · `does not call http://127.0.0.1:8080/tidewhistle_guesthouse.` 16건(도구가 정해 둔 예제 주소를 우리 사이트가 부르지 않음) · `shop/bridge/agent-manifest.json` 없음 8건 · `shop/runtime` 없음 1건 · 응답 못 받음 2건.
+- 읽는 법: 이 도구는 스펙 문서의 규칙이 아니라 **저장소 예제 3개(게스트하우스·투어·피자)의 모양**(`bridge/`·`actions.bridge`·`runtime/` 사본)을 전제로 쓴 검사다. 스펙 본문(0.3)에서 `bridge` 는 "허용되는 방식 중 하나"로만 나온다(`docs/worldwide_agentic_web_mvp_spec.md` 127·456줄). 우리는 §4.5 2안(호출자가 자기 네트워크에 도구로 올림 — 다리 안 씀)이라 이 모양과 일부러 다르다.
+- 0.2 문구와 관계 있는 실패: 없음(위 이유 전부 도구가 예제 모양을 요구하는 것). 그래서 🟡 확인은 만들지 않는다. 우리 쪽 링크 동작은 `tests/network.test.mjs`·`tests/agent-path.test.mjs`·`tests/integrate.browser.mjs` 가 따로 확인한다.
+- 못 한 것: 이 도구의 Chrome 검사(`chrome/run_linking_check.mjs`)는 같은 예제 모양 전제라 돌리지 않았다.
