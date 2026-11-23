@@ -1,0 +1,80 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { judge, normalizeModel } from '../site/recall-core.js';
+
+const load = async (n) => JSON.parse(await readFile(new URL(`./fixtures/cpsc-${n}.json`, import.meta.url), 'utf8'));
+const ctx = { checkedAt: '2026-11-23T00:00:00Z', queryUrl: 'https://example.test/q' };
+const all = async () => [...(await load(26067)), ...(await load(23201)), ...(await load(21702))];
+
+test('RECALL_FOUND: PL02 는 26067 한 건에만 걸린다', async () => {
+  const r = judge({ brand: 'Peloton', product: 'Bike+', model: 'PL02' }, await all(), ctx);
+  assert.equal(r.verdict, 'RECALL_FOUND');
+  assert.equal(r.evidence.length, 1);
+  assert.equal(r.evidence[0].recall_number, '26067');
+  assert.equal(r.evidence[0].recall_date, '2025-11-06');
+  assert.match(r.evidence[0].url, /^https:\/\/www\.cpsc\.gov\//);
+  assert.equal(r.checked_at, ctx.checkedAt);
+});
+
+test('NO_MATCH: 모델 PL99 는 기록이 없고 "안전" 이라고 쓰지 않는다', async () => {
+  const r = judge({ brand: 'Peloton', product: 'Bike', model: 'PL99' }, await all(), ctx);
+  assert.equal(r.verdict, 'NO_MATCH');
+  assert.deepEqual(r.evidence, []);
+  assert.match(r.reason, /No matching recall record found in CPSC as of 2026-11-23/);
+  assert.doesNotMatch(r.reason, /safe/i);
+});
+
+test('NO_MATCH: 출처가 빈 배열로 정상 응답해도 브랜드·모델이 있으면 NO_MATCH', () => {
+  assert.equal(judge({ brand: 'Acme', product: 'Lamp', model: 'LX-100' }, [], ctx).verdict, 'NO_MATCH');
+});
+
+test('AMBIGUOUS_MODEL: 모델 없는 "Peloton bike" 는 보류, 기록은 보여 준다', async () => {
+  const r = judge({ brand: 'Peloton', product: 'bike', model: '' }, await all(), ctx);
+  assert.equal(r.verdict, 'HOLD');
+  assert.equal(r.reason_code, 'AMBIGUOUS_MODEL');
+  assert.equal(r.evidence.length, 3);
+});
+
+test('AMBIGUOUS_MODEL: 너무 짧은 모델 토큰("X", "2")', async () => {
+  for (const model of ['X', '2', '10']) {
+    assert.equal(judge({ brand: 'Peloton', model }, await all(), ctx).reason_code, 'AMBIGUOUS_MODEL', model);
+  }
+  assert.equal(normalizeModel('PL02'), 'pl02');
+  assert.equal(normalizeModel('PL-02'), 'pl02');
+  assert.equal(normalizeModel('Bike'), 'bike');
+});
+
+test('CONFLICT: 모델 토큰이 두 건에 걸리면 보류', async () => {
+  const [a] = await load(26067);
+  const twin = { ...a, RecallNumber: '99999' };
+  const r = judge({ brand: 'Peloton', model: 'PL02' }, [a, twin], ctx);
+  assert.equal(r.verdict, 'HOLD');
+  assert.equal(r.reason_code, 'CONFLICT');
+  assert.deepEqual(r.evidence.map((e) => e.recall_number), ['26067', '99999']);
+});
+
+test('CONFLICT: 근거는 최대 3건까지만', async () => {
+  const [a] = await load(26067);
+  const many = [1, 2, 3, 4, 5].map((i) => ({ ...a, RecallNumber: String(i) }));
+  assert.equal(judge({ brand: 'Peloton', model: 'PL02' }, many, ctx).evidence.length, 3);
+});
+
+test('NO_DATA: 출처 오류·시간 초과(null)·빈 입력·출처 밖 종류', async () => {
+  const input = { brand: 'Peloton', model: 'PL02' };
+  assert.equal(judge(input, null, ctx).reason_code, 'NO_DATA');
+  assert.equal(judge(input, { error: 'timeout' }, ctx).reason_code, 'NO_DATA');
+  assert.equal(judge({ brand: ' ', product: '', model: '' }, await all(), ctx).reason_code, 'NO_DATA');
+  assert.equal(judge({ ...input, outOfScope: true }, await all(), ctx).reason_code, 'NO_DATA');
+});
+
+test('근거 항목은 응답 값 그대로이고 없는 값은 null', async () => {
+  const [a] = await load(26067);
+  const r = judge({ brand: 'Peloton', model: 'PL02' }, [a], ctx);
+  assert.deepEqual(Object.keys(r.evidence[0]),
+    ['recall_number', 'recall_date', 'title', 'units', 'remedy', 'hazard', 'url']);
+  assert.equal(r.evidence[0].title, a.Title);
+  assert.equal(r.evidence[0].units, a.Products[0].NumberOfUnits);
+  const bare = judge({ brand: 'P', model: 'PL02' }, [{ RecallNumber: '1', Title: 'PL02 thing' }], ctx);
+  assert.equal(bare.evidence[0].url, null);
+});
