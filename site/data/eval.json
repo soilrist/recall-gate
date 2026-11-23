@@ -1,0 +1,267 @@
+{
+  "set": "test",
+  "measured_at": "2026-11-23T21:01:47.921Z",
+  "source": "us-cpsc",
+  "items": 23,
+  "counts": {
+    "hit": 9,
+    "missed": 1,
+    "wrong_recall": 0,
+    "hold_on_recall": 0,
+    "correct_none": 10,
+    "false_alarm": 0,
+    "hold_on_none": 0,
+    "correct_hold": 2,
+    "hold_wrong_reason": 0,
+    "hold_missed": 1
+  },
+  "names": {
+    "hit": [
+      "test-recall-01",
+      "test-recall-02",
+      "test-recall-03",
+      "test-recall-04",
+      "test-recall-05",
+      "test-recall-06",
+      "test-recall-07",
+      "test-recall-08",
+      "test-recall-10"
+    ],
+    "missed": [
+      "test-recall-09"
+    ],
+    "wrong_recall": [],
+    "hold_on_recall": [],
+    "correct_none": [
+      "test-none-11",
+      "test-none-12",
+      "test-none-13",
+      "test-none-14",
+      "test-none-15",
+      "test-none-16",
+      "test-none-17",
+      "test-none-18",
+      "test-none-19",
+      "test-none-20"
+    ],
+    "false_alarm": [],
+    "hold_on_none": [],
+    "correct_hold": [
+      "test-hold-21",
+      "test-hold-22"
+    ],
+    "hold_wrong_reason": [],
+    "hold_missed": [
+      "test-hold-23"
+    ]
+  },
+  "rows": [
+    {
+      "id": "test-recall-01",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "26692"
+      ]
+    },
+    {
+      "id": "test-recall-02",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "26655"
+      ]
+    },
+    {
+      "id": "test-recall-03",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "26453"
+      ]
+    },
+    {
+      "id": "test-recall-04",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "26135"
+      ]
+    },
+    {
+      "id": "test-recall-05",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "26025"
+      ]
+    },
+    {
+      "id": "test-recall-06",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "25430"
+      ]
+    },
+    {
+      "id": "test-recall-07",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "27099"
+      ]
+    },
+    {
+      "id": "test-recall-08",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "27087"
+      ]
+    },
+    {
+      "id": "test-recall-09",
+      "kind": "recall",
+      "result": "missed",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test-recall-10",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "26763"
+      ]
+    },
+    {
+      "id": "test-none-11",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test-none-12",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test-none-13",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test-none-14",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test-none-15",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test-none-16",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test-none-17",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test-none-18",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test-none-19",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test-none-20",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test-hold-21",
+      "kind": "hold",
+      "result": "correct_hold",
+      "verdict": "HOLD",
+      "reason_code": "AMBIGUOUS_MODEL",
+      "evidence": [
+        "27054"
+      ]
+    },
+    {
+      "id": "test-hold-22",
+      "kind": "hold",
+      "result": "correct_hold",
+      "verdict": "HOLD",
+      "reason_code": "CONFLICT",
+      "evidence": [
+        "24181",
+        "23034"
+      ]
+    },
+    {
+      "id": "test-hold-23",
+      "kind": "hold",
+      "result": "hold_missed",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    }
+  ]
+}

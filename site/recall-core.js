@@ -111,29 +111,52 @@ export function buildQueryUrl(input, base = CPSC_URL) {
   return `${base}?format=json&ProductName=${encodeURIComponent(name.slice(0, MAX_FIELD_LENGTH))}`;
 }
 
+/** 조회 주소 목록: 브랜드(없으면 제품) 조회 + 모델 조회. 리콜 기록의 제품 이름에 브랜드가 없는 경우(예: "G0815 … Planers")를 건지려고 모델로도 부른다 (M2-05 조정용 셋에서 발견). */
+export function buildQueryUrls(input, base = CPSC_URL) {
+  const urls = [buildQueryUrl(input, base)];
+  if (normalizeModel(input?.model)) {
+    const byModel = buildQueryUrl({ model: input.model }, base);
+    if (!urls.includes(byModel)) urls.push(byModel);
+  }
+  return urls;
+}
+
 /**
  * 조회 + 판정. 부수효과는 주입: fetchImpl(url, {signal}), now() → Date.
- * 시간 초과·HTTP 오류·JSON 아님은 records=null 로 판정에 넘겨 HOLD/NO_DATA.
+ * 주소마다 따로 부르고 리콜 번호로 합친다. 하나라도 시간 초과·HTTP 오류·JSON 아님이면 records=null 로 HOLD/NO_DATA.
  */
 export async function checkRecall(input, { fetchImpl = globalThis.fetch, now = () => new Date(), timeoutMs = FETCH_TIMEOUT_MS } = {}) {
-  const queryUrl = buildQueryUrl(input);
+  const urls = buildQueryUrls(input);
+  const queryUrl = urls[0];
   const checkedAt = now().toISOString();
   const context = { queryUrl, checkedAt };
   const empty = !String(input?.brand ?? '').trim() && !String(input?.product ?? '').trim() && !String(input?.model ?? '').trim();
   if (empty || input?.outOfScope === true) return judge(input, null, context); // 불러 볼 이유 없음
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  let records = null;
-  try {
-    const response = await fetchImpl(queryUrl, { signal: controller.signal });
-    if (response?.ok) {
+  const fetchOne = async (url) => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetchImpl(url, { signal: controller.signal });
+      if (!response?.ok) return null;
       const body = await response.json();
-      records = Array.isArray(body) ? body : null;
+      return Array.isArray(body) ? body : null;
+    } catch {
+      return null;
+    } finally {
+      clearTimeout(timer);
     }
-  } catch {
-    records = null;
-  } finally {
-    clearTimeout(timer);
+  };
+  const lists = await Promise.all(urls.map(fetchOne));
+  let records = null;
+  if (lists.every(Array.isArray)) {
+    const seen = new Set();
+    records = lists.flat().filter((r) => {
+      const key = r?.RecallNumber ?? JSON.stringify(r);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
   }
-  return judge(input, records, context);
+  const out = judge(input, records, context);
+  return { ...out, query_urls: urls };
 }

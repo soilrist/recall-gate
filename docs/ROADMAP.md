@@ -45,7 +45,7 @@
 - [x] M2-02 키 새는지 검사 — 가짜 키 `sk-TEST-…` 를 넣고 한 바퀴 돈 뒤 모든 요청 URL·본문·트레이스·localStorage 밖 저장을 훑는다 — 합격: 라우터 출처 밖 요청에서 가짜 키 0건, `Remove key` 뒤 localStorage 에 0건
 - [x] M2-03 정답 셋 만들기 — `eval/items.dev.json`·`eval/items.test.json`(§6.2 크기), 항목마다 정답과 근거(리콜 번호 또는 "기록 없음을 확인한 조회 주소·날짜"). 판정 코드를 쓰지 않는 별도 스크립트 `eval/build_items.mjs` + 원문 확인. `eval/RUBRIC.md`(채점 기준) — 합격: `node eval/count.mjs` → `dev 10/10/3 test 10/10/3`
 - [x] M2-04 봉인 — `shasum -a 256 eval/RUBRIC.md eval/items.test.json > eval/SEAL.txt`, `eval/run.mjs` 는 해시가 다르면 멈춘다 — 합격: RUBRIC 을 한 글자 바꾼 사본으로 실행 → 종료 코드 1 + `SEAL MISMATCH`
-- [ ] M2-05 규칙 측정 — 조정용으로 `judge` 를 다듬고(§6.1 값이 바뀌면 근거와 함께 고침), 그 뒤 **한 번만** 평가용 실행 → DESIGN §6.3 과 `site/data/eval.json` 에 적중·놓침·잘못 잡음·보류 수와 놓친 항목 이름 — 합격: `node eval/run.mjs --set test | tail -1` 이 `EVAL test` 로 시작, `grep -c "아직 없음 | M2-05" docs/DESIGN.md` → `0`. 목표(§6.2)에 못 미쳐도 숫자 그대로 적는다
+- [x] M2-05 규칙 측정 — 조정용으로 `judge` 를 다듬고(§6.1 값이 바뀌면 근거와 함께 고침), 그 뒤 **한 번만** 평가용 실행 → DESIGN §6.3 과 `site/data/eval.json` 에 적중·놓침·잘못 잡음·보류 수와 놓친 항목 이름 — 합격: `node eval/run.mjs --set test | tail -1` 이 `EVAL test` 로 시작, `grep -c "아직 없음 | M2-05" docs/DESIGN.md` → `0`. 목표(§6.2)에 못 미쳐도 숫자 그대로 적는다
 - [!] M2-06 (키 대기) LLM 단독 비교 — 같은 평가용 입력을 도구 없이 LLM 에 물어 판정·근거 번호 맞춤 비율을 잰다. 키는 환경변수로만, 응답 원문은 `eval/llm-alone.jsonl` — 합격: §6.3 "LLM 단독 비교" 줄에 모델 이름·날짜·수치
 - [ ] M2-07 `site/eval.html` — 사례 표(§5.4) + 측정표 + 정답 셋 만든 법 + 한계("목표" 와 "측정값" 을 다른 표로) — 합격: `captures/eval.png` 열어 봄, 쪽 안의 모든 숫자가 `site/data/*.json` 에서 온다(하드코딩 grep 0건)
 - [ ] M2-08 `site/integrate.html` — 호출 주소·`links.json` 3줄·돌려주는 JSON·판정 3종 뜻·HOLD 처리 — 합격: 쪽의 예시 `links.json` 을 그대로 쓴 가게 사본으로 M1-11 테스트 통과

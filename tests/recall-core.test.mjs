@@ -116,3 +116,20 @@ test('checkRecall: 빈 입력은 네트워크를 부르지 않는다', async () 
   assert.equal(called, false);
   assert.equal(r.reason_code, 'NO_DATA');
 });
+
+test('checkRecall: 모델로도 부르고 번호로 합친다 (브랜드 조회에 안 걸리는 기록)', async () => {
+  const urls = [];
+  const byBrand = [{ RecallNumber: '1', Title: 'Other', Products: [{ Name: 'x' }] }];
+  const byModel = [{ RecallNumber: '2', Title: 'Acme Recalls Planers', Products: [{ Name: 'G0815 15" Planers' }] }];
+  const fetchImpl = async (url) => { urls.push(String(url)); return { ok: true, json: async () => (/G0815$/.test(url) ? byModel : byBrand) }; };
+  const r = await checkRecall({ brand: 'Acme', product: 'planer', model: 'G0815' }, { fetchImpl, now: fixedNow });
+  assert.equal(urls.length, 2);
+  assert.equal(r.verdict, 'RECALL_FOUND');
+  assert.equal(r.evidence[0].recall_number, '2');
+});
+test('checkRecall: 둘 중 하나라도 실패하면 HOLD/NO_DATA', async () => {
+  const fetchImpl = async (url) => (/G0815$/.test(url) ? { ok: false, status: 500 } : { ok: true, json: async () => [] });
+  const r = await checkRecall({ brand: 'Acme', product: 'planer', model: 'G0815' }, { fetchImpl, now: fixedNow });
+  assert.equal(r.verdict, 'HOLD');
+  assert.equal(r.reason_code, 'NO_DATA');
+});

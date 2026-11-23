@@ -4,6 +4,7 @@
 
 ## [Unreleased]
 ### Added
+- 규칙 측정 `eval/run.mjs`·`score.mjs` — 평가용 23개 결과 `site/data/eval.json` (적중 9·놓침 1·보류 못 함 1, 목표 미달 그대로)
 - 측정용 정답 셋 `eval/`(조정용·평가용 각 23개)와 채점 기준 `RUBRIC.md`
 - 처음부터 점검 스크립트 `scripts/fresh_check.sh` (새 사본에서 시험·브라우저·서버 200)
 - 데모 가게 `shop/` — 상품 3개·장바구니·동의 카드·판정·결제 잠금 (`Proceed anyway`/`Cancel order`)
@@ -13,6 +14,7 @@
 - 에이전트 네트워크(3개)·매니페스트·`check_recall`/`get_recall` action (런타임 검증 통과)
 - 판정 보류 카드 3종(모델 없음·두 건에 걸림·출처 끊김)에 이유와 "What to do next" 한 줄
 ### Changed
+- 조회가 브랜드뿐 아니라 모델로도 한 번 더 CPSC 를 부름 (제품 이름에 브랜드가 없는 리콜 기록을 건지려고)
 ### Fixed
 ### Removed
 ### Balance

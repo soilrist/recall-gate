@@ -50,8 +50,10 @@ test('에이전트 한 바퀴: 도구 인자 brand·model 과 결과 verdict 를
     assert.ok(model.toolNames(0).includes('recall_finder') && model.toolNames(0).includes('plain_summarizer'));
     assert.ok(model.toolNames(1).includes('website_check_recall'));
     // 조회 인자가 CPSC 주소까지 갔다.
-    assert.equal(urls.length, 1);
+    // 브랜드로 한 번, 모델로 한 번 (M2-05: 리콜 제품 이름에 브랜드가 없는 기록을 건지려고)
+    assert.equal(urls.length, 2);
     assert.match(decodeURIComponent(urls[0]), /Peloton/);
+    assert.match(decodeURIComponent(urls[1]), /PL02/);
     // recall_finder 가 받은 도구 결과의 verdict 는 코드가 정한 값이다.
     const toolResult = model.toolResults(2)[0];
     assert.equal(toolResult.status, 'succeeded');
