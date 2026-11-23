@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M1 조회 한 번 끝까지 — 7/n 조각 (M1-07 완료)
+- 마일스톤: M1 조회 한 번 끝까지 — 8/n 조각 (M1-08 완료)
 - 브랜치: develop
-- 다음 조각: M1-08
+- 다음 조각: M1-09
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 1개(피어 호출 2안, INBOX 확인)
@@ -15,6 +15,15 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0018 · 2026-11-24 · 조각 M1-08
+- 계획: `tests/scripted_model.mjs`(템플릿 사본)·`tests/agent-path.test.mjs` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §4.1
+- 한 것: 시작 커밋의 템플릿 `scripted_model.mjs` 를 받아 실제 `runAgent` 로 "front → recall_finder → website_check_recall → plain_summarizer" 한 바퀴를 돌림. CPSC 자리는 저장한 응답(`cpsc-26067.json`). 도구 인자 `brand`·`model` 이 조회 주소까지 가고 결과 `verdict` 는 `RECALL_FOUND`·`26067`. 모델명 비면 `HOLD`
+- 커밋: 아래 git log 참조
+- 검사: 1층 통과(`npm test` → `# pass 23` `# fail 0`, jev SUPPORTED; 기대값을 `NO_MATCH` 로 바꾼 사본은 `fail 1` 로 깨짐을 확인하고 지움) / 2층 통과(check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 해당 없음(화면 변화 없음)
+- 점검한 규칙: Autonomy, Verification, CodingStyle
+- 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 없음
+- 다음: M1-09 요약 숫자 대조
 
 ## #0017 · 2026-11-23 · 조각 M1-07
 - 계획: `site/site.js`·`site/index.html`·`tests/assistant.browser.mjs` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §4.1
