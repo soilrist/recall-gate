@@ -1,0 +1,5 @@
+출처 저장소: https://github.com/cognizant-ai-labs/agentic-web
+경로: skills/agentify-website/runtime/
+커밋: e4a8727d5c6807233b8976f28494bbdac7bc1c6e
+라이선스: Apache-2.0 (LICENSE.txt 유지)
+수정: 없음 (그대로 복사)
