@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M1 조회 한 번 끝까지 — 11/n 조각 (M1-11 완료)
+- 마일스톤: M1 조회 한 번 끝까지 — 12/n 조각 (M1-12 완료)
 - 브랜치: develop
-- 다음 조각: M1-12 보내기 피어 확정
+- 다음 조각: ROADMAP M1 다음 첫 `[ ]`
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 3개(피어 호출 2안 · 사례 표 3줄 불일치 — #0020 · 가게는 가짜 라우터 없이 2안 경로 — #0021)
@@ -15,6 +15,15 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0022 · 2026-11-24 · 조각 M1-12
+- 계획: `site/links.json`·`site/agent-manifest.json`·`docs/source-check.md`·`DESIGN §5.5` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음)
+- 한 것: 후보 둘의 `agent-manifest.json` 을 Origin 헤더 붙여 실제 호출 → 둘 다 HTTP 200·`access-control-allow-origin: *`·네트워크 이름 일치. 1순위 Deadline Desk 확정, `links.json` 에 `recall_gate.deadline_desk` 추가, 우리 매니페스트 `allowed_peers` 에 그 출처 추가. 새 주소가 `sk-` 검사 정규식에 오탐(`desk-`) → `\bsk-` 로 고침
+- 커밋: 아래 git log 참조
+- 검사: 1층 통과(`npm test` → `# pass 28` `# fail 0`, jev SUPPORTED) / 2층 통과(check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 해당 없음(보이는 변화 없음)
+- 점검한 규칙: Autonomy, Verification, DataDriven
+- 가정한 것(🟡): 상대 사이트를 실제로 부르는 것(브라우저 호출 성공)은 확인 못 했다 — 매니페스트만 읽음. 상대는 정적 번들이라 공개 MCP 가 없어(`available:false`) 호출 방식이 링크 방식뿐일 수 있음, M2 에서 확인 / 물은 것(🔴): 없음 / INBOX 처리: 없음
+- 다음: ROADMAP 다음 `[ ]`
 
 ## #0021 · 2026-11-24 · 조각 M1-11
 - 계획: `shop/`(index·shop.js·gate.js·products.js·매니페스트·네트워크·links.json)·`tests/shop.browser.mjs`·`tests/shop-network.test.mjs` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §4.5·§8

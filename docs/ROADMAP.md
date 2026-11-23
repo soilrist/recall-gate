@@ -35,7 +35,7 @@
 - [x] M1-09 요약 숫자 대조 — LLM 요약 속 숫자·날짜가 카드 값과 다르면 요약을 숨기고 카드만 — 합격: 틀린 대수(`900,000`)를 말하는 가짜 모델로 테스트 → 요약 숨김, 카드의 `About 833,000` 은 그대로
 - [x] M1-10 사례 표 채우기 (7/10 일치, 3줄 불일치 → STATUS #0020) — `node scripts/case_table.mjs` 가 26067 을 실제로 조회해 `docs/case-facts.md` 의 "우리 앱 값"·"판정" 칸과 `site/data/case-26067.json` 을 쓴다 — 합격: 표 8줄 전부 `일치`, 아니면 다른 줄을 STATUS 에 적고 🟡
 - [x] M1-11 데모 가게 `shop/` — 상품 3개·장바구니·Checkout, 가게 자신의 2-에이전트 네트워크와 `links.json`(→ `http://127.0.0.1:8081/recall_gate`), 동의 카드 → 판정 → 결제 버튼 잠금 + `Proceed anyway`/`Cancel order` — 합격: 스펙 저장소 `tests/linking/` 방식(가짜 라우터)의 브라우저 테스트가 "동의 전에는 8081 로 요청 0건 → 승인 뒤 매니페스트 요청 → 결과에 `RECALL_FOUND`" 를 확인, `captures/shop-gate.png` 열어 봄
-- [ ] M1-12 보내기 피어 확정 — DESIGN §5.5 후보의 `agent-manifest.json` 을 `curl -H "Origin: …"` 로 받아 200·CORS·네트워크 이름을 `docs/source-check.md` 에 적고, 되는 첫 번째를 `site/links.json` 에 넣는다. 둘 다 안 되면 §5.5·§11 에 그렇게 적는다 — 합격: `docs/source-check.md` 에 후보마다 HTTP 코드 줄이 있고 §5.5 에 "확정:" 한 줄
+- [x] M1-12 보내기 피어 확정 — DESIGN §5.5 후보의 `agent-manifest.json` 을 `curl -H "Origin: …"` 로 받아 200·CORS·네트워크 이름을 `docs/source-check.md` 에 적고, 되는 첫 번째를 `site/links.json` 에 넣는다. 둘 다 안 되면 §5.5·§11 에 그렇게 적는다 — 합격: `docs/source-check.md` 에 후보마다 HTTP 코드 줄이 있고 §5.5 에 "확정:" 한 줄
 - [ ] M1-98 처음 하는 사람 통 점검 — 새 사본에서 README 대로 두 출처를 띄우고 흐름 3.1·3.3 을 브라우저 테스트로 처음부터 — 합격: `npx playwright test | tail -3` 에 `passed` 있고 `failed` 없음
 - [!] 감독: M1 검수 — 캡처 6장과 `docs/case-facts.md` 표를 원문 쪽과 눈으로 대조 — 기다리는 마일스톤: M2
 - [!] 감독: GitHub 공개 저장소 만들기 + Pages 켜기(Actions 배포, `site/`) + 데모 가게용 **두 번째 출처** 하나(다른 계정/조직의 Pages 또는 다른 정적 호스팅) → 주소 셋을 DESIGN §9 에 적기 — https://github.com/new — 기다리는 마일스톤: M2, M3
