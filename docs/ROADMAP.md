@@ -41,7 +41,7 @@
 - [!] 감독: GitHub 공개 저장소 만들기 + Pages 켜기(Actions 배포, `site/`) + 데모 가게용 **두 번째 출처** 하나(다른 계정/조직의 Pages 또는 다른 정적 호스팅) → 주소 셋을 DESIGN §9 에 적기 — https://github.com/new — 기다리는 마일스톤: M2, M3
 
 ## M2 — 완성·스펙 적합 검사·측정 (합격: 공개 주소에서 스펙 §6 검사 7개가 통과하고 측정표가 사이트에 있다)
-- [ ] M2-01 `scripts/check_spec.mjs` — 스펙 §6 검사 7개를 로컬 두 출처에서 하나씩(2-에이전트+매니페스트 / 브라우저 실행 / 근거 능력 1개 / 승인 후 피어 로드 / 키가 피어 출처 요청에 없음 / private context 차단 / 잘못된 네트워크·순환·한도 초과·거부된 출처가 보이는 오류로 멈춤) — 합격: `node scripts/check_spec.mjs | tail -1` → `SPEC OK 7/7`, 항목마다 근거 한 줄
+- [x] M2-01 `scripts/check_spec.mjs` — 스펙 §6 검사 7개를 로컬 두 출처에서 하나씩(2-에이전트+매니페스트 / 브라우저 실행 / 근거 능력 1개 / 승인 후 피어 로드 / 키가 피어 출처 요청에 없음 / private context 차단 / 잘못된 네트워크·순환·한도 초과·거부된 출처가 보이는 오류로 멈춤) — 합격: `node scripts/check_spec.mjs | tail -1` → `SPEC OK 7/7`, 항목마다 근거 한 줄
 - [ ] M2-02 키 새는지 검사 — 가짜 키 `sk-TEST-…` 를 넣고 한 바퀴 돈 뒤 모든 요청 URL·본문·트레이스·localStorage 밖 저장을 훑는다 — 합격: 라우터 출처 밖 요청에서 가짜 키 0건, `Remove key` 뒤 localStorage 에 0건
 - [ ] M2-03 정답 셋 만들기 — `eval/items.dev.json`·`eval/items.test.json`(§6.2 크기), 항목마다 정답과 근거(리콜 번호 또는 "기록 없음을 확인한 조회 주소·날짜"). 판정 코드를 쓰지 않는 별도 스크립트 `eval/build_items.mjs` + 원문 확인. `eval/RUBRIC.md`(채점 기준) — 합격: `node eval/count.mjs` → `dev 10/10/3 test 10/10/3`
 - [ ] M2-04 봉인 — `shasum -a 256 eval/RUBRIC.md eval/items.test.json > eval/SEAL.txt`, `eval/run.mjs` 는 해시가 다르면 멈춘다 — 합격: RUBRIC 을 한 글자 바꾼 사본으로 실행 → 종료 코드 1 + `SEAL MISMATCH`
