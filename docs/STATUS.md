@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M2 완성·스펙 적합 검사·측정 — 6/n 조각 (M2-01~05·07 완료)
+- 마일스톤: M2 완성·스펙 적합 검사·측정 — 7/n 조각 (M2-01~05·07·08 완료)
 - 브랜치: develop
-- 다음 조각: M2-08 (M2-06 은 키 대기 `[!]`, M1 검수는 `[!] 감독`)
+- 다음 조각: M2-09 (M2-06 은 키 대기 `[!]`, M1 검수는 `[!] 감독`)
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 4개(피어 호출 2안 · 사례 표 3줄 불일치 — #0020 · 가게는 가짜 라우터 없이 2안 경로 — #0021 · 키 쿠키 — #0025) + 측정 미달 2건 처리 방식 확인 — #0028
@@ -15,6 +15,16 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0030 · 2026-11-24 · 조각 M2-08
+- 계획: `site/integrate.html`·`integrate.js`·`data/integrate.json`·`tests/integrate.browser.mjs` — 고른 이유: ROADMAP M2 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §5.4(integrate)
+- 한 것: 호출 주소(쪽 주소+`/recall_gate`)·links.json 예시(JSON 에서 만들어 보임)·호출 순서와 코드·돌려주는 JSON 칸 표·판정 3종 표·HOLD 처리 글. 테스트는 쪽이 보여 준 예시를 글자 그대로 가게 사본(임시 폴더)의 links.json 에 넣어 가게 흐름을 돌림
+- 커밋: 아래 git log 참조
+- 검사: 1층 통과(`npm test` → `# pass 33` / `# fail 0`, jev SUPPORTED; `node tests/integrate.browser.mjs` → `INTEGRATE PAGE OK` — jev 는 이 줄에 NOT_SUPPORTED 를 냈다(문장 모양 문제로 보이나 확인 못 함), 역검증: 예시 네트워크 이름을 일부러 틀리게 한 사본은 TimeoutError 로 실패) / 2층 통과(check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 통과 — 열어 본 그림: `captures/integrate-mobile.png`(360px, 가로 스크롤 0). 데스크톱 `captures/integrate.png` 는 찍기만 하고 열어 보지 않음
+- 플레이어 눈: 쪽 순서대로 읽힘 · 판정이 낱말 · 코드 블록은 쪽 안에서 옆으로 스크롤(잘린 줄은 스크롤로 볼 수 있음). 실기기 손 감각은 못 함
+- 점검한 규칙: PlayerEye, Verification, DataDriven
+- 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 없음
+- 다음: M2-09 스펙 0.3 도구 검사
 
 ## #0029 · 2026-11-24 · 조각 M2-07
 - 계획: `site/eval.html`·`site/eval.js`·`site/data/targets.json`·`tests/eval.browser.mjs` — 고른 이유: ROADMAP M2 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §5.4·§6.3·§8
