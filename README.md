@@ -14,6 +14,8 @@
    - 가게 http://127.0.0.1:8082
 3. 확인: 다른 터미널에서 `curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8081/` 과 `…:8082/` 가 둘 다 `200`.
 
+4. 처음부터 한 번에 점검: `bash scripts/fresh_check.sh` — 커밋된 내용만 새 폴더에 받아 시험·브라우저 테스트·두 주소 200 을 돌리고 마지막 줄에 `FRESH passed N failed M` (브라우저 테스트는 `npm install` 로 받은 playwright 가 필요).
+
 ## 알아 둘 것
 - `site/runtime/` 은 스펙 저장소 사본이다. 고치지 않는다.
 - 주소는 `localhost` 가 아니라 `127.0.0.1` 로 쓴다 (두 출처가 서로 다른 출처여야 한다).
