@@ -22,6 +22,7 @@
   .recall .verdict { color: #b91c1c; } .nomatch .verdict { color: #4b5563; } .hold .verdict { color: #92400e; }
   .evidence { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .8rem; margin: .8rem 0; padding: .6rem 0; border-top: 1px solid #d1d5db; }
   .evidence dt { font-weight: 600; } .evidence dd { margin: 0; }
+  .error { margin-top: 1.2rem; padding: 1rem; border: 2px solid #b91c1c; border-left-width: 8px; border-radius: 4px; font-weight: 600; }
   .meta, .disclaimer { font-size: .85rem; } .disclaimer { font-weight: 600; }
 </style>
 </head>
@@ -38,6 +39,10 @@
 <h2>Ask the assistant</h2>
 <p id="assistant-note" class="meta" role="status" hidden></p>
 <div id="assistant"></div>
+<h2>For agentic sites</h2>
+<p>Call this address from your checkout. <a href="integrate.html">How to connect</a></p>
+<label for="call-url">Call address</label><input id="call-url" readonly>
+<button id="copy-url" type="button">Copy</button>
 <script type="module" src="app.js"></script>
 <script type="module" src="site.js"></script>
 </body>

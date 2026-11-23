@@ -64,6 +64,29 @@ try {
     console.log(`HOLD OK ${name} code=${code}`);
     await hp.close();
   }
+  // 호출 주소 칸 (DESIGN §8) + 데스크톱 캡처 + 키보드로 복사 버튼까지 닿는지
+  assert.equal(await page.inputValue('#call-url'), `http://127.0.0.1:${port}/recall_gate`);
+  await page.focus('#model');
+  let reached = false;
+  for (let i = 0; i < 12 && !reached; i++) { await page.keyboard.press('Tab'); reached = await page.evaluate(() => document.activeElement?.id === 'copy-url'); }
+  assert.ok(reached, '복사 버튼을 Tab 으로 못 찾음');
+  const dp = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await dp.route('https://www.saferproducts.gov/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: fixture }));
+  await dp.goto(`http://127.0.0.1:${port}/`);
+  await dp.fill('#brand', 'Peloton'); await dp.fill('#product', 'Bike+'); await dp.fill('#model', 'PL02');
+  await dp.keyboard.press('Enter'); await dp.waitForSelector('.card');
+  await dp.screenshot({ path: fileURLToPath(new URL('../captures/card-recall-desktop.png', import.meta.url)), fullPage: true });
+  await dp.close();
+  // 조회가 예외로 끝나도 "Checking…" 에 멈추지 않고 오류 문구가 뜬다 (판정 모듈을 깨뜨려 본다)
+  const ep = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  await ep.route('**/recall-core.js', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: 'export async function checkRecall(){ throw new Error("boom"); }' }));
+  await ep.goto(`http://127.0.0.1:${port}/`);
+  await ep.fill('#brand', 'X'); await ep.keyboard.press('Enter');
+  await ep.waitForSelector('.error');
+  assert.match(await ep.locator('.error').innerText(), /nothing is confirmed/);
+  assert.equal(await ep.locator('#check').isDisabled(), false);
+  await ep.screenshot({ path: fileURLToPath(new URL('../captures/lookup-error.png', import.meta.url)), fullPage: true });
+  await ep.close();
   console.log(`BROWSER OK recall=26067 href=${href} overflow=${overflow}`);
 } finally {
   await browser.close();
