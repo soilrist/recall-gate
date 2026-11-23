@@ -5,16 +5,26 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M1 조회 한 번 끝까지 — 10/n 조각 (M1-10 완료)
+- 마일스톤: M1 조회 한 번 끝까지 — 11/n 조각 (M1-11 완료)
 - 브랜치: develop
-- 다음 조각: M1-11
+- 다음 조각: M1-12 보내기 피어 확정
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
-- 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 2개(피어 호출 2안 · 사례 표 3줄 불일치 — STATUS #0020)
+- 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 3개(피어 호출 2안 · 사례 표 3줄 불일치 — #0020 · 가게는 가짜 라우터 없이 2안 경로 — #0021)
 - 사람이 직접 해 본 마지막 마일스톤: 없음
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0021 · 2026-11-24 · 조각 M1-11
+- 계획: `shop/`(index·shop.js·gate.js·products.js·매니페스트·네트워크·links.json)·`tests/shop.browser.mjs`·`tests/shop-network.test.mjs` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §4.5·§8
+- 한 것: 상품 3개(Bike+ PL02 / Row RW01 / 모델 없는 Bike+) → 장바구니 → Checkout → 동의 카드 → 허용하면 8081 매니페스트를 열고 `recall-core.js` 를 불러 이 브라우저에서 판정. RECALL_FOUND·HOLD 면 Pay 잠금 + `Proceed anyway`/`Cancel order`, NO_MATCH 면 바로 열림. 가게 2-에이전트 네트워크(`shop_frontman`→`cart_checker`→링크 칸 `recall_gate`)와 `links.json` 도 게시, 검증 오류 0
+- 커밋: 아래 git log 참조
+- 검사: 1층 통과(`npm test` → `# pass 28` `# fail 0`, jev SUPPORTED) / 2층 통과(check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`, jev SUPPORTED; shop 브라우저 → `RECALL OK CANCEL OK NOMATCH OK HOLD OK DECLINE OK SHOP OK`, jev SUPPORTED — 동의 전 8081 요청 0건·허용 뒤 `/agent-manifest.json` 요청·`RECALL_FOUND` 단언 포함) / 3층 통과(`captures/shop-gate.png` 열어 봄: 360px, 빨간 RECALL FOUND 판 + 26067 링크 + Cancel/Proceed + 회색 Pay 잠금. `shop-consent.png` 도 생성)
+- 플레이어 눈: 처음 하는 사람 — 버튼 이름 그대로 읽힘 / 손 — 버튼 높이 40px 이상·가로 스크롤 0 / 카메라 — 360px 한 쪽에 다 보임 / 장르 — Checkout→확인→결제 / 갇힘 — Skip·Cancel·Proceed 로 어디서든 나감
+- 점검한 규칙: Autonomy, Verification, PlayerEye, DataDriven
+- 가정한 것(🟡): 합격 기준의 "가짜 라우터" 는 쓰지 않았다 — 가게 판정은 DESIGN §4.5 **2안**(피어 `recall-core.js` 를 불러 호출 쪽 브라우저에서 실행)이라 LLM 이 안 낀다. 가게 네트워크(HOCON)는 게시·검증만 했고 런타임 LLM 으로 도는 경로는 만들지 않았다(키 없이는 못 돌고 2안 결정과 겹침). 필요하면 INBOX 로 알려 줘 / 상품 둘째 Row RW01 은 실제 CPSC 에 리콜이 있는지 확인 안 함(테스트는 고정 파일) / 물은 것(🔴): 없음 / INBOX 처리: 없음
+- 다음: M1-12 보내기 피어 확정
 
 ## #0020 · 2026-11-24 · 조각 M1-10
 - 계획: `scripts/case_table.mjs`·`docs/case-facts.md`·`site/data/case-26067.json` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §5.4

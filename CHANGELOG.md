@@ -4,6 +4,7 @@
 
 ## [Unreleased]
 ### Added
+- 데모 가게 `shop/` — 상품 3개·장바구니·동의 카드·판정·결제 잠금 (`Proceed anyway`/`Cancel order`)
 - 사례 26067 표를 실제 조회로 채움 (`scripts/case_table.mjs`, 7/10 일치)
 - 리콜 판정 규칙 `judge` (조회 화면은 아직 없음)
 - 조회 `checkRecall` — 8초 시간 초과, 오류는 보류로
