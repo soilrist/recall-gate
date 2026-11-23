@@ -3,6 +3,8 @@
 export const MAX_EVIDENCE = 3; // DESIGN §6.1 카드에 보이는 기록 수
 export const MIN_MODEL_LENGTH = 3; // DESIGN §6.1 모델 토큰 최소 길이
 export const MAX_FIELD_LENGTH = 80; // DESIGN §6.1 입력 길이
+export const FETCH_TIMEOUT_MS = 8000; // DESIGN §6.1 조회 시간 초과
+export const CPSC_URL = 'https://www.saferproducts.gov/RestWebServices/Recall';
 const SOURCE_ID = 'us-cpsc';
 
 /** 글자를 소문자 낱말 목록으로 쪼갠다 (글자·숫자만). */
@@ -101,4 +103,37 @@ export function judge(input, records, context = {}) {
   }
   return result('NO_MATCH', 'NO_RECORD',
     `No matching recall record found in CPSC as of ${context.checkedAt ?? 'an unknown time'}`, [], context);
+}
+
+/** 조회 주소. 이름 칸은 브랜드 → 제품 → 모델 순으로 첫 번째 것을 쓴다 (헤더 없는 단순 GET). */
+export function buildQueryUrl(input, base = CPSC_URL) {
+  const name = [input?.brand, input?.product, input?.model].map((v) => String(v ?? '').trim()).find(Boolean) ?? '';
+  return `${base}?format=json&ProductName=${encodeURIComponent(name.slice(0, MAX_FIELD_LENGTH))}`;
+}
+
+/**
+ * 조회 + 판정. 부수효과는 주입: fetchImpl(url, {signal}), now() → Date.
+ * 시간 초과·HTTP 오류·JSON 아님은 records=null 로 판정에 넘겨 HOLD/NO_DATA.
+ */
+export async function checkRecall(input, { fetchImpl = globalThis.fetch, now = () => new Date(), timeoutMs = FETCH_TIMEOUT_MS } = {}) {
+  const queryUrl = buildQueryUrl(input);
+  const checkedAt = now().toISOString();
+  const context = { queryUrl, checkedAt };
+  const empty = !String(input?.brand ?? '').trim() && !String(input?.product ?? '').trim() && !String(input?.model ?? '').trim();
+  if (empty || input?.outOfScope === true) return judge(input, null, context); // 불러 볼 이유 없음
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let records = null;
+  try {
+    const response = await fetchImpl(queryUrl, { signal: controller.signal });
+    if (response?.ok) {
+      const body = await response.json();
+      records = Array.isArray(body) ? body : null;
+    }
+  } catch {
+    records = null;
+  } finally {
+    clearTimeout(timer);
+  }
+  return judge(input, records, context);
 }

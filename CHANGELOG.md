@@ -5,6 +5,7 @@
 ## [Unreleased]
 ### Added
 - 리콜 판정 규칙 `judge` (조회 화면은 아직 없음)
+- 조회 `checkRecall` — 8초 시간 초과, 오류는 보류로
 ### Changed
 ### Fixed
 ### Removed

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { judge, normalizeModel } from '../site/recall-core.js';
+import { judge, normalizeModel, checkRecall, buildQueryUrl } from '../site/recall-core.js';
 
 const load = async (n) => JSON.parse(await readFile(new URL(`./fixtures/cpsc-${n}.json`, import.meta.url), 'utf8'));
 const ctx = { checkedAt: '2026-11-23T00:00:00Z', queryUrl: 'https://example.test/q' };
@@ -77,4 +77,42 @@ test('근거 항목은 응답 값 그대로이고 없는 값은 null', async () 
   assert.equal(r.evidence[0].units, a.Products[0].NumberOfUnits);
   const bare = judge({ brand: 'P', model: 'PL02' }, [{ RecallNumber: '1', Title: 'PL02 thing' }], ctx);
   assert.equal(bare.evidence[0].url, null);
+});
+
+const peloton = { brand: 'Peloton', product: 'Bike+', model: 'PL02' };
+const fixedNow = () => new Date('2026-11-23T00:00:00Z');
+const okFetch = (body) => async () => ({ ok: true, json: async () => body });
+
+test('checkRecall: 시간 초과면 HOLD/NO_DATA (테스트용 20ms)', async () => {
+  const hang = (url, { signal }) => new Promise((_, reject) => signal.addEventListener('abort', () => reject(new Error('aborted'))));
+  const r = await checkRecall(peloton, { fetchImpl: hang, now: fixedNow, timeoutMs: 20 });
+  assert.equal(r.verdict, 'HOLD');
+  assert.equal(r.reason_code, 'NO_DATA');
+  assert.equal(r.checked_at, '2026-11-23T00:00:00.000Z');
+});
+
+test('checkRecall: HTTP 500 이면 HOLD/NO_DATA', async () => {
+  const r = await checkRecall(peloton, { fetchImpl: async () => ({ ok: false, status: 500 }), now: fixedNow });
+  assert.equal(r.verdict, 'HOLD');
+  assert.equal(r.reason_code, 'NO_DATA');
+});
+
+test('checkRecall: 빈 배열이면 NO_MATCH (브랜드·모델 있음), 주소가 기록에 남는다', async () => {
+  const r = await checkRecall(peloton, { fetchImpl: okFetch([]), now: fixedNow });
+  assert.equal(r.verdict, 'NO_MATCH');
+  assert.equal(r.query_url, buildQueryUrl(peloton));
+  assert.match(r.query_url, /ProductName=Peloton$/);
+});
+
+test('checkRecall: 기록이 있으면 RECALL_FOUND 와 근거 번호', async () => {
+  const r = await checkRecall(peloton, { fetchImpl: okFetch(await load(26067)), now: fixedNow });
+  assert.equal(r.verdict, 'RECALL_FOUND');
+  assert.equal(r.evidence[0].recall_number, '26067');
+});
+
+test('checkRecall: 빈 입력은 네트워크를 부르지 않는다', async () => {
+  let called = false;
+  const r = await checkRecall({}, { fetchImpl: async () => { called = true; return { ok: true, json: async () => [] }; }, now: fixedNow });
+  assert.equal(called, false);
+  assert.equal(r.reason_code, 'NO_DATA');
 });
