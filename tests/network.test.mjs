@@ -47,7 +47,7 @@ test('매니페스트: 도구 이름이 등록된 action 과 같고 네트워크
   assert.ok(Object.hasOwn(links.networks, manifest.networks[0].name));
   assert.equal(wk.networks[0].name, manifest.networks[0].name);
   assert.equal(manifest.peer_policy.mode, 'closed');
-  assert.equal(JSON.stringify([manifest, links, wk]).match(/sk-|api[_-]?key/i), null);
+  assert.equal(JSON.stringify([manifest, links, wk]).match(/\bsk-|api[_-]?key/i), null);
 });
 
 test('get_recall: 번호로 한 건을 그대로 복사하고, 이상한 번호·출처 오류는 found false', async () => {

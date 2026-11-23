@@ -124,6 +124,8 @@ CPSC 리콜 번호 **26067** — Peloton Original Series Bike+ (모델 PL02), 20
 ### 5.5 피어 후보 (보내기)
 스펙 저장소 `docs/agentic_websites.md` 등재 사이트 중 M1-12 에서 매니페스트를 실제로 받아 본다: 1순위 Deadline Desk(`https://deadline-desk-agent.vercel.app/`), 2순위 Agent Atlas(`https://agent-atlas-phi.vercel.app/`). 200 + CORS + 네트워크 이름 일치가 되는 첫 번째를 쓴다. 둘 다 안 되면 보내기는 데모 가게 ↔ Recall Gate 로만 보이고 §11 에 적는다.
 
+확정: Deadline Desk (2026-11-24, 매니페스트 HTTP 200·CORS `*`·네트워크 `deadline_desk` — `docs/source-check.md` ②). Agent Atlas 도 200 이라 예비. 실제 호출 성공은 아직 확인 안 함.
+
 ### 5.6 데이터 이용 조건
 
 | 출처 | 조건 문서 | 우리가 지킬 것 | 확인 |

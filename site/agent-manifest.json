@@ -20,11 +20,11 @@
     "mock": false,
     "byok_router": "https://api.openai.com/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": ["https://deadline-desk-agent.vercel.app"],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Local agents and page-local actions only."
+    "note": "Local agents, page-local actions and the one peer listed in allowed_peers (Deadline Desk), called only after the user agrees."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
