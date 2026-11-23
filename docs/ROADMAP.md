@@ -30,7 +30,7 @@
 - [x] M1-04 조회 칸 + 판정 카드(`site/index.html`, LLM 없음) — 근거는 `recall_number` 와 `url` 이 있을 때만 그리고 없으면 "—", 고정 문구 포함 — 합격: 브라우저 테스트가 PL02 입력 뒤 카드에 `26067` 과 원문 링크 `href` 를 확인, `captures/card-recall.png` 를 **열어 보고** §7·§8 대조(판정 낱말·색·링크·시각이 보임, 360px 가로 스크롤 없음)
 - [x] M1-05 보류 3종 화면 — "Peloton bike"(모델 없음) / 두 건에 걸리는 입력 / 출처 끊김(테스트에서 fetch 막기) — 합격: `captures/hold-ambiguous.png` `hold-conflict.png` `hold-nodata.png` 를 열어 보고 각 카드에 `On hold` 와 이유 문장·"what to do next" 한 줄이 있다
 - [x] M1-06 네트워크·매니페스트 — `site/recall_gate.network.json`(에이전트 3개, §4.1), `agent-manifest.json`, `links.json`, `.well-known/nsdeploy.json`, `site-actions.js`(`check_recall`·`get_recall`) — 합격: 런타임 검증 함수로 네트워크를 읽는 테스트가 통과하고, front agent 이름을 일부러 틀리게 한 사본은 거부된다(`# fail 0`)
-- [ ] M1-07 런타임 붙이기 `site/site.js` — 키 없으면 "Assistant needs your LLM API key" + 조회 칸 안내, 런타임이 못 떠도 조회 칸은 동작 — 합격: 브라우저 테스트 2개(키 없음 문구 / `runtime/index.js` 를 막아도 M1-04 통과), `captures/assistant-nokey.png` 열어 봄
+- [x] M1-07 런타임 붙이기 `site/site.js` — 키 없으면 "Assistant needs your LLM API key" + 조회 칸 안내, 런타임이 못 떠도 조회 칸은 동작 — 합격: 브라우저 테스트 2개(키 없음 문구 / `runtime/index.js` 를 막아도 M1-04 통과), `captures/assistant-nokey.png` 열어 봄
 - [ ] M1-08 에이전트 경로(키 없이 검사) — 템플릿의 `tests/scripted_model.mjs` 로 "front → recall_finder → `website_check_recall` → plain_summarizer" 한 바퀴 — 합격: 테스트가 tool 호출 인자(`brand`·`model`)와 결과의 `verdict` 를 확인, `# fail 0`
 - [ ] M1-09 요약 숫자 대조 — LLM 요약 속 숫자·날짜가 카드 값과 다르면 요약을 숨기고 카드만 — 합격: 틀린 대수(`900,000`)를 말하는 가짜 모델로 테스트 → 요약 숨김, 카드의 `About 833,000` 은 그대로
 - [ ] M1-10 사례 표 채우기 — `node scripts/case_table.mjs` 가 26067 을 실제로 조회해 `docs/case-facts.md` 의 "우리 앱 값"·"판정" 칸과 `site/data/case-26067.json` 을 쓴다 — 합격: 표 8줄 전부 `일치`, 아니면 다른 줄을 STATUS 에 적고 🟡

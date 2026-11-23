@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M1 조회 한 번 끝까지 — 6/n 조각 (M1-06 완료)
+- 마일스톤: M1 조회 한 번 끝까지 — 7/n 조각 (M1-07 완료)
 - 브랜치: develop
-- 다음 조각: M1-07
+- 다음 조각: M1-08
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 1개(피어 호출 2안, INBOX 확인)
@@ -15,6 +15,16 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0017 · 2026-11-23 · 조각 M1-07
+- 계획: `site/site.js`·`site/index.html`·`tests/assistant.browser.mjs` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §4.1
+- 한 것: 조회 칸 아래 "Ask the assistant" 자리에 `runtime/index.js` 의 `boot` 를 동적 import 로 붙임. 키 없으면 "Assistant needs your LLM API key. The lookup above works without one…" 안내, 런타임이 안 떠도 "could not start" 안내만 띄우고 조회 칸은 그대로
+- 커밋: 아래 git log 참조
+- 검사: 1층 통과(`node tests/assistant.browser.mjs` 마지막 줄들 `NOKEY OK` `RUNTIME-BLOCKED OK` `ASSISTANT OK`, jev SUPPORTED; `npm test` → `# pass 21` `# fail 0`; `node tests/card.browser.mjs` → `BROWSER OK recall=26067 …overflow=0`) / 2층 통과(check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 통과(`captures/assistant-nokey.png` 열어 봄: 360px 에서 조회 칸 아래 안내 문구 + 런타임 채팅·BYOK 설정 보임, 가로 스크롤 없음)
+- 플레이어 눈: 처음 하는 사람 — 키 없다는 안내가 조회 칸 바로 아래, 조회는 키 없이 된다고 적힘 / 손 — 새 입력은 런타임 설정 칸 / 카메라 — 360px 한 줄 흐름 / 장르 상식 — BYOK 표준 / 갇힘 — 없음. 약점: 런타임 자체 안내와 우리 안내 문구가 둘 다 떠서 중복(런타임 파일은 고치지 않음)
+- 점검한 규칙: Autonomy, Verification, PlayerEye, CodingStyle
+- 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 없음
+- 다음: M1-08 에이전트 경로
 
 ## #0016 · 2026-11-23 · 조각 M1-06
 - 계획: `site/recall_gate.network.json`·`agent-manifest.json`·`links.json`·`.well-known/nsdeploy.json`·`site-actions.js`·`tests/network.test.mjs` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §4.1. 형식은 시작 커밋 `skills/agentify-website/templates/` 를 받아 따름
