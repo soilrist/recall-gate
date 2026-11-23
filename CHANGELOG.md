@@ -4,6 +4,7 @@
 
 ## [Unreleased]
 ### Added
+- 리콜 판정 규칙 `judge` (조회 화면은 아직 없음)
 ### Changed
 ### Fixed
 ### Removed
@@ -12,4 +13,5 @@
 
 ## [0.0.1] - YYYY-MM-DD
 ### Added
+- 리콜 판정 규칙 `judge` (조회 화면은 아직 없음)
 - 프로젝트 골격, 루프 스타터 키트 설치
