@@ -1,0 +1,8 @@
+{
+  "protocol": "nsdeploy",
+  "site": "Recall Gate",
+  "manifest": "/agent-manifest.json",
+  "networks": [
+    { "name": "recall_gate", "front_man": "gate_frontman", "hocon": "/recall_gate.network.json" }
+  ]
+}

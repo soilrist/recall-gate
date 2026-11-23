@@ -1,0 +1,63 @@
+{
+  "brand": "Recall Gate",
+  "networks": [
+    {
+      "name": "recall_gate",
+      "front_man": "gate_frontman",
+      "hocon": "./recall_gate.network.json",
+      "description": "Check a product against the official CPSC recall list before you buy it.",
+      "tags": ["agentified-website", "recall", "shopping"],
+      "sample_queries": [
+        "Is the Peloton Original Series Bike+ model PL02 recalled?",
+        "Check a Peloton bike for me",
+        "Any recall for Acme kettle model ZX-9000?",
+        "Is this product safe to buy?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "recall_gate",
+    "front_man": "gate_frontman",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#2563eb" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "recall_gate",
+        "front_man": "gate_frontman",
+        "aliases": ["recall_gate", "gate_frontman", "recall gate"],
+        "url": "recall_gate"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": ["check_recall", "get_recall"]
+  }
+}
