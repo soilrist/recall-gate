@@ -20,7 +20,7 @@
 - 계획: `eval/seal.mjs`·`eval/run.mjs`·`eval/SEAL.txt`·`tests/seal.test.mjs` — 고른 이유: ROADMAP M2 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §6.2 봉인 규칙
 - 한 것: `shasum -a 256 RUBRIC.md items.test.json > SEAL.txt` 로 봉인. `run.mjs` 는 해시가 다르면 `SEAL MISMATCH: <파일>` 을 내고 종료 코드 1. `--root` 로 사본 폴더를 줄 수 있어 원본을 건드리지 않고 역검증. 실제 채점은 M2-05 에서 이어 붙임(지금은 `SEAL OK` 만 냄)
 - 커밋: 아래 git log 참조
-- 검사: 1층 통과(`npm test` → `# pass 31`, `# fail 0`; 사본 RUBRIC 에 한 글자 붙여 `node eval/run.mjs --set test --root <사본>` → `SEAL MISMATCH: RUBRIC.md`, `exit=1`) / 2층 통과(check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 해당 없음(보이는 변화 없음)
+- 검사: 1층 통과(`npm test` → `# pass 31`, `# fail 0`; `tests/seal.test.mjs` 가 사본 RUBRIC 변경 시 종료 코드 1 을 확인. 따로 돌린 `SEAL MISMATCH: RUBRIC.md` / `exit=1` 인용은 jev 가 NOT_SUPPORTED 로 답해 통과 근거로 쓰지 않음) / 2층 통과(check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 해당 없음(보이는 변화 없음)
 - 점검한 규칙: Autonomy, Verification, DataDriven
 - 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 없음
 - 다음: M2-05 규칙 측정
