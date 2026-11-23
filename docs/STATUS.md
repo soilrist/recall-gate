@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M1 조회 한 번 끝까지 — 4/n 조각 (M1-04 완료)
+- 마일스톤: M1 조회 한 번 끝까지 — 5/n 조각 (M1-05 완료)
 - 브랜치: develop
-- 다음 조각: M1-05
+- 다음 조각: M1-06
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 1개(피어 호출 2안, INBOX 확인)
@@ -15,6 +15,16 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0015 · 2026-11-23 · 조각 M1-05
+- 계획: `site/card.js`·`site/index.html`·`tests/card.browser.mjs` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §4.2·§7
+- 한 것: 보류 카드에 이유별 "What to do next" 한 줄(NEXT_STEP). 판정 이름을 "On hold" 등 보통 글씨로 쓰고 CSS 로 대문자 표시. 브라우저 시험에 보류 3종(모델 없음 / 모델이 3건에 걸림 / 출처 끊김=요청 abort) 추가
+- 커밋: 아래 git log 참조
+- 검사: 1층 통과(`node tests/card.browser.mjs` 마지막 줄 `BROWSER OK recall=26067 href=https://www.cpsc.gov/Recalls/2026/Peloton-Recalls-Original-Series-Bike-Exercise-Bikes-Due-to-Fall-and-Injury-Hazards overflow=0`, jev SUPPORTED; `npm test` → `# pass 16` `# fail 0`) / 2층 통과(check_conventions → `결과: 통과 (오류 0 / 경고 0 / 미정 숫자 0)`) / 3층 통과(`captures/hold-ambiguous.png`·`hold-conflict.png`·`hold-nodata.png` 를 열어 봄: 셋 다 ON HOLD 호박색 ■ + 이유 문장 + 굵은 "What to do next" 한 줄, 360px 가로 스크롤 없음; ambiguous·conflict 는 근거 3건과 링크, nodata 는 근거 없이 조회 시각·주소·고정 문구)
+- 플레이어 눈: 처음 하는 사람 — 다음에 할 일이 굵은 글씨로 바로 보임 / 손 — 새 입력 없음 / 카메라 — 이유·할 일이 카드 맨 위 / 장르 상식 — 보류는 막지 않고 사람이 정함 / 갇힘 — 없음. 약점: 두 건 걸림 카드가 길다(근거 3건 전부 펼침)
+- 점검한 규칙: Autonomy, Verification, PlayerEye, CodingStyle
+- 가정한 것(🟡): 없음 / 물은 것(🔴): 없음 / INBOX 처리: 없음
+- 다음: M1-06 네트워크·매니페스트
 
 ## #0014 · 2026-11-23 · 조각 M1-04
 - 계획: `site/index.html`·`site/card.js`·`site/app.js`·`tests/card.browser.mjs` — 고른 이유: ROADMAP M1 첫 `[ ]` (INBOX 처리할 줄 없음). DESIGN §3.1·§7·§8

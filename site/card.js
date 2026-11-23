@@ -4,9 +4,16 @@ export const DISCLAIMER = 'This is a lookup, not a safety certification. Confirm
 const DASH = '—';
 
 const LABELS = {
-  RECALL_FOUND: { icon: '▲', word: 'RECALL FOUND', cls: 'recall' },
-  NO_MATCH: { icon: '○', word: 'NO MATCH', cls: 'nomatch' },
-  HOLD: { icon: '■', word: 'HOLD', cls: 'hold' },
+  RECALL_FOUND: { icon: '▲', word: 'Recall found', cls: 'recall' },
+  NO_MATCH: { icon: '○', word: 'No match', cls: 'nomatch' },
+  HOLD: { icon: '■', word: 'On hold', cls: 'hold' },
+};
+
+// 보류 이유별 "다음에 할 일" 한 줄 (DESIGN §4.2 — 결정은 사람)
+export const NEXT_STEP = {
+  AMBIGUOUS_MODEL: 'What to do next: add the exact model number from the product label or box, then check again.',
+  CONFLICT: 'What to do next: open the official notices below and compare them with your product; do not rely on this lookup alone.',
+  NO_DATA: 'What to do next: try again in a moment, or search the CPSC recall list yourself before you pay.',
 };
 
 function el(doc, tag, props = {}, text) {
@@ -31,6 +38,10 @@ export function renderCard(doc, result) {
   const head = el(doc, 'h2', { class: 'verdict' });
   head.append(el(doc, 'span', { class: 'icon', 'aria-hidden': 'true' }, label.icon), ` ${label.word}`);
   card.append(head, el(doc, 'p', { class: 'reason' }, result?.reason ?? DASH));
+
+  if (result?.verdict === 'HOLD') {
+    card.append(el(doc, 'p', { class: 'next-step' }, NEXT_STEP[result?.reason_code] ?? NEXT_STEP.NO_DATA));
+  }
 
   const rows = drawableEvidence(result);
   for (const e of rows) {

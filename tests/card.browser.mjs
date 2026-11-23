@@ -1,6 +1,7 @@
 // 브라우저 확인(Playwright) — `node tests/card.browser.mjs`. CPSC 는 고정 파일로 대신한다.
 import { chromium } from 'playwright';
 import { readFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join } from 'node:path';
 import assert from 'node:assert/strict';
@@ -38,6 +39,31 @@ try {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert.equal(overflow, 0, '360px 가로 스크롤');
   await page.screenshot({ path: fileURLToPath(new URL('../captures/card-recall.png', import.meta.url)), fullPage: true });
+  // 보류 3종 (DESIGN §4.2): 각각 다른 입력·출처 상태로 화면을 찍는다
+  const all = JSON.stringify(['26067', '23201', '21702'].flatMap((n) => JSON.parse(readFileSync(new URL(`./fixtures/cpsc-${n}.json`, import.meta.url), 'utf8'))));
+  const holds = [
+    ['ambiguous', 'AMBIGUOUS_MODEL', { brand: 'Peloton', product: 'bike', model: '' }, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: all }), /model number/],
+    ['conflict', 'CONFLICT', { brand: 'Peloton', product: 'bike', model: 'Peloton' }, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: all }), /official notices/],
+    ['nodata', 'NO_DATA', { brand: 'Peloton', product: 'Bike+', model: 'PL02' }, (r) => r.abort(), /try again|search the CPSC/],
+  ];
+  for (const [name, code, input, handler, next] of holds) {
+    const hp = await browser.newPage({ viewport: { width: 360, height: 800 } });
+    await hp.route('https://www.saferproducts.gov/**', handler);
+    await hp.goto(`http://127.0.0.1:${port}/`);
+    await hp.fill('#brand', input.brand); await hp.fill('#product', input.product); await hp.fill('#model', input.model);
+    await hp.keyboard.press('Enter');
+    await hp.waitForSelector('.card');
+    const c = hp.locator('.card');
+    assert.equal(await c.getAttribute('data-verdict'), 'HOLD', name);
+    const text = await c.textContent();
+    assert.match(text, /On hold/, name);
+    assert.match(text, next, name);
+    assert.ok((await c.locator('.reason').textContent()).length > 20, `${name} 이유 문장`);
+    assert.equal(await hp.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, `${name} 가로 스크롤`);
+    await hp.screenshot({ path: fileURLToPath(new URL(`../captures/hold-${name}.png`, import.meta.url)), fullPage: true });
+    console.log(`HOLD OK ${name} code=${code}`);
+    await hp.close();
+  }
   console.log(`BROWSER OK recall=26067 href=${href} overflow=${overflow}`);
 } finally {
   await browser.close();
