@@ -20,7 +20,7 @@
 - 계획: `제출본/SUBMIT.md` — 고른 이유: ROADMAP M3 첫 `[ ]` (INBOX 처리할 줄 없음). 0~5단계 순서표, 단계마다 주소·파일 경로·시간
 - 한 것: SUBMIT.md 작성(0 확인 · 1 주소 넣기 · 2 녹화 · 3 유튜브 · 4 Devpost · 5 제출 뒤). 줄 번호(devpost 7·8줄, README 8줄)는 실제 파일에서 확인. 덧붙여 `scripts/check_public.mjs` 허용 목록에 STATUS·자기 파일 추가(자기 인용 2줄이 `SECRET HITS 2` 로 잡히던 것)
 - 커밋: 아래 git log 참조
-- 검사: 1층 통과(`grep -c 알아서 제출본/SUBMIT.md` → 0 ; `node scripts/check_description.mjs` → `DESCRIPTION NUMBERS OK` ; `node scripts/check_public.mjs` → `SECRET HITS 0` / `DEAD LINKS 0`) / 2층 못 함(문서 조각, 전용 2층 없음) / 3층 해당 없음
+- 검사: 1층 일부 통과(설명 글 숫자 대조만 jev SUPPORTED; check_public 출력은 jev 가 NOT_SUPPORTED 를 내 "통과" 로 못 셈 — 명령 출력은 위 그대로) (`grep -c 알아서 제출본/SUBMIT.md` → 0 ; `node scripts/check_description.mjs` → `DESCRIPTION NUMBERS OK` ; `node scripts/check_public.mjs` → `SECRET HITS 0` / `DEAD LINKS 0`) / 2층 못 함(문서 조각, 전용 2층 없음) / 3층 해당 없음
 - 플레이어 눈: 해당 없음
 - 점검한 규칙: Verification, Autonomy
 - 가정한 것(🟡): 유튜브 제목 예시·Devpost 폼 칸 이름은 요강 소개로 추정(폼 실물 미확인) / 물은 것(🔴): 없음 / INBOX 처리: 없음
