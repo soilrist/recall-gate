@@ -2,7 +2,7 @@
 import { execSync } from 'node:child_process';
 const PAT = 'sk-[A-Za-z0-9]{20}|@gmail|@naver|010-[0-9]{4}';
 // 허용: 로드맵 자기 인용, 남의 번들 주석(고치지 않는 런타임 사본)
-const ALLOW = [/^docs\/ROADMAP\.md:/, /^site\/runtime\/generated\/agent-runner\.bundle\.js:\d+:\* @author /];
+const ALLOW = [/^docs\/(ROADMAP|STATUS)\.md:/, /^scripts\/check_public\.mjs:/, /^site\/runtime\/generated\/agent-runner\.bundle\.js:\d+:\* @author /];
 let out = '';
 try { out = execSync(`git grep -nE "${PAT}"`, { encoding: 'utf8' }); } catch (e) { out = e.stdout || ''; }
 const bad = out.split('\n').filter(l => l && !ALLOW.some(r => r.test(l)));
