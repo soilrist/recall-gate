@@ -64,7 +64,7 @@
 - [x] M3-05 `제출본/rules-checklist.md` — 요강 항목마다 충족 근거(공개 URL·영문 설명·스크린샷·영상 2분 미만·AI 생성 영상 아님·상표·음악 없음·스펙 버전) — 합격: 항목마다 파일 경로나 주소, "확인 필요" 0건
 - [x] M3-06 공개 전 점검 — 키·토큰·이메일·전화·실명 훑기 — 합격: `git grep -nE "sk-[A-Za-z0-9]{20}|@gmail|@naver|010-[0-9]{4}"` 0줄(테스트용 가짜 키 표기는 `sk-TEST` 만), 사이트의 바깥 링크 전부 200
 - [x] M3-07 `제출본/SUBMIT.md`(한국어, 사람용 순서표) — 단계마다 주소·붙여 넣을 파일 경로·걸리는 시간 — 합격: 단계마다 URL 또는 경로가 있고 "알아서" 같은 말 0건
-- [ ] M3-08 (선택) 등재 PR 글 — 스펙 저장소 `docs/agentic_websites.md` 에 넣을 한 줄을 `제출본/listing-pr.md` 로 — 합격: 기존 표 형식과 칸 수가 같다
+- [x] M3-08 (선택) 등재 PR 글 — 스펙 저장소 `docs/agentic_websites.md` 에 넣을 한 줄을 `제출본/listing-pr.md` 로 — 합격: 기존 표 형식과 칸 수가 같다
 - [!] 감독: 최종 검수 + (선택) 등재 PR 올리기 — https://github.com/cognizant-ai-labs/agentic-web — 기다리는 마일스톤: M3
 - [!] 사람: 영상 녹화(브라우저 화면 + 본인 영어 목소리, 2분 미만, 음악 없음) → 유튜브 **공개** 업로드 — https://studio.youtube.com · 대본 `제출본/video-script.md` — 2027-01-08 까지
 - [!] 사람: Devpost 가입·대회 등록·제출 — https://cognizant-agenticweb.devpost.com/ · 순서표 `제출본/SUBMIT.md` — **2027-01-11(월) 밤까지**(마감 1/12 01:00 KST)
