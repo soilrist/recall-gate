@@ -1,24 +1,117 @@
 # Recall Gate
 
-제품 리콜 여부를 CPSC 공개 자료로 조회해 근거와 함께 보여 주는 정적 웹사이트. (Cognizant Open Agentic Web 출품작, 만드는 중)
+Recall Gate is a public agent network that any agentic shop can call before checkout. It looks up official US CPSC recall records and returns a verdict decided by code, with the recall number and source link. When it cannot tell, it says **HOLD** instead of guessing.
 
-## 필요한 것
-- Node 22 이상 (`node --version`)
-- Python 3 (`python3 --version`)
-- 빌드·`npm install` 은 필요 없다.
+It is a static website: plain HTML and ES modules, no build step, no server, no database. Built for the [Cognizant Open Agentic Web](https://cognizant-agenticweb.devpost.com/) contest.
 
-## 실행 순서
-1. 시험: 이 폴더에서 `npm test` (또는 `node --test`) — 종료 코드 0 이면 통과. `node --test tests/` 처럼 폴더를 붙이면 Node 23 에서 실패한다.
-2. 서버: `bash scripts/serve.sh` — 두 출처를 한 번에 띄운다 (끄기 Ctrl+C).
-   - 사이트 http://127.0.0.1:8081
-   - 가게 http://127.0.0.1:8082
-3. 확인: 다른 터미널에서 `curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8081/` 과 `…:8082/` 가 둘 다 `200`.
+- **Spec followed:** [`cognizant-ai-labs/agentic-web`](https://github.com/cognizant-ai-labs/agentic-web), commit `e4a8727d5c6807233b8976f28494bbdac7bc1c6e` (MVP Profile 0.2). The runtime in `site/runtime/` is an unmodified copy from that commit (Apache-2.0, see `site/runtime/SOURCE.txt`).
+- **Demo address:** not published yet (to be added here when the site is live).
 
-4. 처음부터 한 번에 점검: `bash scripts/fresh_check.sh` — 커밋된 내용만 새 폴더에 받아 시험·브라우저 테스트·두 주소 200 을 돌리고 마지막 줄에 `FRESH passed N failed M` (브라우저 테스트는 `npm install` 로 받은 playwright 가 필요).
+## Why
 
-## 알아 둘 것
-- `site/runtime/` 은 스펙 저장소 사본이다. 고치지 않는다.
-- 주소는 `localhost` 가 아니라 `127.0.0.1` 로 쓴다 (두 출처가 서로 다른 출처여야 한다).
-- 8081·8082 포트가 이미 쓰이면 서버가 시작되지 않는다. 쓰는 프로그램을 끄고 다시.
-5. 스펙 §6 상호운용 검사 7개: `node scripts/check_spec.mjs` — 마지막 줄 `SPEC OK 7/7` (실제 런타임을 Node 에서 돌리고 항목마다 근거 한 줄을 출력).
-6. 키 새는지 검사(브라우저): `node tests/keyleak.browser.mjs` — 마지막 줄 `KEYLEAK OK` (가짜 키 `sk-TEST-…` 를 설정 칸에 넣고 라우터 밖 요청·트레이스·쿠키·`Delete setup` 뒤 저장소를 훑음).
+An agent that helps someone buy a used bike should not answer "is this recalled?" from memory. Recall Gate keeps that decision outside the LLM:
+
+1. **Code decides.** A pure function, `judge()` in `site/recall-core.js`, picks the verdict from the CPSC records. The LLM only helps with finding words and with an optional plain-language summary.
+2. **No evidence, no number.** The result card shows a number, date or remedy only when the record has a recall number and a source URL. A summary that contains a number that is not on the card is hidden.
+3. **Unsure means HOLD, and a person decides.** `NO_MATCH` never means "safe". It means no matching record was found at the time shown.
+
+## Verdicts
+
+| Verdict | Meaning |
+|---|---|
+| `RECALL_FOUND` | The model name appears in exactly one official recall record. The card shows recall number, date, units, remedy and a link to the notice. |
+| `NO_MATCH` | CPSC answered normally, brand and model were given, and no record matches. Not a safety certification. |
+| `HOLD` | Reason is `AMBIGUOUS_MODEL` (no usable model name), `CONFLICT` (the model matches two or more records) or `NO_DATA` (source down, timed out, or empty input). Ask a person. |
+
+## Use it from your own agentic site (three lines)
+
+Recall Gate exports one network, `recall_gate`. The call address is the site address plus `/recall_gate`. Put this in your `links.json`, under the name of your own network:
+
+```json
+{
+  "version": 1,
+  "networks": {
+    "your_network": {
+      "recall_gate": "https://<recall-gate-address>/recall_gate"
+    }
+  }
+}
+```
+
+Ask your user first. Nothing should be sent to Recall Gate before they agree. When your agent calls it, your page runs our network in your visitor's browser, with your router and your key. Our site never sees your key.
+
+To run the verdict code itself in your page, register it as a local site action (this is the approach we chose, because a coded tool in the caller's browser has no network access and a peer's site action runs on the peer's origin):
+
+```js
+const core = await import('https://<recall-gate-address>/recall-core.js');
+const result = await core.checkRecall({ brand, product, model });
+// result: { verdict, reason_code, reason, evidence[], source, query_url, checked_at }
+```
+
+The full guide is the page `site/integrate.html`. The demo shop in `shop/` does exactly this: Checkout asks for consent, calls Recall Gate, locks the pay button, and lets the person choose "Proceed anyway" or "Cancel order".
+
+## Measured accuracy
+
+Numbers are measured, not promised. The scoring rubric and the test items are sealed with a hash (`eval/SEAL.txt`) before the one test run, and `eval/run.mjs` stops if the hash differs.
+
+On the 23 test items (real CPSC queries, 2026-11-24, `site/data/eval.json`):
+
+| | Result |
+|---|---|
+| Recalled products (10) | 9 found, **1 missed** (`test-recall-09`), 0 wrong |
+| Products with no recall (10) | 10 correct, 0 false alarms |
+| Should-be-HOLD inputs (3) | 2 held, **1 not held** (`test-hold-23`) |
+
+The target was zero missed recalls and all HOLD cases held, so we did not meet it. The causes are in `docs/DESIGN.md` §6.3: a model name that splits into three pieces is not matched, and the evaluation runner did not simulate a source outage for one item. The rule was not changed after the test run. The comparison with an LLM alone is not done yet.
+
+The same numbers are shown on `site/eval.html`.
+
+## Limits
+
+- One source only: US CPSC consumer-product recalls. Cars, food and drugs are out of scope.
+- Matching is by model words found in the record text. A model that the record writes in a very different way can be missed (see above).
+- It is a lookup, not a safety certification. Confirm on the official notice.
+- Optional chat needs your own LLM API key (bring-your-own-key, kept only in your browser's localStorage). Without a key the lookup form still works.
+
+## Data source and terms
+
+- Recall data: [CPSC Recalls API](https://www.cpsc.gov/Recalls/CPSC-Recalls-Application-Program-Interface-API-Information), called from the visitor's browser (`https://www.saferproducts.gov/RestWebServices/Recall`). No key is needed. The page says the data is publicly available and open to software developers. We did not find any reuse, attribution or warranty terms on that page, so we apply our own conservative rules: always show the source link and the time of the lookup, and never imply that CPSC endorses this site.
+- Runtime: copied unchanged from the spec repository (Apache-2.0).
+- No images, logos, music, fonts or tracking scripts are used.
+
+## Run it locally
+
+Needs Node 22 or newer and Python 3. No `npm install` is needed to run the site or the unit tests.
+
+```sh
+npm test                      # unit tests, exit code 0 means pass
+bash scripts/serve.sh         # site on http://127.0.0.1:8081, demo shop on http://127.0.0.1:8082 (Ctrl+C to stop)
+node scripts/try.mjs "Peloton" "Bike+" "PL02"   # one real lookup, prints RECALL_FOUND for recall 26067
+node scripts/check_spec.mjs   # the seven interoperability checks of spec section 6, last line: SPEC OK 7/7
+```
+
+Use `127.0.0.1`, not `localhost`: the site and the shop must be two different origins.
+
+Notes:
+
+- Use `npm test`. `node --test tests/` fails on Node 23.
+- If ports 8081 or 8082 are in use, the server does not start. Stop the other program first.
+- Browser tests (`tests/*.browser.mjs`) need Playwright: run `npm install` once, then for example `node tests/keyleak.browser.mjs` (last line `KEYLEAK OK`). `node tests/shop.browser.mjs` runs the shop flow (last line `SHOP OK`). These tests start their own servers on 8081 and 8082, so stop `scripts/serve.sh` before running them.
+- `bash scripts/fresh_check.sh` takes only the committed files into a new folder and runs everything from scratch. Its last line is `FRESH passed N failed M`.
+- Evaluation: `node eval/run.mjs --set dev` (tuning set). The test set is sealed, see above.
+- Do not edit `site/runtime/`. It is a copy of the spec repository.
+
+## Layout
+
+| Folder | What |
+|---|---|
+| `site/` | The public site: lookup page, `integrate.html`, `eval.html`, network JSON, manifests, `recall-core.js`, `runtime/` |
+| `shop/` | Demo shop on a second origin that calls Recall Gate at checkout |
+| `tests/` | Unit tests and browser tests |
+| `eval/` | Answer sets, rubric, seal, scoring scripts |
+| `scripts/` | Local server, spec checks, fresh-copy check |
+| `docs/` | Design notes, measurements, source checks |
+
+## License
+
+MIT (see `LICENSE`). The runtime in `site/runtime/` keeps its own Apache-2.0 license.
