@@ -1,0 +1,57 @@
+# Recall Gate — Devpost description
+
+**Tagline:** A public agent network any agentic shop can call before checkout. It looks up official US CPSC recall records and returns a verdict decided by code, with the recall number and source link. When it cannot tell, it says HOLD.
+
+**Spec followed:** `cognizant-ai-labs/agentic-web`, commit `e4a8727d5c6807233b8976f28494bbdac7bc1c6e` (MVP Profile 0.2). The runtime in `site/runtime/` is an unmodified copy from that commit.
+
+**Demo address:** <DEMO URL — filled in by the submitter>
+**Code:** <REPOSITORY URL — filled in by the submitter>
+
+## What it does
+
+Someone is about to buy a used Peloton Bike+ and the shop's agent is about to check out. Recall Gate answers one question for that agent: *is this exact model on an official recall list?*
+
+- `RECALL_FOUND` — the model name appears in exactly one CPSC recall record. The card shows recall number, date, units, remedy and a link to the notice.
+- `NO_MATCH` — CPSC answered normally and nothing matches. This is not a safety certification, and the card says so.
+- `HOLD` — no usable model name, a model that matches two or more records, or no data. A person decides.
+
+The worked case is recall 26067: Peloton Original Series Bike+ (model PL02), recalled 2025-11-06, about 833,000 units, seat post can break. The verdict card shows exactly these values from the CPSC record.
+
+## Technical implementation
+
+- **Spec-conformant static site.** Plain HTML and ES modules, no build step, no server, no database. It exports one network, `recall_gate`, with the agent manifest, network JSON and `links.json` the spec asks for. A script (`scripts/check_spec.mjs`) runs seven interoperability checks of the spec and ends with `SPEC OK 7/7`.
+- **Code decides, the LLM does not.** `judge()` in `site/recall-core.js` is a pure function over CPSC records. The LLM only helps pick search words and writes an optional plain-language summary. A summary containing a number that is not on the card is hidden.
+- **Called from another origin.** The demo shop runs on a second origin. At checkout its agent reads our `recall_gate` link, asks the person for consent, and our network runs in the visitor's browser with the shop's own router and key. Our site never sees that key; a browser test checks that no key leaves the page (`KEYLEAK OK`).
+- **Real data.** Live queries to the CPSC Recalls API from the visitor's browser. No key is needed for the plain lookup.
+- **Tests.** Unit tests (`npm test`, 33 pass, 0 fail), browser tests for the card, the shop flow and the key-leak check, and a from-scratch check on a fresh copy of the committed files (`FRESH passed 6 failed 0`).
+
+## Measured accuracy (23 sealed test items, real CPSC queries, 2026-11-24)
+
+The rubric and items were sealed with a hash before the single test run, and the runner stops if the hash differs. The rule was not changed after the run.
+
+| | Result |
+|---|---|
+| Recalled products (10) | 9 found, 1 missed, 0 wrong |
+| Products with no recall (10) | 10 correct, 0 false alarms |
+| Should-be-HOLD inputs (3) | 2 held, 1 not held |
+
+Our target was zero missed recalls and every HOLD case held, so **we did not meet the target**. One miss is a model name that splits into three pieces (`EX-D112-05`) which the matcher does not join. The not-held case is a gap in our evaluation runner, which did not simulate a source outage. The comparison against an LLM alone is not done yet, so we make no claim about it.
+
+## Design
+
+A calm, government-notice style page: dark navy text on white, one verdict color each for recall (red), no match (gray) and hold (amber). The verdict is never shown by color alone: each has its own word and icon shape. System fonts only, no images, logos, music or tracking scripts. No horizontal scroll at 360 px width, and the lookup works with the keyboard alone.
+
+## Potential impact
+
+A shop agent should not answer "is this recalled?" from memory. Recall Gate is a reusable part: any agentic site adds three lines to its `links.json` and gets a decision with evidence and a source link. The same pattern fits other "check before you act" lookups, but we only built and measured this one source (US CPSC consumer products; not cars, food or drugs).
+
+## Quality of the idea
+
+Most agent demos make the model more confident. This one makes the model less free: the verdict, the numbers and the evidence come from code and an official record, and uncertainty becomes an explicit HOLD that hands the decision to a person (the demo shop offers "Proceed anyway" or "Cancel order").
+
+## Limits (stated plainly)
+
+- One source only; matching is by model words in the record text, so a record that writes the model very differently can be missed (see the miss above).
+- It is a lookup, not a safety certification; confirm on the official notice.
+- The optional chat needs the visitor's own LLM key, kept only in that browser.
+- CPSC's page lists no reuse or attribution terms, so we always show the source link and lookup time and never imply CPSC endorses this site.
