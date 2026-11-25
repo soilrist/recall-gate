@@ -33,6 +33,10 @@ export function makeMasker() {
       for (const e of result?.evidence ?? []) {
         const m = /^(.+?) Recalls?\b/.exec(e?.title ?? '');
         if (m) this.add(m[1]);
+        // 결과 안 "Model <이름>" 의 모델명도 가린다 (보통말 bike 는 안 가린다)
+        for (const text of [e?.title, e?.target]) {
+          for (const mm of String(text ?? '').matchAll(/\bModels?\s+([A-Za-z0-9][\w-]*)/g)) this.add(mm[1]);
+        }
         // "Sold at" 값에는 다른 가게 이름(ebay.com 등)이 들어 있다 → 값 통째로 가린다
         // (카드가 긴 값을 "…" 로 자르므로 가게 이름과 주소도 낱개로 가린다)
         if (e?.retailer) this.addRetailer(e.retailer);

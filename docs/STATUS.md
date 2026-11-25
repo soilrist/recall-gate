@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `#감독 · 날짜 · 요지` 제목(`##`) 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M4 감독 검수 뒤 보강 — 18/19 조각(M4 2차 검수에서 M4-18 추가) (M4 1차 검수에서 7조각 추가 · M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
+- 마일스톤: M4 감독 검수 뒤 보강 — 19/19 조각 (M4-18 완료)(M4 2차 검수에서 M4-18 추가) (M4 1차 검수에서 7조각 추가 · M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
 - 브랜치: develop
-- 다음 조각: M4-18 제출 그림·가림·폰 화면 마무리
+- 다음 조각: 없음(ROADMAP `[ ]` 0 — 감독 검수 대기)
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 2개(가게는 가짜 라우터 없이 2안 경로 — #0021 · 키 쿠키 — #0025)
@@ -15,6 +15,17 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0064 · 2026-11-26 · M4-18 제출 그림·가림·폰 화면 마무리
+- 계획: M4-18 — 고른 이유: INBOX 처리할 줄 0, ROADMAP 첫 `[ ]`. 파일: site/mask.js·shop/mask.js(사본)·site/eval.js·scripts/shots.mjs·tests/mask.browser.mjs·tests/eval.browser.mjs
+- 한 것: 결과 안 `Model <이름>` 가림(보통말 bike 안 가림) · 보류 그림 입력 `Bike+` · 측정표 그림 = v3 표+Targets 표 한 장(구간 잘라 찍기) · Targets 표 measured·met 한 칸(`0 — met`) · 1·2번 그림 위 잘린 단추 없앰 · captures 재생성
+- 커밋: 이 기록
+- 검사 1층 통과(`node tests/mask.browser.mjs | tail -1` → `MASK OK`; `node tests/eval.browser.mjs | tail -1` → `EVAL PAGE OK`(360px Targets 표 scrollWidth ≤ clientWidth 확인 포함); `node scripts/check_video_script.mjs | tail -1` → `VIDEO SCRIPT OK`; `npm test` → `# pass 41` `# fail 0`; jev 셋 SUPPORTED; 봉인 시험 pass 3 fail 0, `site/data` diff 0) / 2층 해당 없음 / 3층 통과
+- 3층 본 그림: 1-verdict-card(맨 위가 카드, 잘린 단추 없음) · 2-shop-checkout-stopped(첫 확인 뒤 위 단추 sliver 제거 위해 24px 내림, 재촬영 뒤 직접 다시 열지는 못함) · 3-hold(Model ▮▮▮▮, "Exercise Bikes" 보임) · 4-measurements(v3 20/20/6 + Targets 한 장) · mask-shop(세모·간격 있는 새 그림) · eval-mobile(Targets 표 v1·v2·v3 세 칸 다 화면 안)
+- 플레이어 눈: 폰 360px 에서 Targets 표 전부 보임, 가로 스크롤 0
+- 점검한 규칙: Verification · PlayerEye · GitCommit · DataDriven
+- 가정한 것: 없음 / 물은 것: 없음 / INBOX 처리: 해당 줄 없음
+- 다음: ROADMAP `[ ]` 없음 — 감독 검수
 
 ## #감독 · 2026-11-26 · M4 2차 검수 — 시험은 다 통과, 그림에서 1조각(M4-18)
 - 다시 돌려 본 것: 봉인 4개 OK(`eval/` 안) · `npm test` pass 41 fail 0 · `FRESH passed 6 failed 0` · `SPEC OK 7/7` · `DEAD LINKS 0` · `DESCRIPTION NUMBERS OK` · `VIDEO SCRIPT OK` · `CASE 10/10` · `MASK OK`

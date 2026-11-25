@@ -40,9 +40,10 @@ measuredTable(document.getElementById('measured3'), ev3);
 const tBox = document.getElementById('targets');
 tBox.append(
   el('p', tg.note),
-  table(['Goal', 'Target', 'v1 measured', 'v1 met?', 'v2 measured', 'v2 met?', 'v3 measured', 'v3 met?'], tg.rows.map((r) => {
+  table(['Goal', 'Target', 'v1', 'v2', 'v3'], tg.rows.map((r) => {
     const a = ev.counts[r.count_key]; const b = ev2.counts[r.count_key]; const c = ev3.counts[r.count_key];
-    return [r.label, r.target, String(a), a <= r.limit ? 'met' : 'NOT met', String(b), b <= r.limit ? 'met' : 'NOT met', String(c), c <= r.limit ? 'met' : 'NOT met'];
+    const cell = (n) => `${n} — ${n <= r.limit ? 'met' : 'NOT met'}`;
+    return [r.label, r.target, cell(a), cell(b), cell(c)];
   })),
 );
 

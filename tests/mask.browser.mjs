@@ -56,6 +56,20 @@ try {
   await a.waitForTimeout(500);
   assert.equal(await a.locator('.card').getAttribute('data-verdict'), 'RECALL_FOUND', '두 번째 조회');
   console.log('MASK LOOKUP OK');
+  // 1-2) 보류 카드: 모델 비우고 Bike+ — 결과 안 "Model <이름>" 은 가리고 보통말 bike 는 안 가린다
+  const all = JSON.stringify((await Promise.all(['26067', '23201', '21702'].map((n) => readFile(new URL(`./fixtures/cpsc-${n}.json`, import.meta.url), 'utf8')))).flatMap((t) => JSON.parse(t)));
+  const h = await browser.newPage({ viewport: { width: 360, height: 900 } });
+  await h.route('https://www.saferproducts.gov/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: all }));
+  await h.goto('http://127.0.0.1:8081/?mask=1');
+  await h.fill('#brand', 'Peloton'); await h.fill('#product', 'Bike+'); await h.fill('#model', '');
+  await h.keyboard.press('Enter'); await h.waitForSelector('.card');
+  assert.equal(await h.locator('.card').getAttribute('data-verdict'), 'HOLD');
+  const ht = await everything(h);
+  assert.doesNotMatch(ht, /pl0\d/i, `보류 카드에 모델명:\n${ht}`);
+  assert.doesNotMatch(ht, /peloton/i);
+  assert.match(ht, /Model ▮▮▮▮/, 'Model 뒤 이름이 가려져야 함');
+  assert.match(ht, /Exercise Bikes/, '보통말 Bikes 는 보여야 함');
+  console.log('MASK HOLD OK');
   // 2) ?mask 없는 쪽은 그대로
   const b = await lookup('');
   const plain = await everything(b);

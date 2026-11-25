@@ -39,24 +39,27 @@ try {
   let p = await open('http://127.0.0.1:8081/?mask=1', fixture);
   await p.fill('#brand', 'Peloton'); await p.fill('#product', 'Bike+'); await p.fill('#model', 'PL02');
   await p.keyboard.press('Enter'); await p.waitForSelector('.card');
-  await p.locator('.card').scrollIntoViewIfNeeded(); await p.evaluate(() => document.querySelector('.card').scrollIntoView({ block: 'center' }));
+  await p.evaluate(() => { document.querySelector('.card').scrollIntoView({ block: 'start' }); window.scrollBy(0, -16); }); // 위가 잘린 Check 단추 없이 카드부터
   await p.screenshot({ path: out + '1-verdict-card.png' });
   // 2) 가게 결제 멈춤
   p = await open('http://127.0.0.1:8082/?mask=1', fixture);
   await p.click('button[data-id="bike-plus"]'); await p.click('#checkout'); await p.click('#allow');
   await p.waitForSelector('#verdict');
-  await p.evaluate(() => document.querySelector('#verdict').scrollIntoView({ block: 'center' }));
+  await p.evaluate(() => { document.querySelector('#verdict').scrollIntoView({ block: 'center' }); window.scrollBy(0, 24); }); // 위쪽 잘린 단추 없이
   await p.screenshot({ path: out + '2-shop-checkout-stopped.png' });
   // 3) 보류 (모델명 없음)
   p = await open('http://127.0.0.1:8081/?mask=1', all);
-  await p.fill('#brand', 'Peloton'); await p.fill('#product', 'bike'); await p.fill('#model', '');
+  await p.fill('#brand', 'Peloton'); await p.fill('#product', 'Bike+'); await p.fill('#model', '');
   await p.keyboard.press('Enter'); await p.waitForSelector('.card');
   await p.evaluate(() => { document.querySelector('.card').scrollIntoView({ block: 'start' }); window.scrollBy(0, -16); });
   await p.screenshot({ path: out + '3-hold.png' });
   // 4) 측정표
   p = await open('http://127.0.0.1:8081/eval.html?mask=1', fixture);
   await p.waitForSelector('#targets table');
-  await p.screenshot({ path: out + '4-measurements.png' });
+  // v3 표(found 20 · NO_MATCH 20 · held 6)와 Targets 표를 한 장에: 그 구간만 잘라 찍는다
+  const top = await p.evaluate(() => document.querySelector('#measured3').previousElementSibling.previousElementSibling.getBoundingClientRect().top + scrollY);
+  const bottom = await p.evaluate(() => document.querySelector('#targets table').getBoundingClientRect().bottom + scrollY);
+  await p.screenshot({ path: out + '4-measurements.png', fullPage: true, clip: { x: 0, y: top - 8, width: 1280, height: bottom - top + 16 } });
   console.log('SHOTS DONE');
 } finally {
   await browser.close();

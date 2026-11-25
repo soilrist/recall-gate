@@ -32,6 +32,9 @@ try {
     assert.match(await page.locator('#targets').innerText(), /NOT met/);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.equal(overflow, 0, `${w}px 가로 스크롤`);
+    const tw = await page.evaluate(() => { const t = document.querySelector('#targets table'); return [t.scrollWidth, t.clientWidth]; });
+    assert.ok(tw[0] <= tw[1], `${w}px Targets 표가 넘침 ${tw}`);
+    assert.match(await page.locator('#targets').innerText(), /v3[\s\S]*0 — met/);
     await page.screenshot({ path: fileURLToPath(new URL(`../captures/${name}.png`, import.meta.url)), fullPage: true });
     await page.close();
   }
