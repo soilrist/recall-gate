@@ -16,6 +16,11 @@
 
 ---
 
+## #0065 · 2026-11-26 · 할 일 없음 — 감독 검수 대기
+- 계획: INBOX 처리할 줄 0 · `→루프` 열린 줄 0 · ROADMAP `[ ]` 0 · DESIGN 에 조각으로 안 나눈 내용 없음(#0064 가 M4-18 로 마감) → 새 조각 없음
+- 한 것: 없음(코드·문서 변경 없음). 빈 바퀴 대신 `loop/STOP` 을 만들어 멈춘다(PROMPT ④-2-4). 막힘: 사람 답 필요 0개 — 감독 검수/제출 준비 대기
+- 검사: 해당 없음 / 다음: 감독이 검수 뒤 새 조각을 ROADMAP 에 넣거나 INBOX 에 지시를 남기고 루프를 다시 켠다
+
 ## #0064 · 2026-11-26 · M4-18 제출 그림·가림·폰 화면 마무리
 - 계획: M4-18 — 고른 이유: INBOX 처리할 줄 0, ROADMAP 첫 `[ ]`. 파일: site/mask.js·shop/mask.js(사본)·site/eval.js·scripts/shots.mjs·tests/mask.browser.mjs·tests/eval.browser.mjs
 - 한 것: 결과 안 `Model <이름>` 가림(보통말 bike 안 가림) · 보류 그림 입력 `Bike+` · 측정표 그림 = v3 표+Targets 표 한 장(구간 잘라 찍기) · Targets 표 measured·met 한 칸(`0 — met`) · 1·2번 그림 위 잘린 단추 없앰 · captures 재생성
