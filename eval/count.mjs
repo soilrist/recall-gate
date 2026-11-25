@@ -2,7 +2,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 
 const out = [];
-for (const set of ['dev', 'test', 'test2']) {
+for (const set of ['dev', 'test', 'test2', 'test3']) {
   if (!existsSync(new URL(`./items.${set}.json`, import.meta.url))) continue;
   const doc = JSON.parse(readFileSync(new URL(`./items.${set}.json`, import.meta.url)));
   const n = (kind) => doc.items.filter((i) => i.kind === kind).length;

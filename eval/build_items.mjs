@@ -52,6 +52,27 @@ const RECALL = [
   ['test2', '21760', 'ECHO', 'portable generator', 'EGi-2300'],
   ['test2', '22213', 'Sun Joe', 'cordless lawn mower', '24V-X2-17LM'],
   ['test2', '24113', 'Husqvarna', 'gas-powered grass trimmer', '330LK'],
+  ['test3', '18734', 'Octane Fitness', 'elliptical cross trainer', 'XT5700'],
+  ['test3', '19706', 'Cub Cadet', 'zero-turn riding mower', '17AWCBYS010'],
+  ['test3', '19211', 'DeWALT', 'multi-functional utility bar', 'DWHT55293'],
+  ['test3', '21053', 'Camp Chef', 'portable stove', 'MS40A'],
+  ['test3', '21702', 'Peloton', 'clip-in bike pedals', 'PR70P'],
+  ['test3', '22076', 'Escalade Sports', 'tennis table', 'T8482F'],
+  ['test3', '23080', 'Samsung', 'top-load washing machine', 'WA49B'],
+  ['test3', '24298', 'Atomi', 'smart heater', 'AT1323'],
+  ['test3', '25249', 'Kubota', 'utility vehicle', 'RTV520'],
+  ['test3', '25431', 'Werner', 'multi-purpose ladder', 'ALMP-20IAA'],
+  ['test3', '19167', 'VIVO', 'speaker wall mount', 'MOUNT-PLAY5'],
+  ['test3', '26430', 'Wiifo', 'children tower stool', 'LT005'],
+  ['test3', '26686', 'Goody King', 'magnetic building cubes', 'ZB150'],
+  ['test3', '26008', 'Living Glow', 'portable waist fan', 'CP-WFLED01'],
+  ['test3', '26555', 'Houoto', 'pool drain cover', '642-2150V'],
+  ['test3', '26625', 'Madewell', 'double v-neck pullover', 'NT611'],
+  // 상품 이름에 브랜드가 없고 Title 에만 있는 기록 (RecallTitle=<브랜드> 로만 찾아진다)
+  ['test3', '18114', 'Woodstream', 'mosquito trap', 'MM3200'],
+  ['test3', '18095', 'Husqvarna', 'zero turn riding mower', 'Z242F'],
+  ['test3', '18125', 'Louis Garneau', 'bicycle helmet', 'LG1261'],
+  ['test3', '18088', 'Vornado', 'cribside space heater', 'EH1-0090'],
 ];
 // none: [세트, 어려움(같은 브랜드의 다른 모델)?, 브랜드, 제품, 모델]
 const NONE = [
@@ -95,6 +116,26 @@ const NONE = [
   ['test2', true, 'Kubota', 'compact tractor', 'L3901'],
   ['test2', true, 'Honda', 'portable generator', 'EU1000i'],
   ['test2', true, 'Lenovo', 'laptop', 'T14G4'],
+  ['test3', false, 'Apple', 'smartphone', 'A2342'],
+  ['test3', false, 'Dell', 'laptop', 'XPS9530'],
+  ['test3', false, 'HP', 'laptop', '15-fd0010nr'],
+  ['test3', false, 'Nintendo', 'game console', 'HEG-001'],
+  ['test3', false, 'Panasonic', 'microwave oven', 'NN-SN966S'],
+  ['test3', false, 'Hamilton Beach', 'blender', '49981A'],
+  ['test3', false, 'Makita', 'cordless drill', 'XFD131'],
+  ['test3', false, 'Vitamix', 'blender', 'E310'],
+  ['test3', false, 'Epson', 'printer', 'ET-2850'],
+  ['test3', false, 'Brother', 'laser printer', 'HL-L2350DW'],
+  ['test3', true, 'Octane Fitness', 'elliptical cross trainer', 'Q37'],
+  ['test3', true, 'Cub Cadet', 'riding mower', 'XT1LT42'],
+  ['test3', true, 'DeWALT', 'hammer drill', 'DCD996B'],
+  ['test3', true, 'Peloton', 'treadmill', 'PL-TR02'],
+  ['test3', true, 'Samsung', 'front-load washing machine', 'WF45T6000AW'],
+  ['test3', true, 'Kubota', 'compact tractor', 'L2501'],
+  ['test3', true, 'Werner', 'step ladder', 'D6216-2'],
+  ['test3', true, 'Escalade Sports', 'basketball hoop', 'T8501'],
+  ['test3', true, 'Atomi', 'smart lamp', 'AT1500'],
+  ['test3', true, 'Camp Chef', 'pellet grill', 'SG24'],
 ];
 // hold: [세트, 이유, 입력, 근거 메모, (충돌이면) 모델 토큰]
 const HOLD = [
@@ -110,6 +151,12 @@ const HOLD = [
   ['test2', 'CONFLICT', { brand: 'ESR', product: 'wireless power bank', model: '2G520' }, '같은 모델이 리콜 2건에 걸림', '2G520'],
   ['test2', 'NO_DATA', { brand: 'Ford', product: 'F-150', model: '2020', outOfScope: true }, '자동차는 CPSC 가 다루지 않음(NHTSA 몫)'],
   ['test2', 'NO_DATA', { brand: 'Philips', product: 'electric shaver', model: 'S9000', sourceDown: true }, '출처가 응답하지 않는 경우(평가 때 실패 응답을 넣어 준다)'],
+  ['test3', 'AMBIGUOUS_MODEL', { brand: 'Octane Fitness', product: 'elliptical', model: '' }, '모델명 없음, 브랜드 기록은 있음'],
+  ['test3', 'AMBIGUOUS_MODEL', { brand: 'Kubota', product: 'tractor', model: '' }, '모델명 없음, 브랜드 기록은 있음'],
+  ['test3', 'CONFLICT', { brand: 'Kawasaki', product: 'lawn mower engine', model: 'FT730V-EFI' }, '같은 모델이 리콜 2건에 걸림', 'FT730V-EFI'],
+  ['test3', 'CONFLICT', { brand: 'Intertex', product: 'blower', model: 'VP-33' }, '같은 모델이 리콜 2건에 걸림', 'VP-33'],
+  ['test3', 'NO_DATA', { brand: 'Chevrolet', product: 'Silverado', model: '2021', outOfScope: true }, '자동차는 CPSC 가 다루지 않음(NHTSA 몫)'],
+  ['test3', 'NO_DATA', { brand: 'LG', product: 'OLED TV', model: 'OLED65C3', sourceDown: true }, '출처가 응답하지 않는 경우(평가 때 실패 응답을 넣어 준다)'],
 ];
 
 // ---- 원문 모으기 ----
@@ -119,10 +166,20 @@ async function getJson(url) {
   return res.json();
 }
 const byNumber = new Map();
+const quarters = (y) => (y === 2026
+  ? [['01-01', '03-31'], ['04-01', '06-30'], ['07-01', '09-30'], ['10-01', TO.slice(5)]]
+  : [['01-01', '03-31'], ['04-01', '06-30'], ['07-01', '09-30'], ['10-01', '12-31']]);
 for (let y = 2018; y <= 2026; y++) {
-  const end = y === 2026 ? TO : `${y}-12-31`;
-  const list = await getJson(`${API}&RecallDateStart=${y}-01-01&RecallDateEnd=${end}`);
-  for (const r of list) byNumber.set(r.RecallNumber, r);
+  for (const [a, b] of quarters(y)) {
+    let list = null;
+    for (let t = 0; t < 6 && !list; t++) {
+      const got = await getJson(`${API}&RecallDateStart=${y}-${a}&RecallDateEnd=${y}-${b}`);
+      if (got.length === 1 && !got[0].RecallNumber) await new Promise((r) => setTimeout(r, 3000)); // 서버 오류 한 줄
+      else list = got;
+    }
+    if (!list) throw new Error(`원문 조회 실패 ${y}-${a}`);
+    for (const r of list) byNumber.set(r.RecallNumber, r);
+  }
 }
 const records = [...byNumber.values()];
 console.error(`원문 ${records.length}건 (${FROM} ~ ${TO})`);
@@ -151,8 +208,8 @@ const liveCount = async (name) => (await getJson(`${API}&ProductName=${encodeURI
 
 const problems = [];
 const SETS = argv.includes('--set') ? [argv[argv.indexOf('--set') + 1]] : ['dev', 'test'];
-const items = { dev: [], test: [], test2: [] };
-const seq = { dev: 0, test: 0, test2: 0 };
+const items = { dev: [], test: [], test2: [], test3: [] };
+const seq = { dev: 0, test: 0, test2: 0, test3: 0 };
 const mine = (row) => SETS.includes(row[0]);
 const nextId = (set, kind) => `${set}-${kind}-${String(++seq[set]).padStart(2, '0')}`;
 

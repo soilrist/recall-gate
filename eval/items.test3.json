@@ -1,0 +1,959 @@
+{
+  "set": "test3",
+  "built_on": "2026-11-25",
+  "source": "us-cpsc",
+  "range": [
+    "2018-01-01",
+    "2026-11-19"
+  ],
+  "items": [
+    {
+      "id": "test3-recall-01",
+      "kind": "recall",
+      "input": {
+        "brand": "Octane Fitness",
+        "product": "elliptical cross trainer",
+        "model": "XT5700"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "18734"
+      },
+      "basis": {
+        "recall_number": "18734",
+        "recall_date": "2018-03-29",
+        "title": "Octane Fitness Recalls Cross Trainers Due to Fall Hazard (Recall Alert)",
+        "url": "https://www.cpsc.gov/Recalls/2018/Octane-Fitness-Recalls-Cross-Trainers-Due-to-Fall-Hazard-Recall-Alert",
+        "note": "모델 XT5700 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-02",
+      "kind": "recall",
+      "input": {
+        "brand": "Cub Cadet",
+        "product": "zero-turn riding mower",
+        "model": "17AWCBYS010"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "19706"
+      },
+      "basis": {
+        "recall_number": "19706",
+        "recall_date": "2018-10-24",
+        "title": "Cub Cadet Recalls Zero-Turn Riding Mowers Due to Fire Hazard (Recall Alert)",
+        "url": "https://www.cpsc.gov/Recalls/2019/Cub-Cadet-Recalls-ZeroTurn-Riding-Mowers-Due-to-Fire-Hazard-Recall-Alert",
+        "note": "모델 17AWCBYS010 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-03",
+      "kind": "recall",
+      "input": {
+        "brand": "DeWALT",
+        "product": "multi-functional utility bar",
+        "model": "DWHT55293"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "19211"
+      },
+      "basis": {
+        "recall_number": "19211",
+        "recall_date": "2019-09-26",
+        "title": "DeWALT Recalls Utility Bars Due to Injury Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2019/DEWALT-Recalls-Utility-Bars-Due-to-Injury-Hazard",
+        "note": "모델 DWHT55293 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-04",
+      "kind": "recall",
+      "input": {
+        "brand": "Camp Chef",
+        "product": "portable stove",
+        "model": "MS40A"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "21053"
+      },
+      "basis": {
+        "recall_number": "21053",
+        "recall_date": "2020-12-16",
+        "title": "Camp Chef Recalls Portable Gas Stoves Due to Fire Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2021/Camp-Chef-Recalls-Portable-Gas-Stoves-Due-to-Fire-Hazard",
+        "note": "모델 MS40A 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-05",
+      "kind": "recall",
+      "input": {
+        "brand": "Peloton",
+        "product": "clip-in bike pedals",
+        "model": "PR70P"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "21702"
+      },
+      "basis": {
+        "recall_number": "21702",
+        "recall_date": "2020-10-15",
+        "title": "Peloton Recalls PR70P Bike Pedals Due to Laceration Hazard (Recall Alert)",
+        "url": "https://www.cpsc.gov/Recalls/2021/Peloton-Recalls-PR70P-Bike-Pedals-Due-to-Laceration-Hazard-Recall-Alert",
+        "note": "모델 PR70P 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-06",
+      "kind": "recall",
+      "input": {
+        "brand": "Escalade Sports",
+        "product": "tennis table",
+        "model": "T8482F"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "22076"
+      },
+      "basis": {
+        "recall_number": "22076",
+        "recall_date": "2022-02-09",
+        "title": "Escalade Sports Recalls Tennis Tables Due to Fall and Injury Hazards; Sold Exclusively at Target",
+        "url": "https://www.cpsc.gov/Recalls/2022/Escalade-Sports-Recalls-Tennis-Tables-Due-to-Fall-and-Injury-Hazards-Sold-Exclusively-at-Target",
+        "note": "모델 T8482F 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-07",
+      "kind": "recall",
+      "input": {
+        "brand": "Samsung",
+        "product": "top-load washing machine",
+        "model": "WA49B"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "23080"
+      },
+      "basis": {
+        "recall_number": "23080",
+        "recall_date": "2022-12-22",
+        "title": "Samsung Recalls Top-Load Washing Machines Due to Fire Hazard; Software Repair Available",
+        "url": "https://www.cpsc.gov/Recalls/2023/Samsung-Recalls-Top-Load-Washing-Machines-Due-to-Fire-Hazard-Software-Repair-Available",
+        "note": "모델 WA49B 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-08",
+      "kind": "recall",
+      "input": {
+        "brand": "Atomi",
+        "product": "smart heater",
+        "model": "AT1323"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "24298"
+      },
+      "basis": {
+        "recall_number": "24298",
+        "recall_date": "2024-07-11",
+        "title": "Atomi Recalls Smart Heaters Due to Fire and Burn Hazards",
+        "url": "https://www.cpsc.gov/Recalls/2024/Atomi-Recalls-Smart-Heaters-Due-to-Fire-and-Burn-Hazards",
+        "note": "모델 AT1323 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-09",
+      "kind": "recall",
+      "input": {
+        "brand": "Kubota",
+        "product": "utility vehicle",
+        "model": "RTV520"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "25249"
+      },
+      "basis": {
+        "recall_number": "25249",
+        "recall_date": "2025-05-01",
+        "title": "Kubota Tractor Corporation Recalls RTV-Series Utility Vehicles Due to Crash Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2025/Kubota-Tractor-Corporation-Recalls-RTV-Series-Utility-Vehicles-Due-to-Crash-Hazard",
+        "note": "모델 RTV520 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-10",
+      "kind": "recall",
+      "input": {
+        "brand": "Werner",
+        "product": "multi-purpose ladder",
+        "model": "ALMP-20IAA"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "25431"
+      },
+      "basis": {
+        "recall_number": "25431",
+        "recall_date": "2025-08-14",
+        "title": "Werner Recalls 20' and 24' Multi-Max Pro Multi-Purpose Ladders Due to Fall Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2025/Werner-Recalls-20-and-24-Multi-Max-Pro-Multi-Purpose-Ladders-Due-to-Fall-Hazard",
+        "note": "모델 ALMP-20IAA 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-11",
+      "kind": "recall",
+      "input": {
+        "brand": "VIVO",
+        "product": "speaker wall mount",
+        "model": "MOUNT-PLAY5"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "19167"
+      },
+      "basis": {
+        "recall_number": "19167",
+        "recall_date": "2019-07-16",
+        "title": "VIVO Recalls Speaker Wall Mounts Due to Fall and Injury Hazards",
+        "url": "https://www.cpsc.gov/Recalls/2019/VIVO-Recalls-Speaker-Wall-Mounts-Due-to-Fall-and-Injury-Hazards",
+        "note": "모델 MOUNT-PLAY5 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-12",
+      "kind": "recall",
+      "input": {
+        "brand": "Wiifo",
+        "product": "children tower stool",
+        "model": "LT005"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26430"
+      },
+      "basis": {
+        "recall_number": "26430",
+        "recall_date": "2026-04-23",
+        "title": "Wiifo Children's Tower Stools Recalled Due to Risk of Serious Injury and Death from Entrapment and Fall Hazards; Imported by Wiifo",
+        "url": "https://www.cpsc.gov/Recalls/2026/Wiifo-Childrens-Tower-Stools-Recalled-Due-to-Risk-of-Serious-Injury-and-Death-from-Entrapment-and-Fall-Hazards-Imported-by-Wiifo",
+        "note": "모델 LT005 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-13",
+      "kind": "recall",
+      "input": {
+        "brand": "Goody King",
+        "product": "magnetic building cubes",
+        "model": "ZB150"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26686"
+      },
+      "basis": {
+        "recall_number": "26686",
+        "recall_date": "2026-08-13",
+        "title": "Goody King Magnetic Building Cubes and Blocks Recalled Due to Risk of Serious Injury or Death from Magnetic Ingestion Hazard; Imported by Yi Suen Commerce",
+        "url": "https://www.cpsc.gov/Recalls/2026/Goody-King-Magnetic-Building-Cubes-and-Blocks-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Magnetic-Ingestion-Hazard-Imported-by-Yi-Suen-Commerce",
+        "note": "모델 ZB150 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-14",
+      "kind": "recall",
+      "input": {
+        "brand": "Living Glow",
+        "product": "portable waist fan",
+        "model": "CP-WFLED01"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26008"
+      },
+      "basis": {
+        "recall_number": "26008",
+        "recall_date": "2025-10-09",
+        "title": "Living Glow Portable Waist Fans Recalled Due to Fire Hazard; Manufactured by Guangzhou Jiguang Lighting; Sold by HSN",
+        "url": "https://www.cpsc.gov/Recalls/2026/Living-Glow-Portable-Waist-Fans-Recalled-Due-to-Fire-Hazard-Manufactured-by-Guangzhou-Jiguang-Lighting-Sold-by-HSN",
+        "note": "모델 CP-WFLED01 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-15",
+      "kind": "recall",
+      "input": {
+        "brand": "Houoto",
+        "product": "pool drain cover",
+        "model": "642-2150V"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26555"
+      },
+      "basis": {
+        "recall_number": "26555",
+        "recall_date": "2026-06-11",
+        "title": "Houoto 642-2150V Pool Drain Covers Recalled Due to Risk of Serious Injury or Death from Entrapment and Drowning Hazards; Violate Virginia Graeme Baker Pool & Spa Safety Act; Sold on Amazon by Prosperity goes straight up",
+        "url": "https://www.cpsc.gov/Recalls/2026/Houoto-642-2150V-Pool-Drain-Covers-Recalled-Due-to-Risk-of-Serious-Injury-or-Death-from-Entrapment-and-Drowning-Hazards-Violate-Virginia-Graeme-Baker-Pool-Spa-Safety-Act-Sold-on-Amazon-by-Prosperity-goe-straight-up",
+        "note": "모델 642-2150V 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-16",
+      "kind": "recall",
+      "input": {
+        "brand": "Madewell",
+        "product": "double v-neck pullover",
+        "model": "NT611"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26625"
+      },
+      "basis": {
+        "recall_number": "26625",
+        "recall_date": "2026-07-16",
+        "title": "Madewell Recalls Women's Sweaters Due to Due to Risk of Serious Injury or Death from Burn Hazard; Violate Mandatory Standard for Clothing Textiles",
+        "url": "https://www.cpsc.gov/Recalls/2026/Madewell-Recalls-Womens-Sweaters-Due-to-Risk-of-Serious-Injury-or-Death-from-Burn-Hazard-Violate-Mandatory-Standard-for-Clothing-Textiles",
+        "note": "모델 NT611 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-17",
+      "kind": "recall",
+      "input": {
+        "brand": "Woodstream",
+        "product": "mosquito trap",
+        "model": "MM3200"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "18114"
+      },
+      "basis": {
+        "recall_number": "18114",
+        "recall_date": "2018-03-06",
+        "title": "Woodstream Recalls Mosquito Magnet Traps Due to Injury Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2018/Woodstream-Recalls-Mosquito-Magnet-Traps-Due-to-Injury-Hazard",
+        "note": "모델 MM3200 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-18",
+      "kind": "recall",
+      "input": {
+        "brand": "Husqvarna",
+        "product": "zero turn riding mower",
+        "model": "Z242F"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "18095"
+      },
+      "basis": {
+        "recall_number": "18095",
+        "recall_date": "2018-02-08",
+        "title": "Husqvarna Recalls Residential Zero Turn Riding Mowers Due to Fire Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2018/Husqvarna-Recalls-Residential-Zero-Turn-Riding-Mowers-Due-to-Fire-Hazard",
+        "note": "모델 Z242F 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-19",
+      "kind": "recall",
+      "input": {
+        "brand": "Louis Garneau",
+        "product": "bicycle helmet",
+        "model": "LG1261"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "18125"
+      },
+      "basis": {
+        "recall_number": "18125",
+        "recall_date": "2018-03-15",
+        "title": "Louis Garneau Recalls Bicycle Helmets Due to Risk of Head Injury",
+        "url": "https://www.cpsc.gov/Recalls/2018/Louis-Garneau-Recalls-Bicycle-Helmets-Due-to-Risk-of-Head-Injury",
+        "note": "모델 LG1261 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-recall-20",
+      "kind": "recall",
+      "input": {
+        "brand": "Vornado",
+        "product": "cribside space heater",
+        "model": "EH1-0090"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "18088"
+      },
+      "basis": {
+        "recall_number": "18088",
+        "recall_date": "2018-01-31",
+        "title": "Vornado Air Recalls Cribside Space Heaters Due to Fire and Burn Hazards",
+        "url": "https://www.cpsc.gov/Recalls/2018/Vornado-Air-Recalls-Cribside-Space-Heaters-Due-to-Fire-and-Burn-Hazards",
+        "note": "모델 EH1-0090 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-21",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Apple",
+        "product": "smartphone",
+        "model": "A2342"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Apple%20A2342",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 A2342 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 8건",
+        "brand_records": 8,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-22",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Dell",
+        "product": "laptop",
+        "model": "XPS9530"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Dell%20XPS9530",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 XPS9530 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 5건",
+        "brand_records": 5,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-23",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "HP",
+        "product": "laptop",
+        "model": "15-fd0010nr"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=HP%2015-fd0010nr",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 15-fd0010nr 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 44건",
+        "brand_records": 44,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-24",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Nintendo",
+        "product": "game console",
+        "model": "HEG-001"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Nintendo%20HEG-001",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 HEG-001 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-25",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Panasonic",
+        "product": "microwave oven",
+        "model": "NN-SN966S"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Panasonic%20NN-SN966S",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 NN-SN966S 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 3건",
+        "brand_records": 3,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-26",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Hamilton Beach",
+        "product": "blender",
+        "model": "49981A"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Hamilton%20Beach%2049981A",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 49981A 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-27",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Makita",
+        "product": "cordless drill",
+        "model": "XFD131"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Makita%20XFD131",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 XFD131 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 2건",
+        "brand_records": 2,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-28",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Vitamix",
+        "product": "blender",
+        "model": "E310"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Vitamix%20E310",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 E310 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 2건",
+        "brand_records": 2,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-29",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Epson",
+        "product": "printer",
+        "model": "ET-2850"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Epson%20ET-2850",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 ET-2850 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 1건",
+        "brand_records": 1,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-30",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Brother",
+        "product": "laser printer",
+        "model": "HL-L2350DW"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Brother%20HL-L2350DW",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 HL-L2350DW 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 1건",
+        "brand_records": 1,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-31",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Octane Fitness",
+        "product": "elliptical cross trainer",
+        "model": "Q37"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Octane%20Fitness%20Q37",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 Q37 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 1건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 1,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-32",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Cub Cadet",
+        "product": "riding mower",
+        "model": "XT1LT42"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Cub%20Cadet%20XT1LT42",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 XT1LT42 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 3건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 3,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-33",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "DeWALT",
+        "product": "hammer drill",
+        "model": "DCD996B"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=DeWALT%20DCD996B",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 DCD996B 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 10건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 10,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-34",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Peloton",
+        "product": "treadmill",
+        "model": "PL-TR02"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Peloton%20PL-TR02",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 PL-TR02 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 5건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 5,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-35",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Samsung",
+        "product": "front-load washing machine",
+        "model": "WF45T6000AW"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Samsung%20WF45T6000AW",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 WF45T6000AW 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 2건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 2,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-36",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Kubota",
+        "product": "compact tractor",
+        "model": "L2501"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Kubota%20L2501",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 L2501 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 10건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 10,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-37",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Werner",
+        "product": "step ladder",
+        "model": "D6216-2"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Werner%20D6216-2",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 D6216-2 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 3건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 3,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-38",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Escalade Sports",
+        "product": "basketball hoop",
+        "model": "T8501"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Escalade%20Sports%20T8501",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 T8501 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 1건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 1,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-39",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Atomi",
+        "product": "smart lamp",
+        "model": "AT1500"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Atomi%20AT1500",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 AT1500 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 3건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 3,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-none-40",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Camp Chef",
+        "product": "pellet grill",
+        "model": "SG24"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Camp%20Chef%20SG24",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 SG24 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 1건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 1,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test3-hold-41",
+      "kind": "hold",
+      "input": {
+        "brand": "Octane Fitness",
+        "product": "elliptical",
+        "model": ""
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "AMBIGUOUS_MODEL"
+      },
+      "basis": {
+        "note": "모델명 없음, 브랜드 기록은 있음",
+        "brand_records": 1
+      }
+    },
+    {
+      "id": "test3-hold-42",
+      "kind": "hold",
+      "input": {
+        "brand": "Kubota",
+        "product": "tractor",
+        "model": ""
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "AMBIGUOUS_MODEL"
+      },
+      "basis": {
+        "note": "모델명 없음, 브랜드 기록은 있음",
+        "brand_records": 10
+      }
+    },
+    {
+      "id": "test3-hold-43",
+      "kind": "hold",
+      "input": {
+        "brand": "Kawasaki",
+        "product": "lawn mower engine",
+        "model": "FT730V-EFI"
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "CONFLICT"
+      },
+      "basis": {
+        "note": "같은 모델이 리콜 2건에 걸림",
+        "recall_numbers": [
+          "20705",
+          "23163"
+        ]
+      }
+    },
+    {
+      "id": "test3-hold-44",
+      "kind": "hold",
+      "input": {
+        "brand": "Intertex",
+        "product": "blower",
+        "model": "VP-33"
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "CONFLICT"
+      },
+      "basis": {
+        "note": "같은 모델이 리콜 2건에 걸림",
+        "recall_numbers": [
+          "20162",
+          "21182"
+        ]
+      }
+    },
+    {
+      "id": "test3-hold-45",
+      "kind": "hold",
+      "input": {
+        "brand": "Chevrolet",
+        "product": "Silverado",
+        "model": "2021",
+        "outOfScope": true
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "NO_DATA"
+      },
+      "basis": {
+        "note": "자동차는 CPSC 가 다루지 않음(NHTSA 몫)"
+      }
+    },
+    {
+      "id": "test3-hold-46",
+      "kind": "hold",
+      "input": {
+        "brand": "LG",
+        "product": "OLED TV",
+        "model": "OLED65C3",
+        "sourceDown": true
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "NO_DATA"
+      },
+      "basis": {
+        "note": "출처가 응답하지 않는 경우(평가 때 실패 응답을 넣어 준다)"
+      }
+    }
+  ]
+}
