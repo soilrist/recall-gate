@@ -32,6 +32,17 @@ function safeUrl(url) {
   return /^https:\/\/www\.cpsc\.gov\//.test(String(url)) ? String(url) : null;
 }
 
+const LONG = 160; // 이보다 긴 글은 접는다 (대략 두 줄)
+function longCell(doc, v) {
+  const dd = el(doc, 'dd');
+  const text = v || DASH;
+  if (text.length <= LONG) { dd.textContent = text; return dd; }
+  const d = el(doc, 'details');
+  d.append(el(doc, 'summary', {}, `${text.slice(0, LONG).trimEnd()}…`), el(doc, 'p', {}, text));
+  dd.append(d);
+  return dd;
+}
+
 export function renderCard(doc, result) {
   const label = LABELS[result?.verdict] ?? LABELS.HOLD;
   const card = el(doc, 'section', { class: `card ${label.cls}`, 'aria-live': 'polite', 'data-verdict': result?.verdict ?? 'HOLD' });
@@ -53,6 +64,9 @@ export function renderCard(doc, result) {
     add('Units', e.units);
     add('Remedy', e.remedy);
     add('Hazard', e.hazard);
+    for (const [k, v] of [['Product', e.target], ['Reports', e.injury], ['Sold at', e.retailer]]) {
+      box.append(el(doc, 'dt', {}, k), longCell(doc, v));
+    }
     const link = el(doc, 'a', { rel: 'noopener', target: '_blank', class: 'source-link' }, 'Official notice');
     const href = safeUrl(e.url);
     if (href) link.setAttribute('href', href);

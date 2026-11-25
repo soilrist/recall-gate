@@ -52,6 +52,9 @@ export function toEvidence(record) {
     units: product?.NumberOfUnits || null,
     remedy: record?.Remedies?.[0]?.Name || record?.RemedyOptions?.[0]?.Option || null,
     hazard: record?.Hazards?.[0]?.Name || null,
+    target: product?.Description || product?.Name || null, // 이 사례는 Description 이 빈 글 — 모델 이름이 Name 에 있다
+    injury: record?.Injuries?.[0]?.Name || null,
+    retailer: record?.Retailers?.[0]?.Name || null,
     url: record?.URL ?? null,
   };
 }

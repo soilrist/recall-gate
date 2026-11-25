@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-23T16:40:14.630Z",
+  "checked_at": "2026-11-25T07:52:08.599Z",
   "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Peloton",
   "rows": [
     {
@@ -24,8 +24,8 @@
     },
     {
       "label": "대상(모델·일련번호)",
-      "app_value": null,
-      "verdict": "불일치"
+      "app_value": "Peloton Original Series Bike+ Model PL02",
+      "verdict": "일치"
     },
     {
       "label": "위험",
@@ -34,8 +34,8 @@
     },
     {
       "label": "신고",
-      "app_value": null,
-      "verdict": "불일치"
+      "app_value": "Peloton has received three reports of the seat post breaking and detaching from the bike during use, including two reports of injuries due to a fall.",
+      "verdict": "일치"
     },
     {
       "label": "조치",
@@ -44,8 +44,8 @@
     },
     {
       "label": "판매",
-      "app_value": null,
-      "verdict": "불일치"
+      "app_value": "Peloton and Dick's Sporting Goods stores nationwide and online at onepeloton.com, ebay.com, Amazon.com, and Dickssportinggoods.com from January 2020 through April 2025 for about $2,495.",
+      "verdict": "일치"
     },
     {
       "label": "원문 주소",

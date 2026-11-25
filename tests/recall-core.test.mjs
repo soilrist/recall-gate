@@ -72,9 +72,12 @@ test('근거 항목은 응답 값 그대로이고 없는 값은 null', async () 
   const [a] = await load(26067);
   const r = judge({ brand: 'Peloton', model: 'PL02' }, [a], ctx);
   assert.deepEqual(Object.keys(r.evidence[0]),
-    ['recall_number', 'recall_date', 'title', 'units', 'remedy', 'hazard', 'url']);
+    ['recall_number', 'recall_date', 'title', 'units', 'remedy', 'hazard', 'target', 'injury', 'retailer', 'url']);
   assert.equal(r.evidence[0].title, a.Title);
   assert.equal(r.evidence[0].units, a.Products[0].NumberOfUnits);
+  assert.equal(r.evidence[0].injury, a.Injuries?.[0]?.Name || null);
+  assert.equal(r.evidence[0].retailer, a.Retailers?.[0]?.Name || null);
+  assert.equal(r.evidence[0].target, (a.Products[0].Description || a.Products[0].Name || null));
   const bare = judge({ brand: 'P', model: 'PL02' }, [{ RecallNumber: '1', Title: 'PL02 thing' }], ctx);
   assert.equal(bare.evidence[0].url, null);
 });

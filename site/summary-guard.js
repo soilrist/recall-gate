@@ -16,7 +16,7 @@ function numbersIn(text) {
 export function cardNumbers(result) {
   const parts = [result?.reason];
   for (const e of result?.evidence ?? []) {
-    parts.push(e?.recall_number, e?.recall_date, e?.title, e?.units, e?.remedy, e?.hazard);
+    parts.push(e?.recall_number, e?.recall_date, e?.title, e?.units, e?.remedy, e?.hazard, e?.target, e?.injury, e?.retailer);
   }
   return numbersIn(parts.filter((p) => p != null).join(' '));
 }

@@ -23,18 +23,18 @@ const rows = [
   ['날짜', ev.recall_date, ev.recall_date === String(rec.RecallDate).slice(0, 10)],
   ['대수', ev.units, ev.units === prod.NumberOfUnits],
   ['제품 이름', ev.title, has('Original Series Bike+')],
-  ['대상(모델·일련번호)', null, has('PL02')],
+  ['대상(모델·일련번호)', ev.target, has('PL02')],
   ['위험', ev.hazard, ev.hazard === rec.Hazards?.[0]?.Name],
-  ['신고', null, has(rec.Injuries?.[0]?.Name)],
+  ['신고', ev.injury, ev.injury === rec.Injuries?.[0]?.Name],
   ['조치', ev.remedy, has('free repair') && has('stop using')],
-  ['판매', null, has('$2,495')],
+  ['판매', ev.retailer, ev.retailer === rec.Retailers?.[0]?.Name && has('$2,495')],
   ['원문 주소', ev.url, ev.url === rec.URL],
 ].map(([label, app, ok]) => ({ label, app_value: app, verdict: ok ? '일치' : '불일치' }));
 
 // docs/case-facts.md §1 표의 마지막 두 칸을 채운다
 const path = new URL('docs/case-facts.md', root);
 const lines = readFileSync(path, 'utf8').split('\n');
-const cell = (r) => (r.app_value === null ? '카드에 없음(앱이 뽑지 않음)' : '`' + r.app_value.replace(/\|/g, '/') + '`');
+const cell = (r) => (r.app_value == null ? '카드에 없음(앱이 뽑지 않음)' : '`' + r.app_value.replace(/\|/g, '/') + '`');
 for (const r of rows) {
   const i = lines.findIndex((l) => l.startsWith(`| ${r.label} |`));
   if (i < 0) { console.error(`표에 줄 없음: ${r.label}`); process.exit(1); }

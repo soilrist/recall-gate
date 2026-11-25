@@ -38,6 +38,11 @@ try {
   assert.match(await card.innerText(), /This is a lookup, not a safety certification\. Confirm on the official notice\./);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   assert.equal(overflow, 0, '360px 가로 스크롤');
+  const cardText = await card.innerText();
+  for (const k of ['Product', 'Reports', 'Sold at']) assert.match(cardText, new RegExp(`${k}\\n`), `${k} 칸`);
+  assert.match(cardText, /Model PL02/);
+  assert.match(cardText, /seat post breaking/);
+  assert.ok(await card.locator('details').count() >= 1, '긴 글은 details 로 접힘');
   await page.screenshot({ path: fileURLToPath(new URL('../captures/card-recall.png', import.meta.url)), fullPage: true });
   // 보류 3종 (DESIGN §4.2): 각각 다른 입력·출처 상태로 화면을 찍는다
   const all = JSON.stringify(['26067', '23201', '21702'].flatMap((n) => JSON.parse(readFileSync(new URL(`./fixtures/cpsc-${n}.json`, import.meta.url), 'utf8'))));
