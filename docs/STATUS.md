@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `#감독 · 날짜 · 요지` 제목(`##`) 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M4 감독 검수 뒤 보강 — 14/18 조각 (M4 1차 검수에서 7조각 추가 · M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
+- 마일스톤: M4 감독 검수 뒤 보강 — 15/18 조각 (M4 1차 검수에서 7조각 추가 · M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
 - 브랜치: develop
-- 다음 조각: M4-16 (화면 손질과 제출 그림)
+- 다음 조각: M4-17 (글 맞추기 2)
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 2개(가게는 가짜 라우터 없이 2안 경로 — #0021 · 키 쿠키 — #0025)
@@ -15,6 +15,15 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0061 · 2026-11-25 · M4-16 가게 간격·세모 표시·제출 그림 1280×853
+- 계획: M4-16 — 고른 이유: INBOX 처리할 줄 0, ROADMAP 첫 `[ ]`. 파일: shop/index.html·scripts/shots.mjs·제출본/screenshots/*.png
+- 한 것: ① `#gate` 아래 1rem 간격(멈춤 카드와 Pay 단추 분리) ② 가게 판정 낱말 앞에 CSS 로 ▲(리콜)·○(없음)·■(보류) — 글자(textContent)는 그대로라 시험 안 깨짐 ③ `shots.mjs` 를 뷰포트 1280×853·fullPage 끔·카드를 가운데(보류는 카드 맨 위)로 스크롤해 4장 다시 찍음. 네 쪽 모두 `?mask=1` 로 찍어 남의 이름을 가림(§11-3)
+- 커밋: 이 바퀴 `fix(site)` 와 이 기록
+- 검사 1층 통과(`npm test` → `# tests 41 # pass 41 # fail 0` / jev SUPPORTED; `node tests/shop.browser.mjs | tail -2` → `DECLINE OK SHOP OK`, jev 는 NOT_SUPPORTED(표지 낱말뿐이라) / `sips` 로 4장 모두 pixelWidth 1280, pixelHeight 853) / 2층 해당 없음 / 3층 통과 — `제출본/screenshots/1-verdict-card.png`·`2-shop-checkout-stopped.png`·`3-hold.png`·`4-measurements.png` 4장 모두 열어 봄: 판정 낱말·리콜 번호 26067·위험 문장 보임, 가게 카드에 빨간 ▲, 카드와 Pay 단추 사이 간격 있음
+- 플레이어 눈: 4번 그림은 측정표 위쪽만 담김(표 전체는 사이트에서). 모델명 PL02 는 가리지 않음(이름이 아닌 번호)
+- 점검한 규칙: Verification · PlayerEye · GitCommit · Autonomy
+- 다음: M4-17
 
 ## #0060 · 2026-11-25 · M4-15 가림 ?mask=1 빈틈 3가지
 - 계획: M4-15 — 고른 이유: INBOX 처리할 줄 0, ROADMAP 첫 `[ ]`. 파일: site/mask.js·shop/mask.js(사본)·site/eval.js·tests/mask.browser.mjs·tests/card.browser.mjs
