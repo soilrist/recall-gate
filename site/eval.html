@@ -25,8 +25,13 @@
 <p>Official notice: <a href="https://www.cpsc.gov/Recalls/2026/Peloton-Recalls-Original-Series-Bike-Exercise-Bikes-Due-to-Fall-and-Injury-Hazards">Peloton Original Series Bike+ recall (CPSC)</a>.</p>
 <div id="case"></div>
 
-<h2>Measured: the held-out test set</h2>
+<h2>Measured, v1: the first held-out test set</h2>
+<p>Before any fix. Our first run, kept as it was — including the misses.</p>
 <div id="measured"></div>
+
+<h2>Measured, v2: a new held-out test set</h2>
+<p id="v2-note">After two fixes: the matcher now joins up to four neighbouring words (v1 missed a model name split into three pieces), and the test runner now simulates a source outage. v2 uses new items sealed before it was run; v1 was not re-run.</p>
+<div id="measured2"></div>
 
 <h2>Targets (goals, not results)</h2>
 <div id="targets"></div>
@@ -36,14 +41,14 @@
   <li>Answers come only from the official CPSC records, never from our own decision code.</li>
   <li>The set is split into a tuning half and a test half. We tuned only on the tuning half.</li>
   <li>The grading rules and the test items were hashed before the first test run; the run stops if the hash changes.</li>
-  <li>The test set was run once. We did not re-run it after seeing the result.</li>
+  <li>Each test set was run once. We did not re-run either after seeing the result.</li>
 </ul>
 
 <h2>Limits</h2>
 <ul>
   <li>The set is small, so a single item moves the result a lot. Treat it as a sanity check, not a guarantee.</li>
   <li>We only look at US CPSC recalls. A product can be unsafe without a CPSC recall.</li>
-  <li>The misses were not fixed after measuring. One is a model name our matcher splits badly; one is a gap in our test runner, not in the rule.</li>
+  <li>v1 misses (a badly split model name; a gap in our test runner) were fixed afterwards, and only the new v2 set measures the fix. v2 still has one miss, which we have not fixed.</li>
   <li>A comparison against an LLM answering alone has not been run yet.</li>
 </ul>
 <script type="module" src="eval.js"></script>

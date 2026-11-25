@@ -14,6 +14,7 @@ const server = createServer(async (req, res) => {
 }).listen(0);
 const port = server.address().port;
 const ev = JSON.parse(await readFile(join(root, 'data/eval.json'), 'utf8'));
+const ev2 = JSON.parse(await readFile(join(root, 'data/eval2.json'), 'utf8'));
 const browser = await chromium.launch();
 try {
   for (const [name, w, h] of [['eval', 1280, 900], ['eval-mobile', 360, 800]]) {
@@ -23,6 +24,8 @@ try {
     const text = await page.locator('#measured').innerText();
     assert.match(text, new RegExp(`${ev.items} items`));
     assert.equal(await page.locator('#measured tr').count(), 11);
+    assert.match(await page.locator('#measured2').innerText(), new RegExp(`${ev2.items} items`));
+    assert.equal(await page.locator('#measured2 tr').count(), 11);
     assert.match(await page.locator('#targets').innerText(), /NOT met/);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     assert.equal(overflow, 0, `${w}px 가로 스크롤`);

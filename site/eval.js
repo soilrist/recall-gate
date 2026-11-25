@@ -15,7 +15,7 @@ const MEASURE = [
   ['correct_hold', 'Should HOLD: held'], ['hold_wrong_reason', 'Should HOLD: wrong reason'], ['hold_missed', 'Should HOLD: not held'],
 ];
 
-const [ev, cs, tg] = await Promise.all([get('data/eval.json'), get('data/case-26067.json'), get('data/targets.json')]);
+const [ev, ev2, cs, tg] = await Promise.all([get('data/eval.json'), get('data/eval2.json'), get('data/case-26067.json'), get('data/targets.json')]);
 
 const caseBox = document.getElementById('case');
 const matched = cs.rows.filter((r) => r.verdict === '일치').length;
@@ -28,17 +28,18 @@ caseBox.append(
   ])),
 );
 
-const mBox = document.getElementById('measured');
-mBox.append(
-  el('p', `Test set: ${ev.items} items, run once on ${ev.measured_at}. Source: ${ev.source}.`),
-  table(['Outcome', 'Count', 'Items'], MEASURE.map(([k, label]) => [label, String(ev.counts[k]), (ev.names[k] ?? []).join(', ') || '—'])),
+const measuredTable = (box, d) => box.append(
+  el('p', `Test set: ${d.items} items, run once on ${d.measured_at}. Source: ${d.source}.`),
+  table(['Outcome', 'Count', 'Items'], MEASURE.map(([k, label]) => [label, String(d.counts[k]), (d.names[k] ?? []).join(', ') || '—'])),
 );
+measuredTable(document.getElementById('measured'), ev);
+measuredTable(document.getElementById('measured2'), ev2);
 
 const tBox = document.getElementById('targets');
 tBox.append(
   el('p', tg.note),
-  table(['Goal', 'Target', 'Measured', 'Met?'], tg.rows.map((r) => {
-    const v = ev.counts[r.count_key];
-    return [r.label, r.target, String(v), v <= r.limit ? 'met' : 'NOT met'];
+  table(['Goal', 'Target', 'v1 measured', 'v1 met?', 'v2 measured', 'v2 met?'], tg.rows.map((r) => {
+    const a = ev.counts[r.count_key]; const b = ev2.counts[r.count_key];
+    return [r.label, r.target, String(a), a <= r.limit ? 'met' : 'NOT met', String(b), b <= r.limit ? 'met' : 'NOT met'];
   })),
 );
