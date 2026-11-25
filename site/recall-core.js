@@ -5,6 +5,7 @@ export const MIN_MODEL_LENGTH = 3; // DESIGN §6.1 모델 토큰 최소 길이
 export const MAX_FIELD_LENGTH = 80; // DESIGN §6.1 입력 길이
 export const FETCH_TIMEOUT_MS = 8000; // DESIGN §6.1 조회 시간 초과
 export const CPSC_URL = 'https://www.saferproducts.gov/RestWebServices/Recall';
+export const MAX_JOIN_WORDS = 4; // DESIGN §6.1 붙여 보는 이웃 낱말 수
 const SOURCE_ID = 'us-cpsc';
 
 /** 글자를 소문자 낱말 목록으로 쪼갠다 (글자·숫자만). */
@@ -30,7 +31,14 @@ function recordWords(record) {
   }
   const list = words(parts.join(' '));
   const set = new Set(list);
-  for (let i = 0; i + 1 < list.length; i++) set.add(list[i] + list[i + 1]); // "PL 02" 도 "pl02"
+  // "PL 02" 도 "pl02", "EX D112 05" 도 "exd11205" (DESIGN §6.1 이웃 낱말 최대 4개)
+  for (let i = 0; i < list.length; i++) {
+    let joined = list[i];
+    for (let n = 1; n < MAX_JOIN_WORDS && i + n < list.length; n++) {
+      joined += list[i + n];
+      set.add(joined);
+    }
+  }
   return set;
 }
 

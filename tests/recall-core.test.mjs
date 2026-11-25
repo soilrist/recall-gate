@@ -133,3 +133,13 @@ test('checkRecall: 둘 중 하나라도 실패하면 HOLD/NO_DATA', async () => 
   assert.equal(r.verdict, 'HOLD');
   assert.equal(r.reason_code, 'NO_DATA');
 });
+
+test('EX-D112-05 모양(글자·숫자 세 조각)도 기록에서 찾는다', () => {
+  const rec = { RecallNumber: '1', Title: 'Widget recalled', Products: [{ Name: 'Widget EX D112 05 model' }] };
+  assert.equal(judge({ brand: 'Acme', product: 'Widget', model: 'EX-D112-05' }, [rec], ctx).verdict, 'RECALL_FOUND');
+});
+
+test('붙여서 생긴 엉뚱한 낱말로 잘못 잡지 않음', () => {
+  const rec = { RecallNumber: '2', Title: 'Widget recalled', Products: [{ Name: 'Widget EX D112 06 model' }] };
+  assert.equal(judge({ brand: 'Acme', product: 'Widget', model: 'EX-D112-05' }, [rec], ctx).verdict, 'NO_MATCH');
+});
