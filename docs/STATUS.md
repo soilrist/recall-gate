@@ -7,7 +7,7 @@
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
 - 마일스톤: M4 감독 검수 뒤 보강 — 10/11 조각 (M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
 - 브랜치: develop
-- 다음 조각: M4-98
+- 다음 조각: M4-98 (죽은 링크 1 — INBOX 확인 대기)
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 2개(가게는 가짜 라우터 없이 2안 경로 — #0021 · 키 쿠키 — #0025)
@@ -15,6 +15,15 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0054 · 2026-11-25 · M4-98 처음 하는 사람 통 점검 (일부 실패)
+- 계획: M4-98 — 고른 이유: ROADMAP 첫 `[ ]`(INBOX 처리할 줄 0) · `scripts/check_public.mjs`
+- 한 것: 세 명령을 돌림. 새 폴더 점검·스펙은 통과. 공개 점검은 비밀 4건이 Garmin 모델번호 `010-02064`(전화 패턴 오탐)라 허용 목록에 좁게 추가 → 0건. 죽은 링크 1건은 진짜: `deadline-desk-agent.vercel.app` 이 `DEPLOYMENT_DISABLED`(402). 설계 변경이라 INBOX `확인` 으로 넘김. M4-98 은 `[ ]` 로 둠
+- 커밋: 아래 참조
+- 검사: 1층 일부 — `bash scripts/fresh_check.sh | tail -1` 은 `FRESH passed 6 failed 0` · `node scripts/check_spec.mjs | tail -1` → `SPEC OK 7/7` · `node scripts/check_public.mjs` → `SECRET HITS 0` 이나 `DEAD LINKS 1` (종료 코드 1, 실패) / 2층 해당 없음 / 3층 해당 없음
+- 점검한 규칙: Verification, Autonomy
+- 가정한 것(🟡): 상대 사이트 교체는 사람 결정으로 둠(INBOX 확인)
+- 다음: M4-98 재점검 (상대 결정 뒤)
 
 ## #0053 · 2026-11-25 · M4-10 글 맞추기
 - 계획: M4-10 — 고른 이유: ROADMAP 첫 `[ ]`(INBOX 처리할 줄 0) · `제출본/video-script.md`·`devpost-description.md`·`rules-checklist.md`·`README.md`
