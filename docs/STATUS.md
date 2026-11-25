@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `#감독 · 날짜 · 요지` 제목(`##`) 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M4 감독 검수 뒤 보강 — 7/11 조각 (M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
+- 마일스톤: M4 감독 검수 뒤 보강 — 8/11 조각 (M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
 - 브랜치: develop
-- 다음 조각: M4-08
+- 다음 조각: M4-09
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 2개(가게는 가짜 라우터 없이 2안 경로 — #0021 · 키 쿠키 — #0025)
@@ -15,6 +15,15 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0051 · 2026-11-25 · M4-08 녹화용 이름 가림 ?mask=1
+- 계획: M4-08 — 고른 이유: ROADMAP 첫 `[ ]`(INBOX 처리할 줄 0) · `site/mask.js`(+가게용 사본 `shop/mask.js`)·`site/app.js`·`shop/shop.js`·`tests/mask.browser.mjs`
+- 한 것: `?mask=1` 이면 쪽 위에 "Names hidden for this recording", 입력칸 예시 글자를 "e.g. the name on the label" 등으로, 조회 뒤 입력칸 값과 화면 글·원문 주소 속 브랜드·상품·모델·판정 제목 속 이름을 ▮▮▮▮ 로. 두 번째 조회는 쥐고 있는 진짜 값으로 함. 5글자 이상 이름은 `onepeloton.com` 안에서도, 짧은 이름은 낱말 단위로만 가림. 가게는 상품 목록·동의 카드·판정 글 모두. 가게는 다른 출처라 `mask.js` 를 사본으로 둠(고치면 둘 다)
+- 커밋: e4d3359
+- 검사: 1층 통과(`npm test` → `# pass 38` `# fail 0`; `node tests/mask.browser.mjs | tail -1` → `MASK OK`; `node tests/shop.browser.mjs | tail -1` → `SHOP OK`; card 시험 `BROWSER OK` 그대로; jev SUPPORTED) / 2층 해당 없음 / 3층 통과: `captures/mask-lookup.png`·`captures/mask-shop.png` 을 열어 봄 — 이름 자리 ▮▮▮▮, 26067·About 833,000 보임, 가로 스크롤 없음
+- 플레이어 눈: 영상에서 브랜드 이름이 안 보임. 남은 것: 공지 글의 다른 회사 이름(Dick's 등)은 안 가림(브랜드·상품이 아니라서)
+- 점검한 규칙: Verification, PlayerEye, CodingStyle, GitCommit
+- 다음: M4-09
 
 ## #0050 · 2026-11-25 · M4-07 가게 멈춤 카드에 근거 다섯 값
 - 계획: M4-07 — 고른 이유: ROADMAP 첫 `[ ]`(INBOX 처리할 줄 0) · `shop/shop.js`·`shop/index.html`·`tests/shop.browser.mjs` · `captures/shop-gate.png`
