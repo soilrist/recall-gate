@@ -1,12 +1,12 @@
 // 평가 실행기. 봉인(채점 기준·평가용 셋의 해시)이 다르면 아무것도 하지 않고 멈춘다.
-// 사용: node eval/run.mjs --set dev|test [--root <eval 폴더 사본>] [--out <json 경로>]
+// 사용: node eval/run.mjs --set dev|test|test2 [--root <eval 폴더 사본>] [--out <json 경로>]
 // 판정은 site/recall-core.js 의 checkRecall(실제 CPSC 조회). 정답은 items.*.json (build_items.mjs 가 원문으로 정함).
 import { fileURLToPath } from 'node:url';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkSeal } from './seal.mjs';
 import { classify, tally } from './score.mjs';
-import { checkRecall } from '../site/recall-core.js';
+import { runItem, sealFileFor } from './run-item.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : def; };
@@ -14,7 +14,7 @@ const root = opt('--root', fileURLToPath(new URL('.', import.meta.url)));
 const set = opt('--set', 'dev');
 const outPath = opt('--out', null);
 
-const seal = checkSeal(root);
+const seal = checkSeal(root, sealFileFor(set));
 if (!seal.ok) {
   console.error(`SEAL MISMATCH: ${seal.bad.join(', ')}`);
   process.exit(1);
@@ -24,7 +24,7 @@ console.log(`SEAL OK (${set})`);
 const data = JSON.parse(readFileSync(join(root, `items.${set}.json`), 'utf8'));
 const rows = [];
 for (const item of data.items) {
-  const out = await checkRecall(item.input);
+  const out = await runItem(item);
   const result = classify(item, out);
   rows.push({ id: item.id, kind: item.kind, result, verdict: out.verdict, reason_code: out.reason_code, evidence: out.evidence.map((e) => e.recall_number) });
   console.log(`${item.id} ${item.kind} → ${out.verdict}/${out.reason_code} = ${result}`);
