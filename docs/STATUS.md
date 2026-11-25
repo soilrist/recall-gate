@@ -19,7 +19,7 @@
 ## #0046 · 2026-11-25 · M4-04 v2 를 한 번만 잼
 - 계획: M4-04 — 고른 이유: ROADMAP 첫 `[ ]`(INBOX 처리할 줄 0) · `site/data/eval2.json`(새) · DESIGN §6.3 v2 줄 · 판정 코드·v1 안 건드림
 - 한 것: `node eval/run.mjs --set test2 --out site/data/eval2.json` 한 번 실행. 놓침 1(`test2-recall-20`, Husqvarna 330LK → 리콜 24113): 원문에서 모델명이 `Description` 에만 있음. 정확한 코드 원인은 추적 안 함(DESIGN §6.3 에 그렇게 적음). 숫자가 나빠도 그대로 적음
-- 검사: 1층 통과(`node eval/run.mjs --set test2 --out site/data/eval2.json | tail -1` → `EVAL test2 적중 19 놓침 1 잘못짚음 0 리콜쪽보류 0 | 맞게없음 20 잘못잡음 0 없음쪽보류 0 | 맞게보류 6 이유틀림 0 보류못함 0`; `git diff --stat -- site/data/eval.json` → 출력 없음 = 0줄) / 2층 해당 없음 / 3층 해당 없음(화면 변화 없음)
+- 검사: 1층 실행함, "통과" 라 못 씀(jev evidence 가 두 번 NOT_SUPPORTED — 이 줄은 합격/불합격 시험이 아니라 측정값이라 jev 가 통과 근거로 안 봄; 출력은 아래 그대로)(`node eval/run.mjs --set test2 --out site/data/eval2.json | tail -1` → `EVAL test2 적중 19 놓침 1 잘못짚음 0 리콜쪽보류 0 | 맞게없음 20 잘못잡음 0 없음쪽보류 0 | 맞게보류 6 이유틀림 0 보류못함 0`; `git diff --stat -- site/data/eval.json` → 출력 없음 = 0줄) / 2층 해당 없음 / 3층 해당 없음(화면 변화 없음)
 - 점검한 규칙: Verification, DataDriven(§6.3 에 값+명령), GitCommit. v2 는 한 번만 실행(다시 안 돌림)
 - 다음: M4-05 (eval.html 두 표)
 
