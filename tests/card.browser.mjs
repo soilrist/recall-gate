@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../site/', import.meta.url));
-const types = { '.html': 'text/html', '.js': 'text/javascript' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json' };
 const server = createServer(async (req, res) => {
   try {
     const p = req.url.split('?')[0] === '/' ? '/index.html' : req.url.split('?')[0];
@@ -25,6 +25,8 @@ try {
   const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
   await page.route('https://www.saferproducts.gov/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: fixture }));
   await page.goto(`http://127.0.0.1:${port}/`);
+  await page.waitForSelector('#assistant-note:not([hidden])');
+  assert.doesNotMatch(await page.locator('#assistant-note').innerText(), /could not start/, 'assistant 가 켜져야 함');
   await page.fill('#brand', 'Peloton');
   await page.fill('#product', 'Bike+');
   await page.fill('#model', 'PL02');
@@ -73,7 +75,7 @@ try {
   assert.equal(await page.inputValue('#call-url'), `http://127.0.0.1:${port}/recall_gate`);
   await page.focus('#model');
   let reached = false;
-  for (let i = 0; i < 12 && !reached; i++) { await page.keyboard.press('Tab'); reached = await page.evaluate(() => document.activeElement?.id === 'copy-url'); }
+  for (let i = 0; i < 40 && !reached; i++) { await page.keyboard.press('Tab'); reached = await page.evaluate(() => document.activeElement?.id === 'copy-url'); }
   assert.ok(reached, '복사 버튼을 Tab 으로 못 찾음');
   const dp = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await dp.route('https://www.saferproducts.gov/**', (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: fixture }));
