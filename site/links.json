@@ -2,7 +2,7 @@
   "version": 1,
   "networks": {
     "recall_gate": {
-      "deadline_desk": "https://deadline-desk-agent.vercel.app/deadline_desk"
+      "deadline_desk": "https://deadline-desk-agent.pages.dev/deadline_desk"
     }
   }
 }

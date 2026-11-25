@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `#감독 · 날짜 · 요지` 제목(`##`) 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M4 감독 검수 뒤 보강 — 10/18 조각 (M4 1차 검수에서 7조각 추가 · M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
+- 마일스톤: M4 감독 검수 뒤 보강 — 11/18 조각 (M4 1차 검수에서 7조각 추가 · M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
 - 브랜치: develop
-- 다음 조각: M4-11 (상대 주소 교체 — 감독 결정됨)
+- 다음 조각: M4-12 (찾기에 RecallTitle 조회 추가)
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 2개(가게는 가짜 라우터 없이 2안 경로 — #0021 · 키 쿠키 — #0025)
@@ -15,6 +15,13 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0056 · 2026-11-25 · M4-11 상대 주소를 pages.dev 로 교체
+- 계획: M4-11 — 고른 이유: INBOX 처리할 줄 0, ROADMAP 첫 `[ ]`. 파일: site/agent-manifest.json·site/links.json·docs/DESIGN.md·docs/source-check.md
+- 한 것: `deadline-desk-agent.vercel.app` → `deadline-desk-agent.pages.dev` 전부 교체, source-check 에 옮긴 날짜 한 줄. 새 주소 `curl -sI` → `HTTP/2 200`
+- 검사 1층 통과(`npm test` → `# fail 0`, `# pass 38`) / 2층 통과(`DEAD LINKS 0`, `SPEC OK 7/7`; `git grep ... -- site shop | wc -l` → 0; jev SUPPORTED) / 3층 해당 없음(보이는 조각 아님)
+- 점검한 규칙: GitCommit · Verification(실제 출력 인용) · Autonomy(감독 결정된 일)
+- 다음: M4-12
 
 ## #감독 · 2026-11-25 · M4 1차 검수 — 고칠 7조각(M4-11~17)
 - 다시 돌려 본 것: 봉인 RUBRIC·items.test·items.test2 OK(`eval/` 안에서) · `npm test` `# fail 0`(38) · `FRESH passed 6 failed 0` · `SPEC OK 7/7` · `SECRET HITS 0`·`DEAD LINKS 1` · `CASE 10/10` · `DESCRIPTION NUMBERS OK`. `git diff c4f2428 HEAD -- site/recall-core.js` 는 근거 칸 3개 추가뿐, `judge()` 그대로

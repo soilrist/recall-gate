@@ -24,7 +24,9 @@
 
 | 순위 | 후보 | 결과 | 네트워크 이름 | 비고 |
 |---|---|---|---|---|
-| 1 | Deadline Desk `https://deadline-desk-agent.vercel.app/` | HTTP 200, `access-control-allow-origin: *`, application/json, 2,508바이트 | `deadline_desk` (front_man `deadline_desk_assistant`, `linking.exports[0].url` = `deadline_desk`) | 정적 번들, 공개 MCP 없음(`agent_mcp.available:false`) → 브라우저 링크 방식으로만 부른다 |
+| 1 | Deadline Desk `https://deadline-desk-agent.pages.dev/` | HTTP 200, `access-control-allow-origin: *`, application/json, 2,508바이트 | `deadline_desk` (front_man `deadline_desk_assistant`, `linking.exports[0].url` = `deadline_desk`) | 정적 번들, 공개 MCP 없음(`agent_mcp.available:false`) → 브라우저 링크 방식으로만 부른다 |
+
+> 2026-11-25 옮김: Deadline Desk 가 `deadline-desk-agent.vercel.app`(402 DEPLOYMENT_DISABLED) 에서 `deadline-desk-agent.pages.dev` 로 옮겼다. 감독이 manifest 200·CORS `*`·network `deadline_desk`·front_man 그대로 확인. 위 표 1행은 새 주소 기준.
 | 2 | Agent Atlas `https://agent-atlas-phi.vercel.app/` | HTTP 200, `access-control-allow-origin: *`, application/json, 2,464바이트 | `agent_atlas` (front_man `atlas_guide`) | 공개 MCP `/api/mcp` 있음 |
 
 - 둘 다 되므로 1순위 Deadline Desk 를 확정. 상대 매니페스트의 `peer_policy.mode` 는 `closed`·`allowed_peers` 는 자기 출처뿐이라, 상대가 우리를 부르는 것은 허용 목록 밖이다. 우리가 상대를 부르는 쪽(보내기)만 쓴다. 이 부분은 브라우저에서 실제 호출해 본 것이 아니라 매니페스트만 읽은 것 — 실호출은 M2 에서 확인 필요.
