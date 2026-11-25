@@ -3,6 +3,7 @@
 형식: [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) · 버전: [SemVer](https://semver.org/lang/ko/) · 규칙: `docs/conventions/Versioning.md`
 
 ## [Unreleased]
+- 제출 글·README·대본 맞춤 — 규칙은 회차 사이에만 바꿨다는 사실대로, v3(리콜 20/20) 추가, 다른 점 한 문단, 대본 가게·측정표 장면도 `?mask=1`
 - `?mask=1` 빈틈 닫음 — "Sold at" 의 가게 이름·주소도 가리고, `eval.html?mask=1` 도 사례 표 이름을 가림
 - eval.html 에 v3 측정표(새 시험 셋 test3, 한 번만 잼)와 목표표 v3 열 추가
 - 영상 대본·설명 글·README 를 v1→고침→v2 측정에 맞추고, 대본 장면 2 에서 브랜드 이름을 뺌

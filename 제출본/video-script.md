@@ -14,19 +14,19 @@
 - 뜻: 운동용 자전거를 조회한다. 카드가 리콜 발견, 번호 26067, 약 83만 대, 안장 기둥이 부러질 수 있다고 보여 준다. 판정은 모델이 아니라 코드가 한다. 숫자는 전부 CPSC 기록에서 오고 공지 링크가 있다. (브랜드 이름은 말하지도 보이지도 않는다 — 대회 규칙: 남의 상표 금지)
 
 ## Scene 3 (25s) — A shop calls it
-- Screen: 데모 가게 → 결제 누르기 → 동의 창 → 결제가 멈추고 판정 카드가 뜸.
+- Screen: 주소 끝에 `?mask=1` 을 붙인 데모 가게(`shop/index.html?mask=1`) → 결제 누르기 → 동의 창 → 결제가 멈추고 판정 카드가 뜸.
 - Say: Now a different website, a demo shop. At checkout its agent reads our link and asks me for consent. Our network runs in my browser, with the shop's own key. Our site never sees that key. The checkout stops, and the card appears.
 - 뜻: 이제 다른 사이트인 데모 가게. 결제할 때 가게 에이전트가 우리 링크를 읽고 내 동의를 묻는다. 우리 네트워크는 내 브라우저에서 가게 자신의 키로 돈다. 우리 사이트는 그 키를 못 본다. 결제가 멈추고 카드가 뜬다.
 
 ## Scene 4 (20s) — Three verdicts and HOLD
-- Screen: NO_MATCH 카드(회색, "not a safety certification" 문구) → HOLD 카드(호박색, 모델명 없음 또는 둘 이상 일치) → "Proceed anyway / Cancel order" 버튼.
+- Screen: 같은 `?mask=1` 가게 쪽에서 NO_MATCH 카드(회색, "not a safety certification" 문구) → HOLD 카드(호박색, 모델명 없음 또는 둘 이상 일치) → "Proceed anyway / Cancel order" 버튼.
 - Say: There are three answers. Recall found. No match, which is not a safety certificate. And HOLD, when the name is missing, matches two records, or the source is down. Then a person decides: proceed anyway, or cancel.
 - 뜻: 답은 셋. 리콜 발견. 일치 없음(안전 보증 아님). 그리고 보류 — 이름이 없거나 기록 둘에 맞거나 출처가 먹통일 때. 그땐 사람이 계속할지 취소할지 정한다.
 
 ## Scene 5 (20s) — Measured, honestly
-- Screen: 측정표 두 개(`eval.html`): v1 23개 봉인 시험(리콜 9/10, 무리콜 10/10, 보류 2/3) 다음 v2 46개 새 시험(리콜 19/20, 무리콜 20/20, 보류 6/6). `?mask=1` 로 연다.
-- Say: First test, 23 sealed items: nine of ten recalls found, two of three holds. We missed some, so we fixed two causes. Then a new sealed set of 46 items: nineteen of twenty recalls, six of six holds. One recall is still missed. We say that plainly.
-- 뜻: 첫 시험은 봉인한 23개: 리콜 10개 중 9개, 보류 3개 중 2개. 놓친 원인 둘을 고쳤다. 그다음 새로 봉인한 46개: 리콜 20개 중 19개, 보류 6개 중 6개. 리콜 하나는 여전히 놓친다. 그대로 말한다.
+- Screen: 측정표(`eval.html?mask=1`): v1 23개(리콜 9/10, 보류 2/3), v2 46개(리콜 19/20, 보류 6/6), v3 46개(리콜 20/20, 무리콜 20/20, 보류 6/6).
+- Say: We measured three times, each on a new sealed set. First, 23 items: nine of ten recalls found. Then 46 items: nineteen of twenty. The miss had a clear cause, so we fixed it. The third set of 46 found twenty of twenty. These are small samples, not a guarantee.
+- 뜻: 새로 봉인한 셋으로 세 번 쟀다. 첫째 23개: 리콜 10개 중 9개. 둘째 46개: 20개 중 19개. 놓친 원인이 분명해서 고쳤다. 셋째 46개: 20개 중 20개. 작은 표본이라 보증은 아니다.
 
 ## Scene 6 (10s) — Call it
 - Screen: `links.json` 의 recall_gate 한 줄 + 공개 주소.

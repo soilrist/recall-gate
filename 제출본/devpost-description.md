@@ -23,11 +23,11 @@ The worked case is recall 26067: Peloton Original Series Bike+ (model PL02), rec
 - **Code decides, the LLM does not.** `judge()` in `site/recall-core.js` is a pure function over CPSC records. The LLM only helps pick search words and writes an optional plain-language summary. A summary containing a number that is not on the card is hidden.
 - **Called from another origin.** The demo shop runs on a second origin. At checkout its agent reads our `recall_gate` link, asks the person for consent, and our network runs in the visitor's browser with the shop's own router and key. Our site never sees that key; a browser test checks that no key leaves the page (`KEYLEAK OK`).
 - **Real data.** Live queries to the CPSC Recalls API from the visitor's browser. No key is needed for the plain lookup.
-- **Tests.** Unit tests (`npm test`, 38 pass, 0 fail), browser tests for the card, the shop flow and the key-leak check, and a from-scratch check on a fresh copy of the committed files (`FRESH passed 6 failed 0`).
+- **Tests.** Unit tests (`npm test`, 41 pass, 0 fail), browser tests for the card, the shop flow and the key-leak check, and a from-scratch check on a fresh copy of the committed files (`FRESH passed 6 failed 0`).
 
-## Measured accuracy (two sealed test sets, real CPSC queries)
+## Measured accuracy (three sealed test sets, real CPSC queries)
 
-Each set was sealed with a hash before its single run, and the runner stops if the hash differs. The judging rule was not changed after either run.
+Each set was sealed with a hash before its single run, and the runner stops if the hash differs. For every run the rule was fixed before the set was sealed and measured; we changed it only between runs, after looking at the misses.
 
 **v1: 23 items, 2026-11-24**
 
@@ -47,7 +47,17 @@ We did not meet our target (zero missed recalls, every HOLD case held). We then 
 | Products with no recall (20) | 20 correct, 0 false alarms |
 | Should-be-HOLD inputs (6) | 6 held, 0 not held |
 
-One recall is still missed: the model name appears only in the record's description text, not in the product name. We did not fix it, because the set is already opened. The comparison against an LLM alone is not done yet, so we make no claim about it.
+One recall was missed (recall 24113). We found the cause afterwards: the search by brand did not bring the record back, because the record's product name has no brand and the brand appears only in its title. We did not fix it while that set was open.
+
+**v3: 46 new items, 2026-11-25** (after adding a search by recall title; the judging rule itself is unchanged; the set includes 4 records whose product name has no brand)
+
+| | Result |
+|---|---|
+| Recalled products (20) | 20 found, 0 missed, 0 wrong |
+| Products with no recall (20) | 20 correct, 0 false alarms |
+| Should-be-HOLD inputs (6) | 6 held, 0 not held |
+
+Each run is one set measured once, so these are small samples, not a guarantee. The comparison against an LLM alone is not done yet, so we make no claim about it.
 
 ## Design
 
@@ -57,13 +67,22 @@ A calm, government-notice style page: dark navy text on white, one verdict color
 
 A shop agent should not answer "is this recalled?" from memory. Recall Gate is a reusable part: any agentic site adds three lines to its `links.json` and gets a decision with evidence and a source link. The same pattern fits other "check before you act" lookups, but we only built and measured this one source (US CPSC consumer products; not cars, food or drugs).
 
+## What is different
+
+- It checks consumer products as a whole, on the spot, instead of a fixed list of items.
+- When it does not know, it returns one of three HOLD reasons as a decision, not an error or a guess.
+- The payment lock is released only by a person.
+- The sealed test is run once per round, and the numbers above are all of the rounds.
+- Seven of seven spec checks pass, and a browser test shows that no key leaves the page.
+
 ## Quality of the idea
 
 Most agent demos make the model more confident. This one makes the model less free: the verdict, the numbers and the evidence come from code and an official record, and uncertainty becomes an explicit HOLD that hands the decision to a person (the demo shop offers "Proceed anyway" or "Cancel order").
 
 ## Limits (stated plainly)
 
-- One source only; matching is by model words in the record text, so a record that writes the model very differently can be missed (see the miss above).
+- One source only; matching is by model words in the record text, so a record that writes the model very differently can be missed (see the v1 and v2 misses above). v3 had no miss, but it is only 20 recalled items.
+- A lookup now makes up to three CPSC queries; if any one fails the verdict is HOLD, never "no recall".
 - It is a lookup, not a safety certification; confirm on the official notice.
 - The optional chat needs the visitor's own LLM key, kept only in that browser.
 - CPSC's page lists no reuse or attribution terms, so we always show the source link and lookup time and never imply CPSC endorses this site.

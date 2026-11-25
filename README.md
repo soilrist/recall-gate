@@ -72,7 +72,17 @@ v2, 46 new items (2026-11-25, `site/data/eval2.json`, sealed in `eval/SEAL2.txt`
 | Products with no recall (20) | 20 correct, 0 false alarms |
 | Should-be-HOLD inputs (6) | 6 held, 0 not held |
 
-The rule was not changed after either run. The comparison with an LLM alone is not done yet.
+The v2 miss (recall 24113): the record's product name has no brand (the brand is only in its title), so the brand search did not return it. We did not fix it while the set was open.
+
+v3, 46 new items (2026-11-25, `site/data/eval3.json`, sealed in `eval/SEAL3.txt`, after adding a search by recall title in M4-12):
+
+| | Result |
+|---|---|
+| Recalled products (20) | 20 found, 0 missed, 0 wrong |
+| Products with no recall (20) | 20 correct, 0 false alarms |
+| Should-be-HOLD inputs (6) | 6 held, 0 not held |
+
+For each run the rule was fixed before the set was sealed and measured; we changed it only between runs. The comparison with an LLM alone is not done yet.
 
 The same numbers are shown on `site/eval.html`.
 
@@ -104,7 +114,7 @@ Use `127.0.0.1`, not `localhost`: the site and the shop must be two different or
 
 Notes:
 
-- Use `npm test` (38 pass, 0 fail). `node --test tests/` fails on Node 23.
+- Use `npm test` (41 pass, 0 fail). `node --test tests/` fails on Node 23.
 - If ports 8081 or 8082 are in use, the server does not start. Stop the other program first.
 - Browser tests (`tests/*.browser.mjs`) need Playwright: run `npm install` once, then for example `node tests/keyleak.browser.mjs` (last line `KEYLEAK OK`). `node tests/shop.browser.mjs` runs the shop flow (last line `SHOP OK`). These tests start their own servers on 8081 and 8082, so stop `scripts/serve.sh` before running them.
 - `bash scripts/fresh_check.sh` takes only the committed files into a new folder and runs everything from scratch. Its last line is `FRESH passed N failed M`.

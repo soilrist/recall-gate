@@ -9,6 +9,7 @@
 2. 공개 주소 검사 명령 (터미널, 이 폴더에서):
    `node scripts/check_spec.mjs --base <데모 주소> --shop <가게 주소>` → 마지막 줄 `SPEC OK 7/7` 이어야 한다.
 3. 공개 전 점검: `node scripts/check_public.mjs` → `SECRET HITS 0` 이어야 한다.
+4. 공개 주소 링크 점검: `node scripts/check_public.mjs` 출력에 `DEAD LINKS 0` 도 있어야 한다.
 
 ## 1단계 — 주소를 글에 넣기 (10분)
 1. `제출본/devpost-description.md` 7번째 줄 `<DEMO URL — filled in by the submitter>` 를 데모 주소로 바꾼다.
