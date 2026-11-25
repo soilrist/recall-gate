@@ -3,6 +3,7 @@
 형식: [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) · 버전: [SemVer](https://semver.org/lang/ko/) · 규칙: `docs/conventions/Versioning.md`
 
 ## [Unreleased]
+- 영상 대본·설명 글·README 를 v1→고침→v2 측정에 맞추고, 대본 장면 2 에서 브랜드 이름을 뺌
 - 녹화용 이름 가림 `?mask=1` (조회 쪽·가게) — 상품·브랜드 이름을 ▮▮▮▮ 로 바꾸고 번호·숫자는 그대로
 ### Added
 - 영어 `README.md` — 무엇·왜·판정 3종·부르는 법·측정 결과·한계·데이터 출처·로컬 실행

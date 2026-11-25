@@ -9,9 +9,9 @@
 - 뜻: 가게 에이전트는 기억으로 판단하기 쉽다. 이 중고 자전거가 리콜 목록에 있나? 추측하면 안 되고, Recall Gate 가 공식 목록을 먼저 확인한다.
 
 ## Scene 2 (20s) — Lookup
-- Screen: 검색칸에 "Peloton Bike+" 입력 → 판정 카드(RECALL_FOUND, 리콜 26067, 833,000대, 안전 고지 링크).
-- Say: I type Peloton Bike plus. The card says RECALL FOUND. Recall number 26067, about 833,000 units, the seat post can break. The verdict comes from code, not from the model. Every number is from the CPSC record, with a link to the notice.
-- 뜻: "Peloton Bike+" 를 넣는다. 카드가 리콜 발견, 번호 26067, 약 83만 대, 안장 기둥이 부러질 수 있다고 보여 준다. 판정은 모델이 아니라 코드가 한다. 숫자는 전부 CPSC 기록에서 오고 공지 링크가 있다.
+- Screen: 주소창 끝에 `?mask=1` 을 붙인 조회 쪽(위에 "Names hidden for this recording" 한 줄). 검색칸에 사례 브랜드 대신 가려진 값이 들어간 채 판정 카드(RECALL_FOUND, 리콜 26067, 833,000대, 안전 고지 링크). 화면에 브랜드·상품 이름이 보이면 다시 찍는다.
+- Say: I look up an exercise bike. The card says RECALL FOUND. Recall number 26067, about 833,000 units, the seat post can break. The verdict comes from code, not from the model. Every number is from the CPSC record, with a link to the notice.
+- 뜻: 운동용 자전거를 조회한다. 카드가 리콜 발견, 번호 26067, 약 83만 대, 안장 기둥이 부러질 수 있다고 보여 준다. 판정은 모델이 아니라 코드가 한다. 숫자는 전부 CPSC 기록에서 오고 공지 링크가 있다. (브랜드 이름은 말하지도 보이지도 않는다 — 대회 규칙: 남의 상표 금지)
 
 ## Scene 3 (25s) — A shop calls it
 - Screen: 데모 가게 → 결제 누르기 → 동의 창 → 결제가 멈추고 판정 카드가 뜸.
@@ -24,9 +24,9 @@
 - 뜻: 답은 셋. 리콜 발견. 일치 없음(안전 보증 아님). 그리고 보류 — 이름이 없거나 기록 둘에 맞거나 출처가 먹통일 때. 그땐 사람이 계속할지 취소할지 정한다.
 
 ## Scene 5 (20s) — Measured, honestly
-- Screen: 측정표(23개 봉인 시험: 리콜 9/10 발견, 무리콜 10/10 정답, 보류 2/3).
-- Say: We tested 23 sealed items against real CPSC data. Nine of ten recalls found, no false alarms, two of three hold cases held. We missed one recall and one hold case, so we did not meet our target. We say that plainly.
-- 뜻: 봉인한 23개를 실제 CPSC 자료로 시험했다. 리콜 10개 중 9개 발견, 오경보 없음, 보류 3개 중 2개. 리콜 하나와 보류 하나를 놓쳐 목표에는 못 미쳤다. 그대로 말한다.
+- Screen: 측정표 두 개(`eval.html`): v1 23개 봉인 시험(리콜 9/10, 무리콜 10/10, 보류 2/3) 다음 v2 46개 새 시험(리콜 19/20, 무리콜 20/20, 보류 6/6). `?mask=1` 로 연다.
+- Say: First test, 23 sealed items: nine of ten recalls found, two of three holds. We missed some, so we fixed two causes. Then a new sealed set of 46 items: nineteen of twenty recalls, six of six holds. One recall is still missed. We say that plainly.
+- 뜻: 첫 시험은 봉인한 23개: 리콜 10개 중 9개, 보류 3개 중 2개. 놓친 원인 둘을 고쳤다. 그다음 새로 봉인한 46개: 리콜 20개 중 19개, 보류 6개 중 6개. 리콜 하나는 여전히 놓친다. 그대로 말한다.
 
 ## Scene 6 (10s) — Call it
 - Screen: `links.json` 의 recall_gate 한 줄 + 공개 주소.

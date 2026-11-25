@@ -54,7 +54,7 @@ The full guide is the page `site/integrate.html`. The demo shop in `shop/` does 
 
 Numbers are measured, not promised. The scoring rubric and the test items are sealed with a hash (`eval/SEAL.txt`) before the one test run, and `eval/run.mjs` stops if the hash differs.
 
-On the 23 test items (real CPSC queries, 2026-11-24, `site/data/eval.json`):
+v1, 23 test items (real CPSC queries, 2026-11-24, `site/data/eval.json`):
 
 | | Result |
 |---|---|
@@ -62,7 +62,17 @@ On the 23 test items (real CPSC queries, 2026-11-24, `site/data/eval.json`):
 | Products with no recall (10) | 10 correct, 0 false alarms |
 | Should-be-HOLD inputs (3) | 2 held, **1 not held** (`test-hold-23`) |
 
-The target was zero missed recalls and all HOLD cases held, so we did not meet it. The causes are in `docs/DESIGN.md` §6.3: a model name that splits into three pieces is not matched, and the evaluation runner did not simulate a source outage for one item. The rule was not changed after the test run. The comparison with an LLM alone is not done yet.
+The target was zero missed recalls and all HOLD cases held, so we did not meet it. Two causes were fixed afterwards (`docs/DESIGN.md` §6.3): the matcher now joins up to four neighbouring words, and the runner simulates a source outage.
+
+v2, 46 new items (2026-11-25, `site/data/eval2.json`, sealed in `eval/SEAL2.txt`):
+
+| | Result |
+|---|---|
+| Recalled products (20) | 19 found, **1 missed** (`test2-recall-20`), 0 wrong |
+| Products with no recall (20) | 20 correct, 0 false alarms |
+| Should-be-HOLD inputs (6) | 6 held, 0 not held |
+
+The rule was not changed after either run. The comparison with an LLM alone is not done yet.
 
 The same numbers are shown on `site/eval.html`.
 
@@ -94,7 +104,7 @@ Use `127.0.0.1`, not `localhost`: the site and the shop must be two different or
 
 Notes:
 
-- Use `npm test`. `node --test tests/` fails on Node 23.
+- Use `npm test` (38 pass, 0 fail). `node --test tests/` fails on Node 23.
 - If ports 8081 or 8082 are in use, the server does not start. Stop the other program first.
 - Browser tests (`tests/*.browser.mjs`) need Playwright: run `npm install` once, then for example `node tests/keyleak.browser.mjs` (last line `KEYLEAK OK`). `node tests/shop.browser.mjs` runs the shop flow (last line `SHOP OK`). These tests start their own servers on 8081 and 8082, so stop `scripts/serve.sh` before running them.
 - `bash scripts/fresh_check.sh` takes only the committed files into a new folder and runs everything from scratch. Its last line is `FRESH passed N failed M`.

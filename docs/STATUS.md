@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `#감독 · 날짜 · 요지` 제목(`##`) 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M4 감독 검수 뒤 보강 — 9/11 조각 (M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
+- 마일스톤: M4 감독 검수 뒤 보강 — 10/11 조각 (M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
 - 브랜치: develop
-- 다음 조각: M4-10
+- 다음 조각: M4-98
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 2개(가게는 가짜 라우터 없이 2안 경로 — #0021 · 키 쿠키 — #0025)
@@ -15,6 +15,14 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0053 · 2026-11-25 · M4-10 글 맞추기
+- 계획: M4-10 — 고른 이유: ROADMAP 첫 `[ ]`(INBOX 처리할 줄 0) · `제출본/video-script.md`·`devpost-description.md`·`rules-checklist.md`·`README.md`
+- 한 것: 대본 장면 2 는 브랜드 이름을 말·화면 어디서도 빼고 "an exercise bike"+리콜 26067, 화면 주소에 `?mask=1`. 장면 5 는 v1(9/10·2/3)→고친 두 원인→v2(19/20·6/6, 놓침 1)로. 설명 글·README 측정 절을 두 표로, 테스트 수 33→38. 체크리스트 19번 줄 갱신
+- 커밋: 아래 참조
+- 검사: 1층 통과(`node scripts/check_description.mjs | tail -1` → `DESCRIPTION NUMBERS OK`; `node scripts/check_video_script.mjs | tail -1` → `VIDEO SCRIPT OK` (scenes 6 secs 105 words 219); `npm test` → `# pass 38` `# fail 0`; `grep -ci peloton 제출본/video-script.md` → 0) / 2층 해당 없음 / 3층 해당 없음(글만)
+- 점검한 규칙: Verification, GitCommit
+- 다음: M4-98
 
 ## #0052 · 2026-11-25 · M4-09 캡처 서버 형식 고침·스크린샷 다시 찍기
 - 계획: M4-09 — 고른 이유: ROADMAP 첫 `[ ]`(INBOX 처리할 줄 0) · `scripts/shots.mjs`·`tests/card.browser.mjs`·`제출본/screenshots/`

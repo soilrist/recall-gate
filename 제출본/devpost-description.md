@@ -23,11 +23,13 @@ The worked case is recall 26067: Peloton Original Series Bike+ (model PL02), rec
 - **Code decides, the LLM does not.** `judge()` in `site/recall-core.js` is a pure function over CPSC records. The LLM only helps pick search words and writes an optional plain-language summary. A summary containing a number that is not on the card is hidden.
 - **Called from another origin.** The demo shop runs on a second origin. At checkout its agent reads our `recall_gate` link, asks the person for consent, and our network runs in the visitor's browser with the shop's own router and key. Our site never sees that key; a browser test checks that no key leaves the page (`KEYLEAK OK`).
 - **Real data.** Live queries to the CPSC Recalls API from the visitor's browser. No key is needed for the plain lookup.
-- **Tests.** Unit tests (`npm test`, 33 pass, 0 fail), browser tests for the card, the shop flow and the key-leak check, and a from-scratch check on a fresh copy of the committed files (`FRESH passed 6 failed 0`).
+- **Tests.** Unit tests (`npm test`, 38 pass, 0 fail), browser tests for the card, the shop flow and the key-leak check, and a from-scratch check on a fresh copy of the committed files (`FRESH passed 6 failed 0`).
 
-## Measured accuracy (23 sealed test items, real CPSC queries, 2026-11-24)
+## Measured accuracy (two sealed test sets, real CPSC queries)
 
-The rubric and items were sealed with a hash before the single test run, and the runner stops if the hash differs. The rule was not changed after the run.
+Each set was sealed with a hash before its single run, and the runner stops if the hash differs. The judging rule was not changed after either run.
+
+**v1: 23 items, 2026-11-24**
 
 | | Result |
 |---|---|
@@ -35,7 +37,17 @@ The rubric and items were sealed with a hash before the single test run, and the
 | Products with no recall (10) | 10 correct, 0 false alarms |
 | Should-be-HOLD inputs (3) | 2 held, 1 not held |
 
-Our target was zero missed recalls and every HOLD case held, so **we did not meet the target**. One miss is a model name that splits into three pieces (`EX-D112-05`) which the matcher does not join. The not-held case is a gap in our evaluation runner, which did not simulate a source outage. The comparison against an LLM alone is not done yet, so we make no claim about it.
+We did not meet our target (zero missed recalls, every HOLD case held). We then fixed two causes: the matcher now joins up to four neighbouring words, so a model name like `EX-D112-05` is found, and the evaluation runner now simulates a source outage.
+
+**v2: 46 new items, 2026-11-25** (none shares a model with v1; half of the no-recall items are other models of the same brand)
+
+| | Result |
+|---|---|
+| Recalled products (20) | 19 found, 1 missed, 0 wrong |
+| Products with no recall (20) | 20 correct, 0 false alarms |
+| Should-be-HOLD inputs (6) | 6 held, 0 not held |
+
+One recall is still missed: the model name appears only in the record's description text, not in the product name. We did not fix it, because the set is already opened. The comparison against an LLM alone is not done yet, so we make no claim about it.
 
 ## Design
 
