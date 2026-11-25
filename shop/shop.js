@@ -1,5 +1,14 @@
 import { PRODUCTS } from './products.js';
 import { readGateUrl, askGate } from './gate.js';
+import { maskOn, makeMasker, showNote } from './mask.js';
+
+// 녹화용 이름 가림: ?mask=1 일 때만 (화면 글만 바꾼다 — 보내는 값은 그대로).
+const masker = makeMasker();
+const masking = maskOn();
+if (masking) {
+  for (const p of PRODUCTS) masker.add(p.brand, p.product, p.model);
+  showNote();
+}
 
 const $ = (id) => document.getElementById(id);
 const cart = [];
@@ -83,6 +92,7 @@ async function checkout() {
   } catch (error) {
     result = { verdict: 'HOLD', reason: 'Recall Gate could not be reached, so the check is on hold.', evidence: [] };
   }
+  if (masking) masker.addFromResult(result);
   const panel = verdictPanel(result, item);
   $('gate').replaceChildren(panel);
   if (result.verdict === 'NO_MATCH') { $('pay').disabled = false; return; }
@@ -99,3 +109,5 @@ async function checkout() {
 $('checkout').addEventListener('click', checkout);
 $('pay').addEventListener('click', () => { $('paid').hidden = false; $('paid').textContent = 'Demo only: nothing was paid.'; $('pay').disabled = true; });
 drawProducts();
+
+if (masking) masker.watch(document.body);
