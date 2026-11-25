@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `#감독 · 날짜 · 요지` 제목(`##`) 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M4 감독 검수 뒤 보강 — 13/18 조각 (M4 1차 검수에서 7조각 추가 · M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
+- 마일스톤: M4 감독 검수 뒤 보강 — 14/18 조각 (M4 1차 검수에서 7조각 추가 · M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
 - 브랜치: develop
-- 다음 조각: M4-15 (가림 ?mask=1 빈틈)
+- 다음 조각: M4-16 (화면 손질과 제출 그림)
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 2개(가게는 가짜 라우터 없이 2안 경로 — #0021 · 키 쿠키 — #0025)
@@ -15,6 +15,15 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0060 · 2026-11-25 · M4-15 가림 ?mask=1 빈틈 3가지
+- 계획: M4-15 — 고른 이유: INBOX 처리할 줄 0, ROADMAP 첫 `[ ]`. 파일: site/mask.js·shop/mask.js(사본)·site/eval.js·tests/mask.browser.mjs·tests/card.browser.mjs
+- 한 것: ① `addFromResult` 가 "Sold at" 값을 통째로, 카드가 `…` 로 자르므로 가게 이름·주소도 낱개로 가림 ② `eval.html?mask=1` 이 사례 표 브랜드·상품·모델·가게를 가림 ③ 시험 서버에 `.mjs` 추가. 또 `lookup-error.png` 의 "could not start" 는 가짜 recall-core 가 `toEvidence` 등을 안 내보내서였음 → 가짜 모듈 보강
+- 검사 1층 통과(`node tests/mask.browser.mjs | tail -5` → `MASK LOOKUP OK UNMASKED OK MASK SHOP OK MASK EVAL OK MASK OK` / `npm test` → `# pass 41`, `# fail 0` / jev SUPPORTED) / 2층 해당 없음 / 3층 통과 — `captures/mask-lookup.png`(가게 이름 ▮▮▮▮, 도우미 켜짐)·`captures/lookup-error.png`(도우미 정상) 을 열어 봄. mask-shop.png 는 시험이 다시 찍었으나 그림이 같아 변화 없음(안 열어 봄)
+- 플레이어 눈: 녹화 화면에서 남의 이름이 안 보임, 360px 가로 스크롤 0
+- 못 한 것: eval 가림 캡처 파일은 안 만듦(텍스트 시험만)
+- 점검한 규칙: Verification · GitCommit · Autonomy
+- 다음: M4-16
 
 ## #0059 · 2026-11-25 · M4-14 test3 를 한 번만 재고 eval.html 에 v3 표
 - 계획: M4-14 — 고른 이유: INBOX 처리할 줄 0, ROADMAP 첫 `[ ]`. 파일: site/data/eval3.json·site/eval.js·site/eval.html·docs/DESIGN.md(§6.3)·eval/run-item.mjs·tests/eval-source-down.test.mjs·tests/eval.browser.mjs
