@@ -1,4 +1,5 @@
 // Every number on eval.html comes from data/*.json — nothing is typed into the page.
+import { maskOn, makeMasker, showNote } from './mask.js';
 const get = async (p) => (await fetch(p)).json();
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
 const table = (head, rows) => {
@@ -44,3 +45,16 @@ tBox.append(
     return [r.label, r.target, String(a), a <= r.limit ? 'met' : 'NOT met', String(b), b <= r.limit ? 'met' : 'NOT met', String(c), c <= r.limit ? 'met' : 'NOT met'];
   })),
 );
+
+// ?mask=1 (녹화용): 사례 표의 상품·브랜드·가게 이름을 가린다. 번호·숫자·판정은 그대로.
+if (maskOn()) {
+  const masker = makeMasker();
+  const val = (label) => cs.rows.find((r) => r.label === label)?.app_value ?? '';
+  const brand = /^(.+?) Recalls?\b/.exec(val('제품 이름'))?.[1];
+  const target = val('대상(모델·일련번호)');
+  const model = /\bModel (\S+)/.exec(target)?.[1];
+  const product = brand ? target.replace(brand, '').replace(/\s*Model \S+$/, '').trim() : '';
+  masker.add(brand, product, model); masker.addRetailer(val('판매'));
+  showNote();
+  masker.watch(document.body);
+}

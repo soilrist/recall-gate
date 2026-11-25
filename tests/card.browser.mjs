@@ -86,12 +86,14 @@ try {
   await dp.close();
   // 조회가 예외로 끝나도 "Checking…" 에 멈추지 않고 오류 문구가 뜬다 (판정 모듈을 깨뜨려 본다)
   const ep = await browser.newPage({ viewport: { width: 360, height: 800 } });
-  await ep.route('**/recall-core.js', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: 'export async function checkRecall(){ throw new Error("boom"); }' }));
+  await ep.route('**/recall-core.js', (r) => r.fulfill({ status: 200, contentType: 'text/javascript', body: 'export async function checkRecall(){ throw new Error("boom"); } export const toEvidence = () => null; export const CPSC_URL = ""; export const FETCH_TIMEOUT_MS = 1;' }));
   await ep.goto(`http://127.0.0.1:${port}/`);
   await ep.fill('#brand', 'X'); await ep.keyboard.press('Enter');
   await ep.waitForSelector('.error');
   assert.match(await ep.locator('.error').innerText(), /nothing is confirmed/);
   assert.equal(await ep.locator('#check').isDisabled(), false);
+  await ep.waitForTimeout(500);
+  assert.doesNotMatch(await ep.evaluate(() => document.body.innerText), /The chat assistant could not start/);
   await ep.screenshot({ path: fileURLToPath(new URL('../captures/lookup-error.png', import.meta.url)), fullPage: true });
   await ep.close();
   console.log(`BROWSER OK recall=26067 href=${href} overflow=${overflow}`);

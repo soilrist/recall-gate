@@ -28,12 +28,20 @@ export function makeMasker() {
       for (const v of values) { const s = String(v ?? '').trim(); if (s.length >= 2) names.add(s); }
       rebuild();
     },
-    /** 판정 결과 속 이름도 가린다: 제목 "<이름> Recalls …" 의 이름 부분. */
+    /** 판정 결과 속 이름도 가린다: 제목 "<이름> Recalls …" 의 이름 부분, "Sold at" 값 통째. */
     addFromResult(result) {
       for (const e of result?.evidence ?? []) {
         const m = /^(.+?) Recalls?\b/.exec(e?.title ?? '');
         if (m) this.add(m[1]);
+        // "Sold at" 값에는 다른 가게 이름(ebay.com 등)이 들어 있다 → 값 통째로 가린다
+        // (카드가 긴 값을 "…" 로 자르므로 가게 이름과 주소도 낱개로 가린다)
+        if (e?.retailer) this.addRetailer(e.retailer);
       }
+    },
+    addRetailer(value) {
+      const v = String(value);
+      this.add(v, ...(v.match(/[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|co|us)\b/gi) ?? []));
+      this.add(...v.split(/\s+(?:stores|nationwide|online|from)\b/i)[0].split(/\s+and\s+|,\s*/));
     },
     text(s) { return re ? String(s).replace(re, MASK) : String(s); },
     tree(root) {
