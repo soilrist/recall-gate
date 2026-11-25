@@ -161,6 +161,8 @@ CPSC 리콜 번호 **26067** — Peloton Original Series Bike+ (모델 PL02), 20
 | 판정, 평가용 23개 (실제 CPSC 조회, `site/data/eval.json`) | 리콜 있음 10: 적중 9 · 놓침 1(`test-recall-09`) · 잘못 짚음 0 · 보류 0 / 리콜 없음 10: 맞게 없음 10 · 잘못 잡음 0 · 보류 0 / 보류 3: 맞게 보류 2 · 보류 못 함 1(`test-hold-23`) | 2026-11-24 `node eval/run.mjs --set test --out site/data/eval.json` (한 번만 실행) |
 | 목표(§6.2) 대비 | 놓친 리콜 0건 → **못 미침(1건)** · 잘못 잡음 ≤1 → 충족(0) · 보류 6건 중 6 → 평가용은 3건 중 2 → **못 미침** | 같은 실행 |
 | 원인 (측정 뒤 확인, 규칙은 안 고침) | `test-recall-09`: 모델 `EX-D112-05` 가 세 조각(ex·d112·05)으로 쪼개지는데 `recordWords` 는 인접 두 낱말까지만 붙여서 못 찾음. `test-hold-23`: 입력의 `sourceDown:true`(출처 끊김 흉내)를 실행기가 처리하지 않아 실제 조회가 성공함 — 판정 규칙 문제가 아니라 평가 실행기의 빠짐 | 코드 읽기 + `RecallNumber=26161` 원문 |
+| 판정, 새 시험 셋 test2 46개 (v2 — 낱말 4개 붙이기·sourceDown 흉내 고친 뒤, 실제 CPSC 조회, `site/data/eval2.json`) | 리콜 있음 20: 적중 19 · 놓침 1(`test2-recall-20`) · 잘못 짚음 0 · 보류 0 / 리콜 없음 20: 맞게 없음 20 · 잘못 잡음 0 · 보류 0 / 보류 6: 맞게 보류 6 · 이유 틀림 0 · 보류 못 함 0 | 2026-11-25 `node eval/run.mjs --set test2 --out site/data/eval2.json` (한 번만 실행, 규칙은 안 고침) |
+| v2 놓침 원인 (읽기만) | `test2-recall-20` (Husqvarna 330LK, 리콜 24113): CPSC 원문에서 모델 `330LK` 는 `Description` 에만 있고 제품 이름은 `Gas-powered Grass Trimmers`. 코드 경로의 정확한 원인은 이번 바퀴에 추적 안 함 — 규칙 고침은 별도 조각 | `RecallNumber=24113` 원문 |
 | 조정용 23개 (참고) | 적중 10 · 놓침 0 · 맞게 없음 10 · 맞게 보류 3. 조정 중 하나 찾아 고침: 리콜 제품 이름에 브랜드가 없는 기록(Grizzly `G0815 … Planers`)은 브랜드 조회에 안 걸려서, 모델로도 한 번 더 조회해 번호로 합침 | `node eval/run.mjs --set dev` (고친 뒤) |
 | LLM 단독 비교 | 아직 없음 | M2-06 |
 
