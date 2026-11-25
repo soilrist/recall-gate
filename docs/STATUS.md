@@ -2,7 +2,14 @@
 
 > 루프의 기억. **최근 것이 위.** 1200줄 넘으면 감독이 `loop/ctl.sh tidy` 로 오래된 것부터 `docs/archive/STATUS-YYYY-MM-DD.md` 로 옮긴다.
 > 한 바퀴 = 아래 형식 한 덩어리. 검사는 층마다 **통과 / 실패 / 못 함** 중 하나로 (못 한 걸 통과라 쓰지 않는다).
-> **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #0044 · 2026-11-25 · M4-02 sourceDown 흉내 + 세트별 봉인 파일
+> **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `## #0045 · 2026-11-25 · M4-03 새 시험 셋 test2 만들고 봉인
+- 계획: M4-03 — 고른 이유: ROADMAP 첫 `[ ]`(INBOX 처리할 줄 0) · `eval/build_items.mjs`(`--set test2` 추가, 기본 동작 그대로) · `eval/count.mjs` · `eval/items.test2.json`(새) · `eval/SEAL2.txt`(새)
+- 한 것: CPSC 원문 2846건에서 모델명이 한 건에만 나오는 리콜 20건 고름, 무리콜 20(절반은 같은 브랜드의 다른 모델 — 원문·실시간 조회 둘 다 0건 확인), 보류 6(모호×2·충돌×2·자료없음×2: 자동차 범위밖 / sourceDown). 만들기 도구가 정답을 원문으로만 정함. 판정 코드는 안 돌림
+- 검사: 1층 통과(`npm test` → `# pass 38` `# fail 0`; `node eval/count.mjs` → `dev 10/10/3 test 10/10/3 test2 20/20/6`; 겹침 0(dev·test 모델과 비교); `shasum -a 256 -c eval/SEAL2.txt` → `RUBRIC.md: OK` `items.test2.json: OK`; v1 `SEAL.txt` 도 OK) / 2층 해당 없음 / 3층 해당 없음(화면 변화 없음)
+- 점검한 규칙: Verification, CodingStyle, GitCommit. v1 셋·RUBRIC 안 바뀜(git status 에 없음)
+- 다음: M4-04 (v2 를 한 번만 잼)
+
+## #0044 · 2026-11-25 · M4-02 sourceDown 흉내 + 세트별 봉인 파일
 - 계획: M4-02 — 고른 이유: ROADMAP 첫 `[ ]`(INBOX 처리할 줄 0) · `eval/run-item.mjs`(새) · `eval/run.mjs` · `eval/seal.mjs` · `tests/eval-source-down.test.mjs`
 - 한 것: `sourceDown:true` 항목만 실패하는 fetch 로 `checkRecall` 에 넣음 · `checkSeal(root, 봉인파일)` 로 test2 는 `SEAL2.txt`, dev·test 는 `SEAL.txt` 그대로 · 테스트 3개(HOLD/NO_DATA, 일반 항목은 주어진 fetch 사용, 봉인 파일 이름)
 - 검사: 1층 통과(`npm test` → `# pass 38` `# fail 0` — jev SUPPORTED; `cd eval && shasum -a 256 -c SEAL.txt` → `RUBRIC.md: OK` `items.test.json: OK` — jev SUPPORTED; `node eval/run.mjs --set dev | tail -1` → `EVAL dev 적중 10 놓침 0 잘못짚음 0 리콜쪽보류 0 | 맞게없음 10 잘못잡음 0 없음쪽보류 0 | 맞게보류 3 이유틀림 0 보류못함 0`) / 2층 해당 없음 / 3층 해당 없음(화면 변화 없음)
@@ -13,9 +20,9 @@
 ## #감독 · 날짜 · 요지` 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M4 감독 검수 뒤 보강 — 2/11 조각 (M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
+- 마일스톤: M4 감독 검수 뒤 보강 — 3/11 조각 (M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
 - 브랜치: develop
-- 다음 조각: M4-03
+- 다음 조각: M4-04
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 2개(가게는 가짜 라우터 없이 2안 경로 — #0021 · 키 쿠키 — #0025)

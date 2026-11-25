@@ -1,0 +1,959 @@
+{
+  "set": "test2",
+  "built_on": "2026-11-25",
+  "source": "us-cpsc",
+  "range": [
+    "2018-01-01",
+    "2026-11-19"
+  ],
+  "items": [
+    {
+      "id": "test2-recall-01",
+      "kind": "recall",
+      "input": {
+        "brand": "EcoFlow",
+        "product": "portable power station",
+        "model": "EFD310"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "26010"
+      },
+      "basis": {
+        "recall_number": "26010",
+        "recall_date": "2025-10-09",
+        "title": "EcoFlow Technology Recalls Delta Max 2000 Power Stations Due to Risk of Serious Burn Injury and Fire Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2026/EcoFlow-Technology-Recalls-Delta-Max-2000-Power-Stations-Due-to-Risk-of-Serious-Burn-Injury-and-Fire-Hazard",
+        "note": "모델 EFD310 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-02",
+      "kind": "recall",
+      "input": {
+        "brand": "RYOBI",
+        "product": "cordless hedge trimmer",
+        "model": "RY40620VNM"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "25334"
+      },
+      "basis": {
+        "recall_number": "25334",
+        "recall_date": "2025-06-12",
+        "title": "TTI Outdoor Power Equipment Recalls RYOBI 40-Volt 24-Inch Cordless Hedge Trimmers Due to Laceration Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2025/TTI-Outdoor-Power-Equipment-Recalls-RYOBI-40-Volt-24-Inch-Cordless-Hedge-Trimmers-Due-to-Laceration-Hazard",
+        "note": "모델 RY40620VNM 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-03",
+      "kind": "recall",
+      "input": {
+        "brand": "Anker",
+        "product": "power bank",
+        "model": "A1642"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "25011"
+      },
+      "basis": {
+        "recall_number": "25011",
+        "recall_date": "2024-10-17",
+        "title": "Anker Power Banks Recalled Due to Fire and Burn Hazards; Manufactured by Anker Innovations",
+        "url": "https://www.cpsc.gov/Recalls/2025/Anker-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Manufactured-by-Anker-Innovations",
+        "note": "모델 A1642 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-04",
+      "kind": "recall",
+      "input": {
+        "brand": "Lenovo",
+        "product": "USB-C laptop power bank",
+        "model": "PBLG2W"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "24031"
+      },
+      "basis": {
+        "recall_number": "24031",
+        "recall_date": "2023-11-22",
+        "title": "Lenovo Recalls USB-C Laptop Power Banks Due to Fire Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2024/Lenovo-Recalls-USB-C-Laptop-Power-Banks-Due-to-Fire-Hazard",
+        "note": "모델 PBLG2W 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-05",
+      "kind": "recall",
+      "input": {
+        "brand": "Charmast",
+        "product": "power bank",
+        "model": "W1056"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "25072"
+      },
+      "basis": {
+        "recall_number": "25072",
+        "recall_date": "2024-12-19",
+        "title": "Charmast Power Banks Recalled Due to Fire and Burn Hazards; Sold by Charmast Exclusively on Amazon.com",
+        "url": "https://www.cpsc.gov/Recalls/2025/Charmast-Power-Banks-Recalled-Due-to-Fire-and-Burn-Hazards-Sold-by-Charmast-Exclusively-on-Amazon-com",
+        "note": "모델 W1056 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-06",
+      "kind": "recall",
+      "input": {
+        "brand": "Segway Ninebot",
+        "product": "kick scooter",
+        "model": "P100S"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "25052"
+      },
+      "basis": {
+        "recall_number": "25052",
+        "recall_date": "2024-11-21",
+        "title": "Segway Recalls Segway Ninebot P100 KickScooters Due to Fall and Injury Hazards",
+        "url": "https://www.cpsc.gov/Recalls/2025/Segway-Recalls-Segway-Ninebot-P100-KickScooters-Due-to-Fall-and-Injury-Hazards",
+        "note": "모델 P100S 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-07",
+      "kind": "recall",
+      "input": {
+        "brand": "Aiper",
+        "product": "cordless robotic pool cleaner",
+        "model": "ZT6001"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "25187"
+      },
+      "basis": {
+        "recall_number": "25187",
+        "recall_date": "2025-03-20",
+        "title": "Aiper Seagull Pro Cordless Robotic Pool Vacuum Cleaners Recalled Due to Burn and Fire Hazards; Distributed by Shenzhen Aiper Intelligent Co.",
+        "url": "https://www.cpsc.gov/Recalls/2025/Aiper-Seagull-Pro-Cordless-Robotic-Pool-Vacuum-Cleaners-Recalled-Due-to-Burn-and-Fire-Hazards-Distributed-by-Shenzhen-Aiper-Intelligent-Co",
+        "note": "모델 ZT6001 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-08",
+      "kind": "recall",
+      "input": {
+        "brand": "EGO",
+        "product": "cordless brushcutter",
+        "model": "HT2410"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "23212"
+      },
+      "basis": {
+        "recall_number": "23212",
+        "recall_date": "2023-06-01",
+        "title": "Chervon North America Recalls EGO Power+ Cordless Brushless Hedge Trimmers Due to Laceration Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2023/Chervon-North-America-Recalls-EGO-Power-Cordless-Brushless-Hedge-Trimmers-Due-to-Laceration-Hazard",
+        "note": "모델 HT2410 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-09",
+      "kind": "recall",
+      "input": {
+        "brand": "NordicTrack",
+        "product": "adjustable dumbbells",
+        "model": "NTSAW23020"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "24102"
+      },
+      "basis": {
+        "recall_number": "24102",
+        "recall_date": "2024-02-01",
+        "title": "iFIT Recalls NordicTrack 50 LB iSelect Voice-Controlled Adjustable Dumbbells Due to Impact Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2024/iFIT-Recalls-NordicTrack-50-LB-iSelect-Voice-Controlled-Adjustable-Dumbbells-Due-to-Impact-Hazard",
+        "note": "모델 NTSAW23020 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-10",
+      "kind": "recall",
+      "input": {
+        "brand": "SKIL",
+        "product": "lithium-ion battery",
+        "model": "BY8708-00"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "25071"
+      },
+      "basis": {
+        "recall_number": "25071",
+        "recall_date": "2024-12-19",
+        "title": "Chervon North America Recalls SKIL 40V 5.0Ah Lithium-Ion Batteries for SKIL Lawnmowers and Outdoor Tools Due to Fire and Burn Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2025/Chervon-North-America-Recalls-SKIL-40V-50Ah-Lithium-Ion-Batteries-for-SKIL-Lawnmowers-and-Outdoor-Tools-Due-to-Fire-and-Burn-Hazard",
+        "note": "모델 BY8708-00 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-11",
+      "kind": "recall",
+      "input": {
+        "brand": "Hover-1",
+        "product": "hoverboard",
+        "model": "H1-SPFY"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "22135"
+      },
+      "basis": {
+        "recall_number": "22135",
+        "recall_date": "2022-05-19",
+        "title": "DGL Group Recalls Hover-1 Superfly Hoverboards Due to Fall and Injury Hazards",
+        "url": "https://www.cpsc.gov/Recalls/2022/DGL-Group-Recalls-Hover-1-Superfly-Hoverboards-Due-to-Fall-and-Injury-Hazards",
+        "note": "모델 H1-SPFY 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-12",
+      "kind": "recall",
+      "input": {
+        "brand": "Honda",
+        "product": "portable generator",
+        "model": "EU7000is"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "23251"
+      },
+      "basis": {
+        "recall_number": "23251",
+        "recall_date": "2023-08-03",
+        "title": "American Honda Recalls Portable Generators Due to Fire Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2023/American-Honda-Recalls-Portable-Generators-Due-to-Fire-Hazard",
+        "note": "모델 EU7000is 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-13",
+      "kind": "recall",
+      "input": {
+        "brand": "SOWTECH",
+        "product": "espresso machine",
+        "model": "CM6811"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "21762"
+      },
+      "basis": {
+        "recall_number": "21762",
+        "recall_date": "2021-07-08",
+        "title": "LoHi Tech Recalls SOWTECH Espresso Machines Due to Burn Hazard (Recall Alert)",
+        "url": "https://www.cpsc.gov/Recalls/2021/LoHi-Tech-Recalls-SOWTECH-Espresso-Machines-Due-to-Burn-Hazard-Recall-Alert",
+        "note": "모델 CM6811 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-14",
+      "kind": "recall",
+      "input": {
+        "brand": "Crock-Pot",
+        "product": "multi-cooker",
+        "model": "SCCPPC600-V1"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "21035"
+      },
+      "basis": {
+        "recall_number": "21035",
+        "recall_date": "2020-11-24",
+        "title": "Crock-Pot 6-Quart Express Crock Multi-Cookers Recalled by Sunbeam Products Due to Burn Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2021/Crock-Pot-6-Quart-Express-Crock-Multi-Cookers-Recalled-by-Sunbeam-Products-Due-to-Burn-Hazard",
+        "note": "모델 SCCPPC600-V1 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-15",
+      "kind": "recall",
+      "input": {
+        "brand": "Gourmia",
+        "product": "digital toaster oven",
+        "model": "GTF7530"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "27069"
+      },
+      "basis": {
+        "recall_number": "27069",
+        "recall_date": "2026-11-05",
+        "title": "Gourmia Recalls 9-Slice Digital Air Fryer Ovens Due to Burn Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2027/Gourmia-Recalls-9-Slice-Digital-Air-Fryer-Ovens-Due-to-Burn-Hazard",
+        "note": "모델 GTF7530 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-16",
+      "kind": "recall",
+      "input": {
+        "brand": "Kubota",
+        "product": "utility tractor",
+        "model": "MX5400DTC"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "25141"
+      },
+      "basis": {
+        "recall_number": "25141",
+        "recall_date": "2025-02-20",
+        "title": "Kubota Recalls Utility Tractors Due to Crash Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2025/Kubota-Recalls-Utility-Tractors-Due-to-Crash-Hazard",
+        "note": "모델 MX5400DTC 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-17",
+      "kind": "recall",
+      "input": {
+        "brand": "ZLINE",
+        "product": "wall oven",
+        "model": "AWS-30"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "24226"
+      },
+      "basis": {
+        "recall_number": "24226",
+        "recall_date": "2024-05-09",
+        "title": "ZLINE Recalls Built-In Electric Wall Ovens Due to Impact Injury Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2024/ZLINE-Recalls-Built-In-Electric-Wall-Ovens-Due-to-Impact-Injury-Hazard",
+        "note": "모델 AWS-30 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-18",
+      "kind": "recall",
+      "input": {
+        "brand": "ECHO",
+        "product": "portable generator",
+        "model": "EGi-2300"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "21760"
+      },
+      "basis": {
+        "recall_number": "21760",
+        "recall_date": "2021-07-08",
+        "title": "ECHO EGi-2300 Watt Generators Recalled Due to Fire and Burn Hazards; Manufactured by TTI (Recall Alert)",
+        "url": "https://www.cpsc.gov/Recalls/2021/ECHO-EGi-2300-Watt-Generators-Recalled-Due-to-Fire-and-Burn-Hazards-Manufactured-by-TTI-Recall-Alert",
+        "note": "모델 EGi-2300 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-19",
+      "kind": "recall",
+      "input": {
+        "brand": "Sun Joe",
+        "product": "cordless lawn mower",
+        "model": "24V-X2-17LM"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "22213"
+      },
+      "basis": {
+        "recall_number": "22213",
+        "recall_date": "2022-09-01",
+        "title": "Snow Joe Recalls Sun Joe® Cordless Lawn Mowers Due to Laceration Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2022/Snow-Joe-Recalls-Sun-Joe-Cordless-Lawn-Mowers-Due-to-Laceration-Hazard",
+        "note": "모델 24V-X2-17LM 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-recall-20",
+      "kind": "recall",
+      "input": {
+        "brand": "Husqvarna",
+        "product": "gas-powered grass trimmer",
+        "model": "330LK"
+      },
+      "expected": {
+        "verdict": "RECALL_FOUND",
+        "recall_number": "24113"
+      },
+      "basis": {
+        "recall_number": "24113",
+        "recall_date": "2024-02-08",
+        "title": "Husqvarna Recalls Grass Trimmers Due to Fire Hazard",
+        "url": "https://www.cpsc.gov/Recalls/2024/Husqvarna-Recalls-Grass-Trimmers-Due-to-Fire-Hazard",
+        "note": "모델 330LK 이(가) 2018-01-01~2026-11-19 기록 중 이 한 건에만 낱말로 나옴",
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-21",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Breville",
+        "product": "espresso machine",
+        "model": "BES870XL"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Breville%20BES870XL",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 BES870XL 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-22",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Philips",
+        "product": "electric shaver",
+        "model": "S9000"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Philips%20S9000",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 S9000 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 1건",
+        "brand_records": 1,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-23",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "iRobot",
+        "product": "robot vacuum",
+        "model": "i7150"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=iRobot%20i7150",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 i7150 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-24",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Garmin",
+        "product": "smartwatch",
+        "model": "010-02064"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Garmin%20010-02064",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 010-02064 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-25",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "KitchenAid",
+        "product": "stand mixer",
+        "model": "KSM150PSER"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=KitchenAid%20KSM150PSER",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 KSM150PSER 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 2건",
+        "brand_records": 2,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-26",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Canon",
+        "product": "mirrorless camera",
+        "model": "EOSR6"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Canon%20EOSR6",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 EOSR6 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-27",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Bosch",
+        "product": "drill driver",
+        "model": "GSR12V"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Bosch%20GSR12V",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 GSR12V 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 1건",
+        "brand_records": 1,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-28",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Instant Pot",
+        "product": "pressure cooker",
+        "model": "Duo60"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Instant%20Pot%20Duo60",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 Duo60 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-29",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "JBL",
+        "product": "bluetooth speaker",
+        "model": "Flip6"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=JBL%20Flip6",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 Flip6 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-30",
+      "kind": "none",
+      "hard": false,
+      "input": {
+        "brand": "Roku",
+        "product": "streaming stick",
+        "model": "3600R"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Roku%203600R",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 3600R 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 0건",
+        "brand_records": 0,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-31",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "RYOBI",
+        "product": "cordless hedge trimmer",
+        "model": "RY40190"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=RYOBI%20RY40190",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 RY40190 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 3건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 3,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-32",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Anker",
+        "product": "power bank",
+        "model": "A2123"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Anker%20A2123",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 A2123 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 8건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 8,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-33",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Segway Ninebot",
+        "product": "kick scooter",
+        "model": "F40"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Segway%20Ninebot%20F40",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 F40 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 2건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 2,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-34",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Husqvarna",
+        "product": "chainsaw",
+        "model": "550XP"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Husqvarna%20550XP",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 550XP 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 12건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 12,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-35",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Sun Joe",
+        "product": "pressure washer",
+        "model": "SPX3000"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Sun%20Joe%20SPX3000",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 SPX3000 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 1건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 1,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-36",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "EGO",
+        "product": "cordless lawn mower",
+        "model": "LM2135SP"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=EGO%20LM2135SP",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 LM2135SP 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 30건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 30,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-37",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "NordicTrack",
+        "product": "treadmill",
+        "model": "S22i"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=NordicTrack%20S22i",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 S22i 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 2건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 2,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-38",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Kubota",
+        "product": "compact tractor",
+        "model": "L3901"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Kubota%20L3901",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 L3901 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 10건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 10,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-39",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Honda",
+        "product": "portable generator",
+        "model": "EU1000i"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Honda%20EU1000i",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 EU1000i 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 19건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 19,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-none-40",
+      "kind": "none",
+      "hard": true,
+      "input": {
+        "brand": "Lenovo",
+        "product": "laptop",
+        "model": "T14G4"
+      },
+      "expected": {
+        "verdict": "NO_MATCH"
+      },
+      "basis": {
+        "query_url": "https://www.saferproducts.gov/RestWebServices/Recall?format=json&ProductName=Lenovo%20T14G4",
+        "live_result_count": 0,
+        "checked_on": "2026-11-25",
+        "note": "모델 T14G4 은(는) 2018-01-01~2026-11-19 기록 2846건 어디에도 없음. 브랜드 기록 2건(같은 브랜드의 다른 모델이 리콜됨)",
+        "brand_records": 2,
+        "records_scanned": 2846
+      }
+    },
+    {
+      "id": "test2-hold-41",
+      "kind": "hold",
+      "input": {
+        "brand": "Segway",
+        "product": "scooter",
+        "model": ""
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "AMBIGUOUS_MODEL"
+      },
+      "basis": {
+        "note": "모델명 없음, 브랜드 기록은 있음",
+        "brand_records": 5
+      }
+    },
+    {
+      "id": "test2-hold-42",
+      "kind": "hold",
+      "input": {
+        "brand": "Ryobi",
+        "product": "trimmer",
+        "model": ""
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "AMBIGUOUS_MODEL"
+      },
+      "basis": {
+        "note": "모델명 없음, 브랜드 기록은 있음",
+        "brand_records": 3
+      }
+    },
+    {
+      "id": "test2-hold-43",
+      "kind": "hold",
+      "input": {
+        "brand": "Steamfast",
+        "product": "travel steamer",
+        "model": "SF-717"
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "CONFLICT"
+      },
+      "basis": {
+        "note": "같은 모델이 리콜 2건에 걸림",
+        "recall_numbers": [
+          "24050",
+          "23189"
+        ]
+      }
+    },
+    {
+      "id": "test2-hold-44",
+      "kind": "hold",
+      "input": {
+        "brand": "ESR",
+        "product": "wireless power bank",
+        "model": "2G520"
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "CONFLICT"
+      },
+      "basis": {
+        "note": "같은 모델이 리콜 2건에 걸림",
+        "recall_numbers": [
+          "26011",
+          "25437"
+        ]
+      }
+    },
+    {
+      "id": "test2-hold-45",
+      "kind": "hold",
+      "input": {
+        "brand": "Ford",
+        "product": "F-150",
+        "model": "2020",
+        "outOfScope": true
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "NO_DATA"
+      },
+      "basis": {
+        "note": "자동차는 CPSC 가 다루지 않음(NHTSA 몫)"
+      }
+    },
+    {
+      "id": "test2-hold-46",
+      "kind": "hold",
+      "input": {
+        "brand": "Philips",
+        "product": "electric shaver",
+        "model": "S9000",
+        "sourceDown": true
+      },
+      "expected": {
+        "verdict": "HOLD",
+        "reason_code": "NO_DATA"
+      },
+      "basis": {
+        "note": "출처가 응답하지 않는 경우(평가 때 실패 응답을 넣어 준다)"
+      }
+    }
+  ]
+}
