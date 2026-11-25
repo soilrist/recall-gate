@@ -7,7 +7,7 @@
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
 - 마일스톤: M4 감독 검수 뒤 보강 — 11/18 조각 (M4 1차 검수에서 7조각 추가 · M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
 - 브랜치: develop
-- 다음 조각: M4-12 (찾기에 RecallTitle 조회 추가)
+- 다음 조각: M4-13 (새 시험 셋 test3 만들고 봉인)
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 2개(가게는 가짜 라우터 없이 2안 경로 — #0021 · 키 쿠키 — #0025)
@@ -15,6 +15,14 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0057 · 2026-11-25 · M4-12 찾기에 RecallTitle 조회 추가
+- 계획: M4-12 — 고른 이유: INBOX 처리할 줄 0, ROADMAP 첫 `[ ]`. 파일: site/recall-core.js·tests/recall-core.test.mjs·tests/agent-path.test.mjs·docs/DESIGN.md(§4.2·§6.1)
+- 한 것: `buildQueryUrl` 에 필드 인자, `buildQueryUrls` 가 ProductName·RecallTitle·모델 3개를 부름. 테스트 3개 추가(제목에만 브랜드 있는 기록 찾음 / 같은 브랜드 다른 모델은 NO_MATCH / 조회 하나만 실패해도 HOLD·NO_DATA). 기존 두 테스트의 조회 수 2→3
+- 검사 1층 통과(`npm test` → `# pass 41`, `# fail 0` — 실행 출력 위 줄) / 2층 통과(`node eval/run.mjs --set dev | tail -1` → `EVAL dev 적중 10 놓침 0 잘못짚음 0 리콜쪽보류 0 | 맞게없음 10 잘못잡음 0 없음쪽보류 0 | 맞게보류 3 이유틀림 0 보류못함 0`; `git diff c4f2428 -U0 -- site/recall-core.js | grep judge` 는 hunk 머리글 1줄뿐, `judge` 본문 바뀐 줄 0) / 3층 해당 없음
+- 못 한 것: 실제 CPSC 로 24113 을 다시 찾는 확인은 안 함(실제 응답 조각 대신 같은 모양의 만든 기록). v3 측정(M4-14)에서 드러남
+- 점검한 규칙: Verification · Autonomy(🟢 조회 수 3 DESIGN §6.1 에 근거) · GitCommit
+- 다음: M4-13
 
 ## #0056 · 2026-11-25 · M4-11 상대 주소를 pages.dev 로 교체
 - 계획: M4-11 — 고른 이유: INBOX 처리할 줄 0, ROADMAP 첫 `[ ]`. 파일: site/agent-manifest.json·site/links.json·docs/DESIGN.md·docs/source-check.md

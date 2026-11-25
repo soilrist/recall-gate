@@ -126,7 +126,7 @@ test('checkRecall: 모델로도 부르고 번호로 합친다 (브랜드 조회�
   const byModel = [{ RecallNumber: '2', Title: 'Acme Recalls Planers', Products: [{ Name: 'G0815 15" Planers' }] }];
   const fetchImpl = async (url) => { urls.push(String(url)); return { ok: true, json: async () => (/G0815$/.test(url) ? byModel : byBrand) }; };
   const r = await checkRecall({ brand: 'Acme', product: 'planer', model: 'G0815' }, { fetchImpl, now: fixedNow });
-  assert.equal(urls.length, 2);
+  assert.equal(urls.length, 3); // ProductName=브랜드, RecallTitle=브랜드, ProductName=모델
   assert.equal(r.verdict, 'RECALL_FOUND');
   assert.equal(r.evidence[0].recall_number, '2');
 });
@@ -145,4 +145,27 @@ test('EX-D112-05 모양(글자·숫자 세 조각)도 기록에서 찾는다', (
 test('붙여서 생긴 엉뚱한 낱말로 잘못 잡지 않음', () => {
   const rec = { RecallNumber: '2', Title: 'Widget recalled', Products: [{ Name: 'Widget EX D112 06 model' }] };
   assert.equal(judge({ brand: 'Acme', product: 'Widget', model: 'EX-D112-05' }, [rec], ctx).verdict, 'NO_MATCH');
+});
+
+// M4-12: 상품 이름에 브랜드가 없고 제목에만 있는 기록 (v2 놓침 24113 모양)
+const titleOnly = { RecallNumber: '24113', Title: 'Acme Recalls Exercise Bikes', Products: [{ Name: 'Exercise bike', Model: 'EB-9000' }] };
+const otherModel = { RecallNumber: '24114', Title: 'Acme Recalls Treadmills', Products: [{ Name: 'Treadmill', Model: 'TM-5500' }] };
+const byField = (title, name) => async (url) => ({ ok: true, json: async () => (/RecallTitle=/.test(url) ? title : name) });
+
+test('M4-12: 상품 이름에 브랜드가 없는 기록도 RecallTitle 조회로 찾는다', async () => {
+  const r = await checkRecall({ brand: 'Acme', product: 'Exercise bike', model: 'EB-9000' }, { fetchImpl: byField([titleOnly, otherModel], []), now: fixedNow });
+  assert.equal(r.verdict, 'RECALL_FOUND');
+  assert.equal(r.evidence[0].recall_number, '24113');
+});
+test('M4-12: 같은 브랜드의 다른 모델은 RECALL_FOUND 가 아니다', async () => {
+  const r = await checkRecall({ brand: 'Acme', product: 'Exercise bike', model: 'EB-7777' }, { fetchImpl: byField([titleOnly, otherModel], []), now: fixedNow });
+  assert.equal(r.verdict, 'NO_MATCH');
+});
+test('M4-12: 두 조회 중 하나만 실패해도 "리콜 없음" 으로 말하지 않는다', async () => {
+  for (const failing of [/RecallTitle=/, /ProductName=Acme/]) {
+    const fetchImpl = async (url) => (failing.test(url) ? { ok: false, status: 500 } : { ok: true, json: async () => [] });
+    const r = await checkRecall({ brand: 'Acme', product: 'Exercise bike', model: 'EB-9000' }, { fetchImpl, now: fixedNow });
+    assert.equal(r.verdict, 'HOLD');
+    assert.equal(r.reason_code, 'NO_DATA');
+  }
 });

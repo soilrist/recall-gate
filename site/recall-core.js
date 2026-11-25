@@ -117,14 +117,15 @@ export function judge(input, records, context = {}) {
 }
 
 /** 조회 주소. 이름 칸은 브랜드 → 제품 → 모델 순으로 첫 번째 것을 쓴다 (헤더 없는 단순 GET). */
-export function buildQueryUrl(input, base = CPSC_URL) {
+export function buildQueryUrl(input, base = CPSC_URL, field = 'ProductName') {
   const name = [input?.brand, input?.product, input?.model].map((v) => String(v ?? '').trim()).find(Boolean) ?? '';
-  return `${base}?format=json&ProductName=${encodeURIComponent(name.slice(0, MAX_FIELD_LENGTH))}`;
+  return `${base}?format=json&${field}=${encodeURIComponent(name.slice(0, MAX_FIELD_LENGTH))}`;
 }
 
-/** 조회 주소 목록: 브랜드(없으면 제품) 조회 + 모델 조회. 리콜 기록의 제품 이름에 브랜드가 없는 경우(예: "G0815 … Planers")를 건지려고 모델로도 부른다 (M2-05 조정용 셋에서 발견). */
+/** 조회 주소 목록: 브랜드(없으면 제품)의 상품 이름 조회 + 제목 조회 + 모델 조회. 리콜 기록의 제품 이름에 브랜드가 없는 경우(예: "G0815 … Planers")를 건지려고 모델로도 부른다 (M2-05 조정용 셋에서 발견). */
 export function buildQueryUrls(input, base = CPSC_URL) {
-  const urls = [buildQueryUrl(input, base)];
+  // 브랜드는 기록의 상품 이름(ProductName)에 없고 제목(RecallTitle)에만 있는 경우가 있다 (v2 놓침 24113, M4-12)
+  const urls = [buildQueryUrl(input, base), buildQueryUrl(input, base, 'RecallTitle')];
   if (normalizeModel(input?.model)) {
     const byModel = buildQueryUrl({ model: input.model }, base);
     if (!urls.includes(byModel)) urls.push(byModel);
