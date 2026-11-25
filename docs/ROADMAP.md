@@ -71,7 +71,7 @@
 
 ## M4 — 감독 검수 뒤 보강 (합격: 새 봉인 시험을 한 번 더 재서 v1·v2 를 나란히 싣고, 카드가 사례 표 10/10, 영상에 남의 이름이 안 보인다)
 > 감독 결정(2026-11-25): v1 측정값은 **그대로 남긴다**(목표 미달 포함). 고친 규칙은 **새로 만든 v2 셋으로만** 다시 잰다. v1 평가용으로 다시 재지 않는다.
-- [ ] M4-01 `recordWords` 가 세 조각 이상으로 쪼개지는 모델명을 찾게 — 이웃한 낱말을 2개까지만 붙이던 것을 4개까지(값과 근거를 §6.1 에) — 합격: 테스트 "EX-D112-05 모양(글자·숫자 세 조각)" 과 "붙여서 생긴 엉뚱한 낱말로 잘못 잡지 않음" 이 있고 `# fail 0`, `node eval/run.mjs --set dev | tail -1` 이 잘못잡음 0·놓침 0
+- [x] M4-01 `recordWords` 가 세 조각 이상으로 쪼개지는 모델명을 찾게 — 이웃한 낱말을 2개까지만 붙이던 것을 4개까지(값과 근거를 §6.1 에) — 합격: 테스트 "EX-D112-05 모양(글자·숫자 세 조각)" 과 "붙여서 생긴 엉뚱한 낱말로 잘못 잡지 않음" 이 있고 `# fail 0`, `node eval/run.mjs --set dev | tail -1` 이 잘못잡음 0·놓침 0
 - [ ] M4-02 평가 실행기가 `sourceDown:true` 를 흉내 낸다(그 항목만 fetch 를 실패시켜 `checkRecall` 에 넣음) + 봉인 파일을 세트마다 따로(`SEAL.txt` 는 v1 그대로, v2 는 `SEAL2.txt`) — 합격: 가짜 항목 하나로 `HOLD/NO_DATA` 를 확인하는 테스트, `shasum -a 256 -c eval/SEAL.txt` 전부 OK(v1 안 바뀜)
 - [ ] M4-03 새 시험 셋 `eval/items.test2.json` — 리콜 20 / 무리콜 20(절반은 같은 브랜드의 다른 모델) / 보류 6(3종×2). dev·test 와 겹치는 모델 0. `RUBRIC.md` 는 안 고침, `build_items.mjs` 로 만들고 바로 봉인 — 합격: `node eval/count.mjs` 에 `test2 20/20/6`, 겹침 검사 0, `shasum -a 256 -c eval/SEAL2.txt` OK. **이 조각에서는 판정 코드를 돌리지 않는다**
 - [ ] M4-04 v2 를 **한 번만** 잰다 → `site/data/eval2.json`, DESIGN §6.3 에 v2 줄(v1 줄은 그대로). 숫자가 나빠도 그대로 — 합격: `node eval/run.mjs --set test2 --out site/data/eval2.json | tail -1` 이 `EVAL test2` 로 시작, v1 `site/data/eval.json` 의 `git diff --stat` 0줄
