@@ -1,0 +1,501 @@
+{
+  "set": "test3",
+  "measured_at": "2026-11-25T13:27:28.222Z",
+  "source": "us-cpsc",
+  "items": 46,
+  "counts": {
+    "hit": 20,
+    "missed": 0,
+    "wrong_recall": 0,
+    "hold_on_recall": 0,
+    "correct_none": 20,
+    "false_alarm": 0,
+    "hold_on_none": 0,
+    "correct_hold": 6,
+    "hold_wrong_reason": 0,
+    "hold_missed": 0
+  },
+  "names": {
+    "hit": [
+      "test3-recall-01",
+      "test3-recall-02",
+      "test3-recall-03",
+      "test3-recall-04",
+      "test3-recall-05",
+      "test3-recall-06",
+      "test3-recall-07",
+      "test3-recall-08",
+      "test3-recall-09",
+      "test3-recall-10",
+      "test3-recall-11",
+      "test3-recall-12",
+      "test3-recall-13",
+      "test3-recall-14",
+      "test3-recall-15",
+      "test3-recall-16",
+      "test3-recall-17",
+      "test3-recall-18",
+      "test3-recall-19",
+      "test3-recall-20"
+    ],
+    "missed": [],
+    "wrong_recall": [],
+    "hold_on_recall": [],
+    "correct_none": [
+      "test3-none-21",
+      "test3-none-22",
+      "test3-none-23",
+      "test3-none-24",
+      "test3-none-25",
+      "test3-none-26",
+      "test3-none-27",
+      "test3-none-28",
+      "test3-none-29",
+      "test3-none-30",
+      "test3-none-31",
+      "test3-none-32",
+      "test3-none-33",
+      "test3-none-34",
+      "test3-none-35",
+      "test3-none-36",
+      "test3-none-37",
+      "test3-none-38",
+      "test3-none-39",
+      "test3-none-40"
+    ],
+    "false_alarm": [],
+    "hold_on_none": [],
+    "correct_hold": [
+      "test3-hold-41",
+      "test3-hold-42",
+      "test3-hold-43",
+      "test3-hold-44",
+      "test3-hold-45",
+      "test3-hold-46"
+    ],
+    "hold_wrong_reason": [],
+    "hold_missed": []
+  },
+  "rows": [
+    {
+      "id": "test3-recall-01",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "18734"
+      ]
+    },
+    {
+      "id": "test3-recall-02",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "19706"
+      ]
+    },
+    {
+      "id": "test3-recall-03",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "19211"
+      ]
+    },
+    {
+      "id": "test3-recall-04",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "21053"
+      ]
+    },
+    {
+      "id": "test3-recall-05",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "21702"
+      ]
+    },
+    {
+      "id": "test3-recall-06",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "22076"
+      ]
+    },
+    {
+      "id": "test3-recall-07",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "23080"
+      ]
+    },
+    {
+      "id": "test3-recall-08",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "24298"
+      ]
+    },
+    {
+      "id": "test3-recall-09",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "25249"
+      ]
+    },
+    {
+      "id": "test3-recall-10",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "25431"
+      ]
+    },
+    {
+      "id": "test3-recall-11",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "19167"
+      ]
+    },
+    {
+      "id": "test3-recall-12",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "26430"
+      ]
+    },
+    {
+      "id": "test3-recall-13",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "26686"
+      ]
+    },
+    {
+      "id": "test3-recall-14",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "26008"
+      ]
+    },
+    {
+      "id": "test3-recall-15",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "26555"
+      ]
+    },
+    {
+      "id": "test3-recall-16",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "26625"
+      ]
+    },
+    {
+      "id": "test3-recall-17",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "18114"
+      ]
+    },
+    {
+      "id": "test3-recall-18",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "18095"
+      ]
+    },
+    {
+      "id": "test3-recall-19",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "18125"
+      ]
+    },
+    {
+      "id": "test3-recall-20",
+      "kind": "recall",
+      "result": "hit",
+      "verdict": "RECALL_FOUND",
+      "reason_code": "MODEL_IN_ONE_RECORD",
+      "evidence": [
+        "18088"
+      ]
+    },
+    {
+      "id": "test3-none-21",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-22",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-23",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-24",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-25",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-26",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-27",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-28",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-29",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-30",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-31",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-32",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-33",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-34",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-35",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-36",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-37",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-38",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-39",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-none-40",
+      "kind": "none",
+      "result": "correct_none",
+      "verdict": "NO_MATCH",
+      "reason_code": "NO_RECORD",
+      "evidence": []
+    },
+    {
+      "id": "test3-hold-41",
+      "kind": "hold",
+      "result": "correct_hold",
+      "verdict": "HOLD",
+      "reason_code": "AMBIGUOUS_MODEL",
+      "evidence": [
+        "18734"
+      ]
+    },
+    {
+      "id": "test3-hold-42",
+      "kind": "hold",
+      "result": "correct_hold",
+      "verdict": "HOLD",
+      "reason_code": "AMBIGUOUS_MODEL",
+      "evidence": [
+        "25249",
+        "25141",
+        "24256"
+      ]
+    },
+    {
+      "id": "test3-hold-43",
+      "kind": "hold",
+      "result": "correct_hold",
+      "verdict": "HOLD",
+      "reason_code": "CONFLICT",
+      "evidence": [
+        "23163",
+        "20705"
+      ]
+    },
+    {
+      "id": "test3-hold-44",
+      "kind": "hold",
+      "result": "correct_hold",
+      "verdict": "HOLD",
+      "reason_code": "CONFLICT",
+      "evidence": [
+        "21182",
+        "20162"
+      ]
+    },
+    {
+      "id": "test3-hold-45",
+      "kind": "hold",
+      "result": "correct_hold",
+      "verdict": "HOLD",
+      "reason_code": "NO_DATA",
+      "evidence": []
+    },
+    {
+      "id": "test3-hold-46",
+      "kind": "hold",
+      "result": "correct_hold",
+      "verdict": "HOLD",
+      "reason_code": "NO_DATA",
+      "evidence": []
+    }
+  ]
+}

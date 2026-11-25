@@ -21,4 +21,5 @@ test('봉인 파일 이름: v1 은 SEAL.txt, test2 는 SEAL2.txt', () => {
   assert.equal(sealFileFor('dev'), 'SEAL.txt');
   assert.equal(sealFileFor('test'), 'SEAL.txt');
   assert.equal(sealFileFor('test2'), 'SEAL2.txt');
+  assert.equal(sealFileFor('test3'), 'SEAL3.txt');
 });

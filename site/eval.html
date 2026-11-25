@@ -33,6 +33,10 @@
 <p id="v2-note">After two fixes: the matcher now joins up to four neighbouring words (v1 missed a model name split into three pieces), and the test runner now simulates a source outage. v2 uses new items sealed before it was run; v1 was not re-run.</p>
 <div id="measured2"></div>
 
+<h2>Measured, v3: a third held-out test set</h2>
+<p id="v3-note">After one more fix: the lookup now also searches the recall title, because some records have a product name without the brand (v2 missed one for that reason). v3 uses new items sealed before it was run; v1 and v2 were not re-run.</p>
+<div id="measured3"></div>
+
 <h2>Targets (goals, not results)</h2>
 <div id="targets"></div>
 
@@ -41,14 +45,14 @@
   <li>Answers come only from the official CPSC records, never from our own decision code.</li>
   <li>The set is split into a tuning half and a test half. We tuned only on the tuning half.</li>
   <li>The grading rules and the test items were hashed before the first test run; the run stops if the hash changes.</li>
-  <li>Each test set was run once. We did not re-run either after seeing the result.</li>
+  <li>Each test set was run once. We did not re-run any of them after seeing the result.</li>
 </ul>
 
 <h2>Limits</h2>
 <ul>
   <li>The set is small, so a single item moves the result a lot. Treat it as a sanity check, not a guarantee.</li>
   <li>We only look at US CPSC recalls. A product can be unsafe without a CPSC recall.</li>
-  <li>v1 misses (a badly split model name; a gap in our test runner) were fixed afterwards, and only the new v2 set measures the fix. v2 still has one miss, which we have not fixed.</li>
+  <li>v1 misses (a badly split model name; a gap in our test runner) were fixed afterwards, and only the new v2 set measures the fix. v2 had one miss, caused by the brand lookup missing a record whose product name has no brand; v3 measures the fix.</li>
   <li>A comparison against an LLM answering alone has not been run yet.</li>
 </ul>
 <script type="module" src="eval.js"></script>

@@ -15,12 +15,12 @@ const MEASURE = [
   ['correct_hold', 'Should HOLD: held'], ['hold_wrong_reason', 'Should HOLD: wrong reason'], ['hold_missed', 'Should HOLD: not held'],
 ];
 
-const [ev, ev2, cs, tg] = await Promise.all([get('data/eval.json'), get('data/eval2.json'), get('data/case-26067.json'), get('data/targets.json')]);
+const [ev, ev2, ev3, cs, tg] = await Promise.all([get('data/eval.json'), get('data/eval2.json'), get('data/eval3.json'), get('data/case-26067.json'), get('data/targets.json')]);
 
 const caseBox = document.getElementById('case');
 const matched = cs.rows.filter((r) => r.verdict === '일치').length;
 caseBox.append(
-  el('p', `Checked ${cs.checked_at} against the live CPSC API. ${matched} of ${cs.rows.length} rows match the official notice; the rest are shown as "not extracted" because the card does not show that field.`),
+  el('p', `Checked ${cs.checked_at} against the live CPSC API. ${matched} of ${cs.rows.length} rows match the official notice; ${matched < cs.rows.length ? 'the rest are shown as "not extracted" because the card does not show that field.' : 'every row matches.'}`),
   table(['Field', 'Value our app shows', 'Result'], cs.rows.map((r) => [
     CASE_EN[r.label] ?? r.label,
     r.app_value ?? 'not shown on the card',
@@ -34,12 +34,13 @@ const measuredTable = (box, d) => box.append(
 );
 measuredTable(document.getElementById('measured'), ev);
 measuredTable(document.getElementById('measured2'), ev2);
+measuredTable(document.getElementById('measured3'), ev3);
 
 const tBox = document.getElementById('targets');
 tBox.append(
   el('p', tg.note),
-  table(['Goal', 'Target', 'v1 measured', 'v1 met?', 'v2 measured', 'v2 met?'], tg.rows.map((r) => {
-    const a = ev.counts[r.count_key]; const b = ev2.counts[r.count_key];
-    return [r.label, r.target, String(a), a <= r.limit ? 'met' : 'NOT met', String(b), b <= r.limit ? 'met' : 'NOT met'];
+  table(['Goal', 'Target', 'v1 measured', 'v1 met?', 'v2 measured', 'v2 met?', 'v3 measured', 'v3 met?'], tg.rows.map((r) => {
+    const a = ev.counts[r.count_key]; const b = ev2.counts[r.count_key]; const c = ev3.counts[r.count_key];
+    return [r.label, r.target, String(a), a <= r.limit ? 'met' : 'NOT met', String(b), b <= r.limit ? 'met' : 'NOT met', String(c), c <= r.limit ? 'met' : 'NOT met'];
   })),
 );

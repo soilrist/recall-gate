@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `#감독 · 날짜 · 요지` 제목(`##`) 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M4 감독 검수 뒤 보강 — 12/18 조각 (M4 1차 검수에서 7조각 추가 · M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
+- 마일스톤: M4 감독 검수 뒤 보강 — 13/18 조각 (M4 1차 검수에서 7조각 추가 · M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
 - 브랜치: develop
-- 다음 조각: M4-14 (test3 를 한 번만 잼)
+- 다음 조각: M4-15 (가림 ?mask=1 빈틈)
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 2개(가게는 가짜 라우터 없이 2안 경로 — #0021 · 키 쿠키 — #0025)
@@ -15,6 +15,16 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0059 · 2026-11-25 · M4-14 test3 를 한 번만 재고 eval.html 에 v3 표
+- 계획: M4-14 — 고른 이유: INBOX 처리할 줄 0, ROADMAP 첫 `[ ]`. 파일: site/data/eval3.json·site/eval.js·site/eval.html·docs/DESIGN.md(§6.3)·eval/run-item.mjs·tests/eval-source-down.test.mjs·tests/eval.browser.mjs
+- 한 것: `node eval/run.mjs --set test3 --out site/data/eval3.json` 한 번 실행(규칙 안 고침, 다시 안 돌림). 숫자가 좋게 나왔어도 그대로 적음. DESIGN §6.3 에 v3 줄, eval.html 에 v3 표·목표표 v3 열, 사례 표 "not extracted" 문장은 안 맞는 줄이 있을 때만 보이게. 한계 문장은 v2 놓침 원인(브랜드 조회가 기록을 못 가져옴)과 v3 측정으로 고침
+- 발견한 빠짐: 실행기 `sealFileFor` 가 test3 에 SEAL.txt 를 봐서 이번 실행의 `SEAL OK (test3)` 는 test3 셋을 확인하지 않았다. 실행 뒤 `shasum -a 256 -c SEAL.txt SEAL2.txt SEAL3.txt` 가 `items.test3.json: OK` 이고 git 상 파일이 실행 전부터 안 바뀌어 결과는 유효하다고 본다. `sealFileFor` 를 고치고 시험 한 줄 추가
+- 검사 1층 통과(`node eval/run.mjs --set test3 --out site/data/eval3.json | tail -1` → `EVAL test3 적중 20 놓침 0 잘못짚음 0 리콜쪽보류 0 | 맞게없음 20 잘못잡음 0 없음쪽보류 0 | 맞게보류 6 이유틀림 0 보류못함 0` / `npm test` → `# pass 41`, `# fail 0` / `node tests/eval.browser.mjs` → `EVAL PAGE OK`; `git diff --stat c4f2428 -- site/data/eval.json site/data/eval2.json` 출력 없음 = 변화 0줄) / 2층 해당 없음 / 3층 통과 — `captures/eval.png` 을 열어 v3 표(적중 20·보류 6)·목표표 v3 열·사례 표 "every row matches." 를 봄
+- 플레이어 눈: 처음 하는 사람이 v1→v3 순서로 읽힘, 360px 가로 스크롤 0(브라우저 시험이 확인), 목표표 열이 좁아 줄바꿈이 있으나 읽힘
+- 못 한 것: v3 가 전부 맞은 건 셋이 작아서이고 보증이 아니다(Limits 문장 그대로)
+- 점검한 규칙: Verification · Autonomy · GitCommit
+- 다음: M4-15
 
 ## #0058 · 2026-11-25 · M4-13 새 시험 셋 test3 만들고 봉인
 - 계획: M4-13 — 고른 이유: INBOX 처리할 줄 0, ROADMAP 첫 `[ ]`. 파일: eval/build_items.mjs·eval/count.mjs·eval/items.test3.json·eval/SEAL3.txt
