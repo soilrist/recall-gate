@@ -14,7 +14,9 @@ function serve(folder, port) {
   return new Promise((ok) => {
     const s = createServer(async (req, res) => {
       const path = req.url.split('?')[0];
-      log[folder].push(path);
+      // 다른 프로그램이 같은 포트로 보내는 요청이 섞여 시험이 흔들려서, 가게(8082) 쪽 페이지가 보낸 것만 센다.
+      const from = `${req.headers.origin ?? ''}${req.headers.referer ?? ''}`;
+      if (folder !== 'site' || from.includes(':8082')) log[folder].push(path);
       try {
         const body = await readFile(join(root, path === '/' ? '/index.html' : decodeURIComponent(path)));
         res.writeHead(200, { 'content-type': types[extname(path)] ?? 'text/html', 'access-control-allow-origin': '*' });
@@ -51,6 +53,11 @@ try {
   assert.equal(await page.locator('#verdict').getAttribute('data-verdict'), 'RECALL_FOUND');
   assert.match(await page.locator('#verdict').innerText(), /26067/);
   assert.equal(await page.locator('#pay').isDisabled(), true, '리콜인데 결제가 열림');
+  const labels = await page.locator('#verdict dl.evidence dt').allInnerTexts();
+  assert.deepEqual(labels, ['Recall number', 'Date', 'Units', 'Hazard', 'Remedy'], `근거 칸: ${labels}`);
+  const values = await page.locator('#verdict dl.evidence dd').allInnerTexts();
+  assert.ok(values.every((v) => v.trim() && v.trim() !== '—'), `빈 근거 칸: ${values}`);
+  assert.match(values[0], /26067/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, '360px 가로 스크롤');
   await page.screenshot({ path: shot('shop-gate'), fullPage: true });
   await page.click('#proceed');

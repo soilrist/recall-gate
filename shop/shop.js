@@ -45,10 +45,15 @@ function verdictPanel(result, item) {
   panel.append(el('p', result.verdict.replace('_', ' '), { className: 'verdict' }), el('p', result.reason));
   const first = (result.evidence ?? [])[0];
   if (first?.recall_number && first?.url) {
-    const link = el('a', `CPSC recall ${first.recall_number}`, { href: first.url, target: '_blank', rel: 'noopener noreferrer' });
+    // 근거 다섯 값(번호·날짜·대수·위험·조치)은 판정 결과(evidence)에서 그대로 — 없으면 "—".
+    const box = el('dl', '', { className: 'evidence' });
+    for (const [k, v] of [['Recall number', first.recall_number], ['Date', first.recall_date], ['Units', first.units], ['Hazard', first.hazard], ['Remedy', first.remedy]]) {
+      box.append(el('dt', k), el('dd', v || '—'));
+    }
+    const link = el('a', `Official notice (CPSC ${first.recall_number})`, { href: first.url, target: '_blank', rel: 'noopener noreferrer' });
     const para = el('p');
     para.append(link);
-    panel.append(para);
+    panel.append(box, para);
   }
   panel.append(el('p', 'This is a lookup, not a safety certification. Confirm on the official notice.', { className: 'note' }));
   return panel;
