@@ -19,6 +19,8 @@
   .panel.recall { border-color: #b91c1c; border-left-width: 8px; } .panel.nomatch { border-color: #6b7280; border-left-width: 8px; } .panel.hold { border-color: #b45309; border-left-width: 8px; }
   .verdict { margin: 0; font-size: 1.3rem; text-transform: uppercase; }
   .recall .verdict { color: #b91c1c; } .nomatch .verdict { color: #4b5563; } .hold .verdict { color: #92400e; }
+  .recall .verdict::before { content: '▲ '; } .nomatch .verdict::before { content: '○ '; } .hold .verdict::before { content: '■ '; }
+  #gate { margin-bottom: 1rem; }
   .evidence { margin: .6rem 0 0; } .evidence dt { margin-top: .4rem; font-size: .85rem; font-weight: 600; color: #4b5563; } .evidence dd { margin: 0; }
   .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
 </style>
