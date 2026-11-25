@@ -5,9 +5,9 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `#감독 · 날짜 · 요지` 제목(`##`) 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M4 감독 검수 뒤 보강 — 5/11 조각 (M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
+- 마일스톤: M4 감독 검수 뒤 보강 — 6/11 조각 (M0·M1 검수 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료)
 - 브랜치: develop
-- 다음 조각: M4-06
+- 다음 조각: M4-07
 - 막힌 것: 없음
 - 사람만 할 수 있는 것(`[!] 사람:`): 없음
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 2개(가게는 가짜 라우터 없이 2안 경로 — #0021 · 키 쿠키 — #0025)
@@ -15,6 +15,16 @@
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0048 · 2026-11-25 · M4-06 카드에 대상·신고·판매 세 칸
+- 계획: M4-06 — 고른 이유: ROADMAP 첫 `[ ]`(INBOX 처리할 줄 0) · `site/recall-core.js`·`card.js`·`summary-guard.js`·`scripts/case_table.mjs`·테스트 둘
+- 한 것: `toEvidence` 에 target·injury·retailer 추가, 카드에 Product·Reports·Sold at 칸(160자 넘으면 `<details>` 접음, 없으면 "—"). 요약 숫자 대조에도 세 칸 포함. 사례 26067 은 `Description` 이 빈 글이라 대상은 `Products[0].Name`("… Model PL02")으로 대신함
+- 커밋: 970a652
+- 검사: 1층 통과(`node scripts/case_table.mjs | tail -1` → `CASE 10/10`, `npm test` → `# pass 38` `# fail 0`, `node tests/card.browser.mjs` → `BROWSER OK recall=26067 … overflow=0`; jev SUPPORTED 셋 다. 첫 case_table 실행은 실제 CPSC 일시 실패(`HOLD NO_DATA`)라 다시 돌림) / 2층 해당 없음 / 3층 통과: `captures/card-recall.png` 을 열어 봄 — 세 칸 보임, Sold at 만 접힘, 가로 넘침 없음. 이 그림 아래 "assistant could not start" 는 M4-09 몫
+- 플레이어 눈: 처음 하는 사람이 대상·신고·판매를 카드에서 바로 읽음. 접힌 글은 ▶ 로 보임
+- 점검한 규칙: Verification, PlayerEye, CodingStyle, GitCommit
+- 가정한 것(🟡): 대상 칸의 `Name` 대체는 명세("Description")에 없던 것 — 값이 원문 그대로라 🟢 로 진행, 필요하면 되돌릴 것
+- 다음: M4-07
 
 ## #0047 · 2026-11-25 · M4-05 eval.html 에 v1·v2 두 표
 - 계획: M4-05 — 고른 이유: ROADMAP 첫 `[ ]`(INBOX 처리할 줄 0) · `site/eval.html`·`site/eval.js`·`tests/eval.browser.mjs`(v2 표 확인 추가) · `captures/eval.png`·`eval-mobile.png`
