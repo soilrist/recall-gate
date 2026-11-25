@@ -45,7 +45,7 @@ try {
   p = await open('http://127.0.0.1:8082/?mask=1', fixture);
   await p.click('button[data-id="bike-plus"]'); await p.click('#checkout'); await p.click('#allow');
   await p.waitForSelector('#verdict');
-  await p.evaluate(() => { document.querySelector('#verdict').scrollIntoView({ block: 'center' }); window.scrollBy(0, 24); }); // 위쪽 잘린 단추 없이
+  await p.evaluate(() => { document.body.style.paddingBottom = '900px'; document.querySelectorAll('h2')[1].scrollIntoView({ block: 'start' }); window.scrollBy(0, -8); }); // 아래 자리를 늘려 Cart 제목부터(잘린 Add to cart 단추 없이)
   await p.screenshot({ path: out + '2-shop-checkout-stopped.png' });
   // 3) 보류 (모델명 없음)
   p = await open('http://127.0.0.1:8081/?mask=1', all);
@@ -56,10 +56,10 @@ try {
   // 4) 측정표
   p = await open('http://127.0.0.1:8081/eval.html?mask=1', fixture);
   await p.waitForSelector('#targets table');
+  await p.evaluate(() => { document.body.style.zoom = '0.78'; }); // 다른 그림과 같은 1280×853 에 두 표가 다 들어오게
   // v3 표(found 20 · NO_MATCH 20 · held 6)와 Targets 표를 한 장에: 그 구간만 잘라 찍는다
   const top = await p.evaluate(() => document.querySelector('#measured3').previousElementSibling.previousElementSibling.getBoundingClientRect().top + scrollY);
-  const bottom = await p.evaluate(() => document.querySelector('#targets table').getBoundingClientRect().bottom + scrollY);
-  await p.screenshot({ path: out + '4-measurements.png', fullPage: true, clip: { x: 0, y: top - 8, width: 1280, height: bottom - top + 16 } });
+  await p.screenshot({ path: out + '4-measurements.png', fullPage: true, clip: { x: 0, y: top - 8, width: 1280, height: 853 } });
   console.log('SHOTS DONE');
 } finally {
   await browser.close();
