@@ -20,8 +20,8 @@
 - [x] M0-07 런타임 읽기 — `site/runtime/README.md`·`actions.js`·`remote.js`·`sandbox.js` 를 읽고 ① `boot()` 쓰는 법 ② site action 선언법 ③ 실행 한도 기본값 ④ **피어로 불렸을 때 site action·coded tool 이 호출자 브라우저에서 도는지** 를 `docs/runtime-notes.md` 에 파일·줄 번호와 함께 적고, DESIGN §6.1 "런타임 실행 한도" 와 §9 "피어 호출 때 판정 코드를 싣는 방법" 을 채운다. 답이 "둘 다 안 됨" 이면 INBOX 🔴 `질문` — 합격: `grep -c "미정 — M0-07\|M0-07 에서 런타임 기본값" docs/DESIGN.md` → `0`
 - [x] M0-08 두 출처 로컬 세우기 — `scripts/serve.sh`(`site` 는 `127.0.0.1:8081`, `shop` 은 `127.0.0.1:8082`, 둘 다 CORS 헤더 `*`), `shop/index.html` 빈 쪽 — 합격: `curl -s -D- -o /dev/null -H "Origin: http://127.0.0.1:8082" http://127.0.0.1:8081/index.html | grep -i access-control-allow-origin` 한 줄 나옴
 - [x] M0-98 (README 는 `npm test` 로 적음 — Node 23 에서 `node --test tests/` 는 실패) 처음 하는 사람 통 점검 — 임시 폴더에 새로 받은 사본에서 README 순서 그대로 실행. 막힌 곳은 README 를 고친다 — 합격: `node --test tests/` 종료 코드 0, `bash scripts/serve.sh` 뒤 두 주소 모두 200 (출력 마지막 줄을 STATUS 에 인용)
-- [!] 감독: M0 검수 — `docs/source-check.md`·`docs/case-facts.md` 가 실제 응답과 맞는지, M0-07 의 피어 답 — 기다리는 마일스톤: M1
-- [!] 감독: 요강 문구 확인 — 영상에 실제 브랜드 이름이 든 리콜 공지 글이 보여도 되는지(DESIGN §11-3) — https://cognizant-agenticweb.devpost.com/rules — 기다리는 마일스톤: M3
+- [x] 감독: M0 검수 — 2026-11-25: 26067 을 실제 CPSC 로 조회해 `case-facts.md` 원문 칸과 같음 확인, 피어 2안 확정
+- [x] 감독: 요강 문구 확인 — 2026-11-25 규칙 쪽을 직접 읽음: 영상에 남의 상표가 나오면 안 됨 → 영상에서는 이름을 가리고 번호로 말한다(M4-08·M4-10, DESIGN §11-3)
 
 ## M1 — 핵심 동작 (합격: 키 없이 사례 한 건의 판정 카드가 뜨고, 로컬 두 출처 사이에서 가게가 우리 네트워크를 불러 결제를 멈춘다)
 - [x] M1-01 `site/recall-core.js` `judge(input, records)` — DESIGN §4.2 판정 3종·보류 이유 3종, 저장한 응답(`tests/fixtures/`)만으로 테스트 — 합격: 테스트 이름에 `RECALL_FOUND` `NO_MATCH` `AMBIGUOUS_MODEL` `CONFLICT` `NO_DATA` 다섯이 다 보이고 `# fail 0`
@@ -37,7 +37,7 @@
 - [x] M1-11 데모 가게 `shop/` — 상품 3개·장바구니·Checkout, 가게 자신의 2-에이전트 네트워크와 `links.json`(→ `http://127.0.0.1:8081/recall_gate`), 동의 카드 → 판정 → 결제 버튼 잠금 + `Proceed anyway`/`Cancel order` — 합격: 스펙 저장소 `tests/linking/` 방식(가짜 라우터)의 브라우저 테스트가 "동의 전에는 8081 로 요청 0건 → 승인 뒤 매니페스트 요청 → 결과에 `RECALL_FOUND`" 를 확인, `captures/shop-gate.png` 열어 봄
 - [x] M1-12 보내기 피어 확정 — DESIGN §5.5 후보의 `agent-manifest.json` 을 `curl -H "Origin: …"` 로 받아 200·CORS·네트워크 이름을 `docs/source-check.md` 에 적고, 되는 첫 번째를 `site/links.json` 에 넣는다. 둘 다 안 되면 §5.5·§11 에 그렇게 적는다 — 합격: `docs/source-check.md` 에 후보마다 HTTP 코드 줄이 있고 §5.5 에 "확정:" 한 줄
 - [x] M1-98 (합격 문구 대신 `bash scripts/fresh_check.sh | tail -1` → `FRESH passed 6 failed 0` — 브라우저 테스트가 playwright 테스트 러너가 아닌 node 스크립트라서, STATUS #0023 🟡) 처음 하는 사람 통 점검 — 새 사본에서 README 대로 두 출처를 띄우고 흐름 3.1·3.3 을 브라우저 테스트로 처음부터 — 합격: `npx playwright test | tail -3` 에 `passed` 있고 `failed` 없음
-- [!] 감독: M1 검수 — 캡처 6장과 `docs/case-facts.md` 표를 원문 쪽과 눈으로 대조 — 기다리는 마일스톤: M2
+- [x] 감독: M1 검수 — 2026-11-25: 캡처 10장 열어 봄(글자 읽힘·판정 색·보류 이유 보임), 실제 브라우저+실제 CPSC 로 조회해 `RECALL FOUND 26067` 확인. 흠 4개 → M4-06·07·08·09
 - [!] 감독: GitHub 공개 저장소 만들기 + Pages 켜기(Actions 배포, `site/`) + 데모 가게용 **두 번째 출처** 하나(다른 계정/조직의 Pages 또는 다른 정적 호스팅) → 주소 셋을 DESIGN §9 에 적기 — https://github.com/new — 기다리는 마일스톤: M2, M3
 
 ## M2 — 완성·스펙 적합 검사·측정 (합격: 공개 주소에서 스펙 §6 검사 7개가 통과하고 측정표가 사이트에 있다)
@@ -54,7 +54,7 @@
 - [!] M2-11 (주소 대기) 공개 주소 검사 — `curl -s -D- -H "Origin: https://example.org" <데모 주소>/agent-manifest.json` 이 200 + `access-control-allow-origin`, `recall_gate.network.json` 도 같음, `node scripts/check_spec.mjs --base <데모 주소> --shop <가게 주소>` → `SPEC OK 7/7`
 - [x] M2-98 처음 하는 사람 통 점검 — 새 사본·새 브라우저 프로필로 흐름 3.1~3.4 전부 — 합격: 브라우저 테스트 `failed` 없음 + `SPEC OK 7/7`
 - [!] 감독: LLM 키를 환경변수로 넣어 M2-06 풀기 + 실제 키로 BYOK 채팅 한 번(브라우저에서 눈으로) — 기다리는 마일스톤: M3
-- [!] 감독: M2 검수 — 측정표 숫자를 `eval/` 출력과 대조, 공개 주소에서 사례 한 건 직접 조회 — 기다리는 마일스톤: M3
+- [!] 감독: M2 검수 — 측정표 v1 숫자 대조 끝(2026-11-25). 남은 것: 공개 주소에서 사례 한 건 직접 조회(주소 대기) — 기다리는 마일스톤: M3
 
 ## M3 — 제출본 (합격: `제출본/` 만 보고 사람이 30분 안에 제출할 수 있다)
 - [x] M3-01 영어 `README.md` — 무엇·왜·데모 주소·부르는 법 3줄·판정 규칙·한계·데이터 출처와 조건·런타임 출처·로컬 실행 — 합격: README 의 명령을 새 사본에서 그대로 실행해 통과, 실명·이메일 0건
@@ -68,6 +68,21 @@
 - [!] 감독: 최종 검수 + (선택) 등재 PR 올리기 — https://github.com/cognizant-ai-labs/agentic-web — 기다리는 마일스톤: M3
 - [!] 사람: 영상 녹화(브라우저 화면 + 본인 영어 목소리, 2분 미만, 음악 없음) → 유튜브 **공개** 업로드 — https://studio.youtube.com · 대본 `제출본/video-script.md` — 2027-01-08 까지
 - [!] 사람: Devpost 가입·대회 등록·제출 — https://cognizant-agenticweb.devpost.com/ · 순서표 `제출본/SUBMIT.md` — **2027-01-11(월) 밤까지**(마감 1/12 01:00 KST)
+
+## M4 — 감독 검수 뒤 보강 (합격: 새 봉인 시험을 한 번 더 재서 v1·v2 를 나란히 싣고, 카드가 사례 표 10/10, 영상에 남의 이름이 안 보인다)
+> 감독 결정(2026-11-25): v1 측정값은 **그대로 남긴다**(목표 미달 포함). 고친 규칙은 **새로 만든 v2 셋으로만** 다시 잰다. v1 평가용으로 다시 재지 않는다.
+- [ ] M4-01 `recordWords` 가 세 조각 이상으로 쪼개지는 모델명을 찾게 — 이웃한 낱말을 2개까지만 붙이던 것을 4개까지(값과 근거를 §6.1 에) — 합격: 테스트 "EX-D112-05 모양(글자·숫자 세 조각)" 과 "붙여서 생긴 엉뚱한 낱말로 잘못 잡지 않음" 이 있고 `# fail 0`, `node eval/run.mjs --set dev | tail -1` 이 잘못잡음 0·놓침 0
+- [ ] M4-02 평가 실행기가 `sourceDown:true` 를 흉내 낸다(그 항목만 fetch 를 실패시켜 `checkRecall` 에 넣음) + 봉인 파일을 세트마다 따로(`SEAL.txt` 는 v1 그대로, v2 는 `SEAL2.txt`) — 합격: 가짜 항목 하나로 `HOLD/NO_DATA` 를 확인하는 테스트, `shasum -a 256 -c eval/SEAL.txt` 전부 OK(v1 안 바뀜)
+- [ ] M4-03 새 시험 셋 `eval/items.test2.json` — 리콜 20 / 무리콜 20(절반은 같은 브랜드의 다른 모델) / 보류 6(3종×2). dev·test 와 겹치는 모델 0. `RUBRIC.md` 는 안 고침, `build_items.mjs` 로 만들고 바로 봉인 — 합격: `node eval/count.mjs` 에 `test2 20/20/6`, 겹침 검사 0, `shasum -a 256 -c eval/SEAL2.txt` OK. **이 조각에서는 판정 코드를 돌리지 않는다**
+- [ ] M4-04 v2 를 **한 번만** 잰다 → `site/data/eval2.json`, DESIGN §6.3 에 v2 줄(v1 줄은 그대로). 숫자가 나빠도 그대로 — 합격: `node eval/run.mjs --set test2 --out site/data/eval2.json | tail -1` 이 `EVAL test2` 로 시작, v1 `site/data/eval.json` 의 `git diff --stat` 0줄
+- [ ] M4-05 `eval.html` 에 v1·v2 를 두 표로(무엇을 고친 뒤인지 한 줄씩) — 합격: 쪽의 숫자가 두 JSON 에서만 옴, `captures/eval.png` 를 다시 찍어 열어 봄
+- [ ] M4-06 카드·`toEvidence` 에 세 칸 더: 대상(`Description`), 신고(`Injuries[0].Name`), 판매(`Retailers[0].Name`). 긴 글은 두 줄 뒤 `<details>` 로 접는다. 값은 원문 그대로, 없으면 "—" — 합격: `node scripts/case_table.mjs | tail -1` → 10/10 일치, 360px 가로 스크롤 없음, 요약 숫자 대조(M1-09) 테스트 `# fail 0`
+- [ ] M4-07 가게 결제 멈춤 카드에도 근거(번호·날짜·대수·위험·조치)를 보인다 — 지금은 이유 한 줄과 링크뿐 — 합격: `captures/shop-gate.png` 를 다시 찍어 다섯 값이 보임, 결제 잠금 테스트 그대로 통과
+- [ ] M4-08 녹화용 이름 가림 `?mask=1` (조회 쪽·가게 둘 다) — 화면 글에서 상품·브랜드 이름, 원문 주소 속 이름까지 `▮▮▮▮` 로 바꾸고, 쪽 위에 "Names hidden for this recording" 한 줄. 판정·번호·숫자는 안 바꾼다. 조회 칸의 예시 글자도 실제 브랜드가 아닌 말("e.g. the name on the label")로 — 합격: `?mask=1` 로 사례 한 건을 돌린 뒤 `document.body.innerText` 와 입력칸 값에 사례 브랜드 이름 0회(대소문자 무시)이고 `26067`·`About 833,000` 은 보임, `?mask` 없는 쪽은 그대로
+- [ ] M4-09 캡처 서버의 JSON 형식(`tests/card.browser.mjs` 의 `types` 에 `.json` 이 없음)을 고치고 캡처·`제출본/screenshots/` 4장을 다시 찍는다 — 지금 1번 그림에 "The chat assistant could not start" 가 찍혀 있다(실제 사이트는 켜짐 — 감독이 2026-11-25 실제 브라우저로 확인) — 합격: 4장과 바뀐 캡처를 열어 봄, 그 문구 0회, 조회 쪽 테스트에 "assistant 가 켜짐" 확인 한 줄
+- [ ] M4-10 글 맞추기 — `제출본/video-script.md`(장면 2 는 브랜드 이름을 말하지도 보이지도 않게: 리콜 번호 26067 과 "an exercise bike" 로, 화면 주소에 `?mask=1`; 장면 5 는 v1→고침→v2 순서로 정직하게), `devpost-description.md`·`README.md`·`rules-checklist.md` 의 숫자 — 합격: 대본에 사례 브랜드 이름 0회, 초 합계 ≤110, 영어 낱말 ≤260, `node scripts/check_description.mjs` → `DESCRIPTION NUMBERS OK`
+- [ ] M4-98 처음 하는 사람 통 점검 — `bash scripts/fresh_check.sh | tail -1` → `failed 0`, `node scripts/check_spec.mjs | tail -1` → `SPEC OK 7/7`, `node scripts/check_public.mjs` → `SECRET HITS 0`
+- [!] 감독: M4 검수 — 새 캡처·스크린샷 눈 확인, v2 숫자 대조 — 기다리는 마일스톤: M3 최종 검수
 
 ## 나중에 (순서 안 정함)
 - `us-nhtsa`(자동차)·`us-openfda`(식품·의약품) 출처 붙이기
