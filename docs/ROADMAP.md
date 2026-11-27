@@ -54,7 +54,7 @@
 - [x] M2-11 공개 주소 맞추기 + 검사 — 데모 `https://recall-gate.soilrist.workers.dev`, 가게 `https://recall-gate-shop.soilrist.workers.dev`. ① 가게가 **공개 주소에서 열리면** 공개 Recall Gate 출처를 부르고 로컬(127.0.0.1)에서 열리면 지금처럼 8081 을 부르게(`shop/gate.js` 허용 출처·`shop/links.json`·`shop/agent-manifest.json` `allowed_peers` — 둘 다 허용 목록에 넣거나 열린 위치로 고르기, 방법은 루프가 정하고 테스트) ② `scripts/check_spec.mjs --base <데모> --shop <가게>` 모드 — 지금은 인자를 무시하고 로컬만 돈다. 공개 주소로 할 수 있는 검사(매니페스트·네트워크 파일 200+CORS, 런타임으로 가게 출처에서 Recall Gate 매니페스트·`recall-core.js` 로드, 동의 전 요청 0건)를 실제로 돌리고, 공개로 못 하는 항목은 이유를 찍는다 ③ README·`site/integrate.html`·`제출본/` 의 "데모 주소 미정" 을 실제 주소로. 배포는 루프가 하지 않는다 — 커밋 뒤 STATUS 에 "재배포 필요" 한 줄, 감독이 올린다 — 합격: `curl -s -D- -H "Origin: https://example.org" https://recall-gate.soilrist.workers.dev/agent-manifest.json` 200 + `access-control-allow-origin`(감독 확인함 2026-11-27), 로컬 `SPEC OK 7/7` 그대로, `--base` 모드 마지막 줄 인용, `npm test` `# fail 0`
 - [x] M2-98 처음 하는 사람 통 점검 — 새 사본·새 브라우저 프로필로 흐름 3.1~3.4 전부 — 합격: 브라우저 테스트 `failed` 없음 + `SPEC OK 7/7`
 - [!] 감독: LLM 키를 환경변수로 넣어 M2-06 풀기 + 실제 키로 BYOK 채팅 한 번(브라우저에서 눈으로) — 기다리는 마일스톤: M3
-- [!] 감독: M2 검수 — 측정표 v1 숫자 대조 끝(2026-11-25). 남은 것: 공개 주소에서 사례 한 건 직접 조회(주소 대기) — 기다리는 마일스톤: M3
+- [x] 감독: M2 검수 — 측정표 v1 숫자 대조 끝(2026-11-25), 공개 주소에서 사례 26067 직접 조회 끝(2026-11-27, `PUBLIC SPEC OK 3/3`)
 
 ## M3 — 제출본 (합격: `제출본/` 만 보고 사람이 30분 안에 제출할 수 있다)
 - [x] M3-01 영어 `README.md` — 무엇·왜·데모 주소·부르는 법 3줄·판정 규칙·한계·데이터 출처와 조건·런타임 출처·로컬 실행 — 합격: README 의 명령을 새 사본에서 그대로 실행해 통과, 실명·이메일 0건

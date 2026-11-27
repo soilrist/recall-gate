@@ -5,16 +5,23 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `#감독 · 날짜 · 요지` 제목(`##`) 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M4 끝 — 20/20 조각·감독 검수 합격(2026-11-26). M2-11(공개 주소 맞추기) 코드 끝 — 재배포 필요(#68). 이전: M0·M1 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료
+- 마일스톤: M4 끝 — 20/20 조각·감독 검수 합격(2026-11-26). M2-11(공개 주소 맞추기) 끝 — 감독 재배포·공개 검사 합격(2026-11-27). 이전: M0·M1 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료
 - 브랜치: develop
-- 다음 조각: 없음 — 감독이 가게·데모 재배포 뒤 `--base` 검사 재실행, LLM 키가 오면 M2-06
-- 막힌 것: 재배포(감독)·LLM 키
+- 다음 조각: 없음 — LLM 키가 오면 M2-06
+- 막힌 것: LLM 키
 - 사람만 할 수 있는 것(`[!] 사람:`): 영상(2027-01-08 까지)·Devpost 제출(2027-01-11 밤까지)
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 2개(가게는 가짜 라우터 없이 2안 경로 — #0021 · 키 쿠키 — #0025)
 - 사람이 직접 해 본 마지막 마일스톤: 없음
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #감독 · 2026-11-27 · M2-11 검수 합격, 공개 주소 재배포 — 루프 끔
+- 다시 돌려 본 것: `npm test` → `# pass 43` `# fail 0` · `node scripts/check_spec.mjs` → `SPEC OK 7/7` · `node scripts/check_public.mjs` → `SECRET HITS 0` · `DEAD LINKS 0`
+- 재배포: 데모·가게 둘 다 Workers 로 다시 올림. `node scripts/check_spec.mjs --base https://recall-gate.soilrist.workers.dev --shop https://recall-gate-shop.soilrist.workers.dev` → 마지막 줄 `PUBLIC SPEC OK 3/3`
+- 손으로 한 번(크롬, 공개 가게): Bike+ PL02 담기 → Checkout → 동의 상자에 `recall-gate.soilrist.workers.dev` 표시 · 동의 전 그쪽 요청 0건 → Allow → `RECALL FOUND` 26067(2025-11-06, 약 833,000대) · 동의 뒤 요청 2건(`agent-manifest.json`·`recall-core.js` 둘 다 200)
+- M2 검수의 남은 칸(공개 주소에서 사례 한 건 직접 조회) 끝
+- 남은 것: LLM 키(M2-06)·영상·Devpost 제출 — 모두 사람 손
 
 ## #0068 · 2026-11-27 · M2-11 공개 주소 맞추기 + 검사
 - 계획: M2-11 — 고른 이유: INBOX 처리할 줄 0, ROADMAP 첫 `[ ]`(감독이 2026-11-27 에 `[!]` 를 풀어 줌). 파일: shop/gate.js·links.json·agent-manifest.json, scripts/check_spec.mjs·check_spec_public.mjs, tests/shop-gate.test.mjs, README·제출본
