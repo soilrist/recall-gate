@@ -189,7 +189,7 @@ CPSC 리콜 번호 **26067** — Peloton Original Series Bike+ (모델 PL02), 20
   - `node eval/run.mjs --set dev` → `EVAL dev …` 한 줄(적중·놓침 수)
   - `bash scripts/serve.sh` (site 8081 + shop 8082 를 한 번에, 둘 다 CORS `*`, 주소는 `127.0.0.1` — 출처가 달라진다)
 - 폴더: `site/`(공개되는 사이트 — `runtime/` `data/` 포함) · `shop/`(데모 가게) · `tests/` · `scripts/` · `eval/` · `captures/`(화면 캡처) · `제출본/`. (`build/` `logs/` `temp/` 이름은 .gitignore 에 걸리니 쓰지 않는다.)
-- 배포: GitHub Pages(Actions 로 `site/` 를 올림). 공개 저장소 주소 **미정**, 데모 주소 **미정**, 데모 가게 주소(다른 출처여야 함) **미정** — 감독이 만들고 여기에 적는다.
+- 배포: Cloudflare Workers 정적 자산(감독 계정, 감독이 `wrangler deploy` — 설정은 저장소 밖). 공개 저장소 https://github.com/soilrist/recall-gate (develop) · 데모 https://recall-gate.soilrist.workers.dev (`site/`) · 데모 가게 https://recall-gate-shop.soilrist.workers.dev (`shop/`, 다른 출처). CORS 는 `site/_headers`·`shop/_headers`(`Access-Control-Allow-Origin: *`). GitHub Pages 를 안 쓴 이유: 런타임(`engine.js` 44줄)이 매니페스트를 **출처 뿌리** `/agent-manifest.json` 에서 찾는데 Pages 는 `/recall-gate/` 하위 경로라 안 맞음. `.html` 주소는 확장자 없는 주소로 307 넘김(따라가면 200). 감독 확정(2026-11-27).
 - 비밀·개인정보: API 키·토큰·실명·이메일·전화번호를 저장소·사이트·캡처에 넣지 않는다. 조회 입력은 어디에도 저장하지 않는다(브라우저 → CPSC 로만 간다). 분석·추적 스크립트 없음.
 - 피어 호출 때 판정 코드를 싣는 방법: **2안 채택** — 호출 사이트가 `recall-core.js` 를 모듈로 불러 자기 `local-only` site action 으로 등록하고 자기 매니페스트 `actions.agentTools` 에 올린다(README 에 예시 3줄). 이유: 코드 도구는 호출자 브라우저에서 돌지만 네트워크가 막혀 CPSC 조회를 못 하고, 피어 site action 은 피어 출처에서 돌며 `website_*` 도구가 되지 못한다. 근거 줄 번호: `docs/runtime-notes.md` ④.
 
@@ -201,7 +201,7 @@ CPSC 리콜 번호 **26067** — Peloton Original Series Bike+ (모델 PL02), 20
 
 ## 11. 열린 질문
 1. ~~피어 호출 때 site action 이 호출자 브라우저에서 도는가~~ — M0-07 답: 안 됨(코드 도구는 네트워크 없음, 피어 action 은 피어 출처에서 실행) → §4.5 2안 채택. 감독 확정(2026-11-25).
-2. 데모 가게를 올릴 **두 번째 출처**(같은 GitHub 계정의 Pages 는 같은 출처라 안 됨) — 감독.
+2. ~~데모 가게를 올릴 **두 번째 출처**~~ — `recall-gate-shop.soilrist.workers.dev` (§9 배포 줄). 감독 확정(2026-11-27).
 3. ~~영상에 실제 브랜드 이름이 든 리콜 공지 글이 보여도 되는가~~ — 감독 확인(2026-11-25, https://cognizant-agenticweb.devpost.com/rules): 영상에 허락 없는 남의 상표·음악이 들어가면 안 된다. → 영상에서는 이름을 가리고(`?mask=1`) 리콜 번호로만 말한다. 사이트·글에서 공지 글을 그대로 인용하는 것은 그대로 둔다.
 4. LLM 단독 비교에 쓸 키 — 감독이 환경변수로만 준다(M2-06).
 5. 스펙 0.3 과 0.2 중 심사 기준 — 요강은 "제출 시작 시점 버전". 0.2 커밋을 따르되 M2-09 에서 현재 main 의 검사 도구로도 한 번 돌려 본다.

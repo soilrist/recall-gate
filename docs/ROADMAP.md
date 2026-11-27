@@ -38,7 +38,7 @@
 - [x] M1-12 보내기 피어 확정 — DESIGN §5.5 후보의 `agent-manifest.json` 을 `curl -H "Origin: …"` 로 받아 200·CORS·네트워크 이름을 `docs/source-check.md` 에 적고, 되는 첫 번째를 `site/links.json` 에 넣는다. 둘 다 안 되면 §5.5·§11 에 그렇게 적는다 — 합격: `docs/source-check.md` 에 후보마다 HTTP 코드 줄이 있고 §5.5 에 "확정:" 한 줄
 - [x] M1-98 (합격 문구 대신 `bash scripts/fresh_check.sh | tail -1` → `FRESH passed 6 failed 0` — 브라우저 테스트가 playwright 테스트 러너가 아닌 node 스크립트라서, STATUS #0023 🟡) 처음 하는 사람 통 점검 — 새 사본에서 README 대로 두 출처를 띄우고 흐름 3.1·3.3 을 브라우저 테스트로 처음부터 — 합격: `npx playwright test | tail -3` 에 `passed` 있고 `failed` 없음
 - [x] 감독: M1 검수 — 2026-11-25: 캡처 10장 열어 봄(글자 읽힘·판정 색·보류 이유 보임), 실제 브라우저+실제 CPSC 로 조회해 `RECALL FOUND 26067` 확인. 흠 4개 → M4-06·07·08·09
-- [!] 감독: GitHub 공개 저장소 만들기 + Pages 켜기(Actions 배포, `site/`) + 데모 가게용 **두 번째 출처** 하나(다른 계정/조직의 Pages 또는 다른 정적 호스팅) → 주소 셋을 DESIGN §9 에 적기 — https://github.com/new — 기다리는 마일스톤: M2, M3
+- [x] 감독: 공개 저장소 + 데모 주소 + 가게용 두 번째 출처 — 2026-11-27: https://github.com/soilrist/recall-gate · https://recall-gate.soilrist.workers.dev · https://recall-gate-shop.soilrist.workers.dev (Pages 대신 Cloudflare, 이유 DESIGN §9)
 
 ## M2 — 완성·스펙 적합 검사·측정 (합격: 공개 주소에서 스펙 §6 검사 7개가 통과하고 측정표가 사이트에 있다)
 - [x] M2-01 `scripts/check_spec.mjs` — 스펙 §6 검사 7개를 로컬 두 출처에서 하나씩(2-에이전트+매니페스트 / 브라우저 실행 / 근거 능력 1개 / 승인 후 피어 로드 / 키가 피어 출처 요청에 없음 / private context 차단 / 잘못된 네트워크·순환·한도 초과·거부된 출처가 보이는 오류로 멈춤) — 합격: `node scripts/check_spec.mjs | tail -1` → `SPEC OK 7/7`, 항목마다 근거 한 줄
@@ -51,7 +51,7 @@
 - [x] M2-08 `site/integrate.html` — 호출 주소·`links.json` 3줄·돌려주는 JSON·판정 3종 뜻·HOLD 처리 — 합격: 쪽의 예시 `links.json` 을 그대로 쓴 가게 사본으로 M1-11 테스트 통과
 - [x] M2-09 스펙 0.3 도구로도 한 번 — 현재 main 의 `tests/linking/` 검사를 우리 두 출처에 돌려 보고 차이를 `docs/runtime-notes.md` 에 — 합격: 결과 마지막 줄 인용. 실패 항목이 0.2 스펙 문구와 관계 있으면 🟡
 - [x] M2-10 다듬기 — §7·§8 대조(모바일 360px, 키보드만으로 조회, 색 말고 낱말로도 구분, 오류 문구), 보내기 피어(§5.5) 동의 카드 흐름 — 합격: `captures/` 의 데스크톱·모바일 6장을 열어 보고 체크리스트 통과
-- [!] M2-11 (주소 대기) 공개 주소 검사 — `curl -s -D- -H "Origin: https://example.org" <데모 주소>/agent-manifest.json` 이 200 + `access-control-allow-origin`, `recall_gate.network.json` 도 같음, `node scripts/check_spec.mjs --base <데모 주소> --shop <가게 주소>` → `SPEC OK 7/7`
+- [ ] M2-11 공개 주소 맞추기 + 검사 — 데모 `https://recall-gate.soilrist.workers.dev`, 가게 `https://recall-gate-shop.soilrist.workers.dev`. ① 가게가 **공개 주소에서 열리면** 공개 Recall Gate 출처를 부르고 로컬(127.0.0.1)에서 열리면 지금처럼 8081 을 부르게(`shop/gate.js` 허용 출처·`shop/links.json`·`shop/agent-manifest.json` `allowed_peers` — 둘 다 허용 목록에 넣거나 열린 위치로 고르기, 방법은 루프가 정하고 테스트) ② `scripts/check_spec.mjs --base <데모> --shop <가게>` 모드 — 지금은 인자를 무시하고 로컬만 돈다. 공개 주소로 할 수 있는 검사(매니페스트·네트워크 파일 200+CORS, 런타임으로 가게 출처에서 Recall Gate 매니페스트·`recall-core.js` 로드, 동의 전 요청 0건)를 실제로 돌리고, 공개로 못 하는 항목은 이유를 찍는다 ③ README·`site/integrate.html`·`제출본/` 의 "데모 주소 미정" 을 실제 주소로. 배포는 루프가 하지 않는다 — 커밋 뒤 STATUS 에 "재배포 필요" 한 줄, 감독이 올린다 — 합격: `curl -s -D- -H "Origin: https://example.org" https://recall-gate.soilrist.workers.dev/agent-manifest.json` 200 + `access-control-allow-origin`(감독 확인함 2026-11-27), 로컬 `SPEC OK 7/7` 그대로, `--base` 모드 마지막 줄 인용, `npm test` `# fail 0`
 - [x] M2-98 처음 하는 사람 통 점검 — 새 사본·새 브라우저 프로필로 흐름 3.1~3.4 전부 — 합격: 브라우저 테스트 `failed` 없음 + `SPEC OK 7/7`
 - [!] 감독: LLM 키를 환경변수로 넣어 M2-06 풀기 + 실제 키로 BYOK 채팅 한 번(브라우저에서 눈으로) — 기다리는 마일스톤: M3
 - [!] 감독: M2 검수 — 측정표 v1 숫자 대조 끝(2026-11-25). 남은 것: 공개 주소에서 사례 한 건 직접 조회(주소 대기) — 기다리는 마일스톤: M3
