@@ -5,16 +5,26 @@
 > **"지금 상태" 는 일지가 아니라 현황판** — 15줄 이내, 덧붙이지 말고 바뀐 줄만 고쳐 쓴다 (25줄을 넘으면 루프 커밋이 거절된다). 한 일은 아래 바퀴 기록에. 감독이 직접 한 일도 `#감독 · 날짜 · 요지` 제목(`##`) 덩어리로 아래에.
 
 ## 지금 상태 (루프가 매 바퀴 고쳐 씀, 감독이 바로잡을 수 있음)
-- 마일스톤: M4 끝 — 20/20 조각·감독 검수 합격(2026-11-26). 이전: M0·M1 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료
+- 마일스톤: M4 끝 — 20/20 조각·감독 검수 합격(2026-11-26). M2-11(공개 주소 맞추기) 코드 끝 — 재배포 필요(#68). 이전: M0·M1 끝, M2 는 M2-06·11 `[!]` 외 완료, M3-01~08 완료
 - 브랜치: develop
-- 다음 조각: 없음 — 공개 저장소·LLM 키가 오면 M2-06·M2-11
-- 막힌 것: 공개 주소(사용자 허락 대기)·LLM 키
+- 다음 조각: 없음 — 감독이 가게·데모 재배포 뒤 `--base` 검사 재실행, LLM 키가 오면 M2-06
+- 막힌 것: 재배포(감독)·LLM 키
 - 사람만 할 수 있는 것(`[!] 사람:`): 영상(2027-01-08 까지)·Devpost 제출(2027-01-11 밤까지)
 - 사람 답 기다리는 것: 🔴 0개 / 🟡 가정 2개(가게는 가짜 라우터 없이 2안 경로 — #0021 · 키 쿠키 — #0025)
 - 사람이 직접 해 본 마지막 마일스톤: 없음
 - 감독이 눈으로 봐야 할 것(일꾼이 `못 함 — 감독` 으로 넘긴 칸): 없음
 
 ---
+
+## #0068 · 2026-11-27 · M2-11 공개 주소 맞추기 + 검사
+- 계획: M2-11 — 고른 이유: INBOX 처리할 줄 0, ROADMAP 첫 `[ ]`(감독이 2026-11-27 에 `[!]` 를 풀어 줌). 파일: shop/gate.js·links.json·agent-manifest.json, scripts/check_spec.mjs·check_spec_public.mjs, tests/shop-gate.test.mjs, README·제출본
+- 한 것: ① 가게가 열린 위치로 고름 — 로컬이면 `recall_gate`(127.0.0.1:8081), 공개 주소면 `recall_gate_public`. 허용 출처는 코드·`allowed_peers` 둘 다 로컬+공개 Recall Gate 둘뿐 ② `check_spec.mjs --base --shop` 모드(새 파일 check_spec_public.mjs): 매니페스트·네트워크 파일 200+CORS, 가게 출처에서 공개 Recall Gate 고르기·동의 전 요청 0건·recall-core.js 로드·판정. 못 하는 것(가짜 라우터가 필요한 2~6, 일부러 깨는 7)은 끝에 이유를 찍음 ③ README·devpost-description·listing-pr 에 실제 주소, SUBMIT·rules-checklist 문구 맞춤
+- 재배포 필요: 공개 가게(recall-gate-shop)가 아직 옛 `gate.js`·`links.json` 이라, 공개 주소 대상 `--base` 는 지금 `PUBLIC SPEC FAIL 1/3`(검사 2·3 이 옛 파일을 봄). 가게 올린 뒤 다시 돌려 `PUBLIC SPEC OK 3/3` 확인 필요 — 이 합격 조건은 **재배포 뒤 확인 대기**
+- 커밋: (아래)
+- 검사: 1층 통과(`npm test` → `# pass 43` `# fail 0`, `node scripts/check_spec.mjs` → `SPEC OK 7/7`, jev SUPPORTED 둘 다) / 2층 부분 — 로컬 서버 대상 `--base http://127.0.0.1:8081 --shop http://127.0.0.1:8082` → `PUBLIC SPEC OK 3/3`, 공개 대상은 위 FAIL(재배포 전), 매니페스트 CORS `curl -D-` 는 `HTTP/2 200` + `access-control-allow-origin: *` / 3층 못 함(보이는 화면 변화 없음, `node tests/shop.browser.mjs` → `SHOP OK`)
+- 점검한 규칙: Verification · Autonomy · GitCommit
+- 가정한 것(🟡): `links.json` 에 `recall_gate_public` 칸을 더함(스펙 링크 형식 밖의 추가 키라 런타임은 무시)
+- 다음: 감독이 재배포 후 `--base` 재검사
 
 ## #감독 · 2026-11-26 · M4 4차 검수 합격 — 루프 끔
 - 다시 돌려 본 것: 봉인 3개 안의 파일 6개 OK · `npm test` pass 41 fail 0 · `MASK OK` · `EVAL PAGE OK` · `SPEC OK 7/7` · `SECRET HITS 0` · `DEAD LINKS 0` · `VIDEO SCRIPT OK` · `DESCRIPTION NUMBERS OK` · `site/`·`shop/`·`eval/` diff 0(M4-19 앞뒤)

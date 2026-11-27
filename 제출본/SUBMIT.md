@@ -7,14 +7,14 @@
 ## 0단계 — 감독이 먼저 끝낸 것을 확인 (5분)
 1. 공개 데모 주소와 가게 주소가 `docs/DESIGN.md` §9 에 적혀 있는지 본다. 없으면 여기서 멈추고 감독에게 말한다 (ROADMAP `[!] 감독` 줄).
 2. 공개 주소 검사 명령 (터미널, 이 폴더에서):
-   `node scripts/check_spec.mjs --base <데모 주소> --shop <가게 주소>` → 마지막 줄 `SPEC OK 7/7` 이어야 한다.
+   `node scripts/check_spec.mjs --base <데모 주소> --shop <가게 주소>` → 마지막 줄 `PUBLIC SPEC OK 3/3` 이어야 한다 (가짜 라우터가 필요한 나머지는 로컬 `node scripts/check_spec.mjs` → `SPEC OK 7/7`).
 3. 공개 전 점검: `node scripts/check_public.mjs` → `SECRET HITS 0` 이어야 한다.
 4. 공개 주소 링크 점검: `node scripts/check_public.mjs` 출력에 `DEAD LINKS 0` 도 있어야 한다.
 
 ## 1단계 — 주소를 글에 넣기 (10분)
-1. `제출본/devpost-description.md` 7번째 줄 `<DEMO URL — filled in by the submitter>` 를 데모 주소로 바꾼다.
+1. (감독이 채움 — 데모 주소) `제출본/devpost-description.md` 7번째 줄을 확인만 한다.
 2. 같은 파일 8번째 줄 `<REPOSITORY URL — filled in by the submitter>` 를 저장소 주소로 바꾼다.
-3. `README.md` 8번째 줄 `Demo address: not published yet ...` 를 데모 주소로 바꾼다.
+3. (감독이 채움) `README.md` 8번째 줄 `Demo address` 를 확인만 한다.
 4. 확인: `node scripts/check_description.mjs` 마지막 줄이 통과.
 5. 바꾼 파일은 감독이 커밋·푸시한다 (사람은 파일만 고친다).
 

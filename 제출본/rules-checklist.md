@@ -8,7 +8,7 @@
 | 2 | 에이전트 네트워크를 설명하는 공개 `.json` | 충족 | `site/recall_gate.network.json`, `site/agent-manifest.json`, `site/links.json` |
 | 3 | 브라우저에서 도는 `runtime` | 충족 | `site/runtime/` (그 커밋 사본, 수정 없음 — Apache-2.0 `site/runtime/LICENSE.txt`) |
 | 4 | 사용자·에이전트가 쓰는 인터페이스 | 충족 | `site/index.html`(사람), `site/site-actions.js`·`site/integrate.html`(에이전트·가게 호출) |
-| 5 | 1단계 스펙 적합 | 충족(로컬) | `node scripts/check_spec.mjs` → `SPEC OK 7/7` (STATUS #M2 인용). 공개 주소 판은 M2-11 `[!]` — 주소 나온 뒤 `node scripts/check_spec.mjs --base <데모 주소> --shop <가게 주소>` |
+| 5 | 1단계 스펙 적합 | 충족(로컬) | `node scripts/check_spec.mjs` → `SPEC OK 7/7` (STATUS #M2 인용). 공개 주소 판: `node scripts/check_spec.mjs --base <데모 주소> --shop <가게 주소>` → `PUBLIC SPEC OK 3/3` (재배포 뒤) |
 | 6 | 다른 agentic 사이트와 호출 주고받기(가산) | 충족 | `shop/`(두 번째 출처 가게), 브라우저 시험 `KEYLEAK OK`, 설명 글 "Called from another origin" |
 | 7 | 공개 URL | 사람 단계 | 사이트 올리기(Pages)는 감독 몫 → 주소를 `제출본/devpost-description.md` 의 `<DEMO URL …>` 칸과 `README.md` "Demo address" 에 넣는다. 순서는 M3-07 `제출본/SUBMIT.md` |
 | 8 | 영문 텍스트 설명 | 충족 | `제출본/devpost-description.md` — `node scripts/check_description.mjs` 로 숫자 대조 |

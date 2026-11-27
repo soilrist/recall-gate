@@ -3,6 +3,8 @@
 형식: [Keep a Changelog](https://keepachangelog.com/ko/1.1.0/) · 버전: [SemVer](https://semver.org/lang/ko/) · 규칙: `docs/conventions/Versioning.md`
 
 ## [Unreleased]
+
+- 가게가 열린 위치(로컬/공개)에 따라 Recall Gate 주소를 고르고, `check_spec.mjs --base --shop` 공개 주소 검사를 더했다. README·제출 글에 실제 데모 주소를 넣었다.
 - 제출 그림 마무리 — 측정표 그림에 v3·목표 표를 함께 담고, 보류 그림은 모델명만 가리고(`Bike+` 입력), eval.html 목표 표는 칸을 합쳐 폰 360px 안에 들어옴
 - 제출 글·README·대본 맞춤 — 규칙은 회차 사이에만 바꿨다는 사실대로, v3(리콜 20/20) 추가, 다른 점 한 문단, 대본 가게·측정표 장면도 `?mask=1`
 - `?mask=1` 빈틈 닫음 — "Sold at" 의 가게 이름·주소도 가리고, `eval.html?mask=1` 도 사례 표 이름을 가림

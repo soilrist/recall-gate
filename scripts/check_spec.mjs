@@ -27,6 +27,15 @@ import { parseHocon } from '../site/runtime/hocon.js';
 import { RemoteRegistry } from '../site/runtime/remote.js';
 import { consumeRemoteBudget, consumeAgentBudget } from '../site/runtime/runner.js';
 
+// 공개 주소 모드: node scripts/check_spec.mjs --base <데모> --shop <가게> — 로컬 서버를 띄우지 않고 공개 주소만 검사한다.
+const argv = process.argv.slice(2);
+if (argv.includes('--base') || argv.includes('--shop')) {
+  const arg = (k) => argv[argv.indexOf(k) + 1];
+  if (!arg('--base') || !arg('--shop')) { console.log('usage: check_spec.mjs --base <demo url> --shop <shop url>'); process.exit(2); }
+  const { runPublic } = await import('./check_spec_public.mjs');
+  process.exit((await runPublic(arg('--base'), arg('--shop'))) ? 0 : 1);
+}
+
 const KEY = 'sk-TEST-0123456789abcdef';
 const SECRET = 'PRIVATE-SLY-VALUE-7731';
 const ORIGINS = { site: 'http://127.0.0.1:8081', shop: 'http://127.0.0.1:8082', router: 'http://127.0.0.1:8083' };

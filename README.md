@@ -5,7 +5,7 @@ Recall Gate is a public agent network that any agentic shop can call before chec
 It is a static website: plain HTML and ES modules, no build step, no server, no database. Built for the [Cognizant Open Agentic Web](https://cognizant-agenticweb.devpost.com/) contest.
 
 - **Spec followed:** [`cognizant-ai-labs/agentic-web`](https://github.com/cognizant-ai-labs/agentic-web), commit `e4a8727d5c6807233b8976f28494bbdac7bc1c6e` (MVP Profile 0.2). The runtime in `site/runtime/` is an unmodified copy from that commit (Apache-2.0, see `site/runtime/SOURCE.txt`).
-- **Demo address:** not published yet (to be added here when the site is live).
+- **Demo address:** https://recall-gate.soilrist.workers.dev (demo shop on a second origin: https://recall-gate-shop.soilrist.workers.dev).
 
 ## Why
 
@@ -32,7 +32,7 @@ Recall Gate exports one network, `recall_gate`. The call address is the site add
   "version": 1,
   "networks": {
     "your_network": {
-      "recall_gate": "https://<recall-gate-address>/recall_gate"
+      "recall_gate": "https://recall-gate.soilrist.workers.dev/recall_gate"
     }
   }
 }
@@ -43,7 +43,7 @@ Ask your user first. Nothing should be sent to Recall Gate before they agree. Wh
 To run the verdict code itself in your page, register it as a local site action (this is the approach we chose, because a coded tool in the caller's browser has no network access and a peer's site action runs on the peer's origin):
 
 ```js
-const core = await import('https://<recall-gate-address>/recall-core.js');
+const core = await import('https://recall-gate.soilrist.workers.dev/recall-core.js');
 const result = await core.checkRecall({ brand, product, model });
 // result: { verdict, reason_code, reason, evidence[], source, query_url, checked_at }
 ```

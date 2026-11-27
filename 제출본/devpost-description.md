@@ -4,7 +4,7 @@
 
 **Spec followed:** `cognizant-ai-labs/agentic-web`, commit `e4a8727d5c6807233b8976f28494bbdac7bc1c6e` (MVP Profile 0.2). The runtime in `site/runtime/` is an unmodified copy from that commit.
 
-**Demo address:** <DEMO URL — filled in by the submitter>
+**Demo address:** https://recall-gate.soilrist.workers.dev
 **Code:** <REPOSITORY URL — filled in by the submitter>
 
 ## What it does
