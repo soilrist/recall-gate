@@ -20,7 +20,7 @@
 - 계획: M2-11 — 고른 이유: INBOX 처리할 줄 0, ROADMAP 첫 `[ ]`(감독이 2026-11-27 에 `[!]` 를 풀어 줌). 파일: shop/gate.js·links.json·agent-manifest.json, scripts/check_spec.mjs·check_spec_public.mjs, tests/shop-gate.test.mjs, README·제출본
 - 한 것: ① 가게가 열린 위치로 고름 — 로컬이면 `recall_gate`(127.0.0.1:8081), 공개 주소면 `recall_gate_public`. 허용 출처는 코드·`allowed_peers` 둘 다 로컬+공개 Recall Gate 둘뿐 ② `check_spec.mjs --base --shop` 모드(새 파일 check_spec_public.mjs): 매니페스트·네트워크 파일 200+CORS, 가게 출처에서 공개 Recall Gate 고르기·동의 전 요청 0건·recall-core.js 로드·판정. 못 하는 것(가짜 라우터가 필요한 2~6, 일부러 깨는 7)은 끝에 이유를 찍음 ③ README·devpost-description·listing-pr 에 실제 주소, SUBMIT·rules-checklist 문구 맞춤
 - 재배포 필요: 공개 가게(recall-gate-shop)가 아직 옛 `gate.js`·`links.json` 이라, 공개 주소 대상 `--base` 는 지금 `PUBLIC SPEC FAIL 1/3`(검사 2·3 이 옛 파일을 봄). 가게 올린 뒤 다시 돌려 `PUBLIC SPEC OK 3/3` 확인 필요 — 이 합격 조건은 **재배포 뒤 확인 대기**
-- 커밋: (아래)
+- 커밋: 8be63da
 - 검사: 1층 통과(`npm test` → `# pass 43` `# fail 0`, `node scripts/check_spec.mjs` → `SPEC OK 7/7`, jev SUPPORTED 둘 다) / 2층 부분 — 로컬 서버 대상 `--base http://127.0.0.1:8081 --shop http://127.0.0.1:8082` → `PUBLIC SPEC OK 3/3`, 공개 대상은 위 FAIL(재배포 전), 매니페스트 CORS `curl -D-` 는 `HTTP/2 200` + `access-control-allow-origin: *` / 3층 못 함(보이는 화면 변화 없음, `node tests/shop.browser.mjs` → `SHOP OK`)
 - 점검한 규칙: Verification · Autonomy · GitCommit
 - 가정한 것(🟡): `links.json` 에 `recall_gate_public` 칸을 더함(스펙 링크 형식 밖의 추가 키라 런타임은 무시)
